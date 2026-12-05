@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1120" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>매일 1분 뉴스·상식 브리핑</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #151f32;
+      --border: #26334d;
+      --text: #f8fafc;
+      --sub: #94a3b8;
+      --accent: #38bdf8;
+      --accent-bg: rgba(56, 189, 248, 0.14);
+      --gold: #fbbf24;
+      --green: #22c55e;
+      --red: #ef4444;
+      --fs: 16px;
+    }
+    html { font-size: var(--fs); }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); max-width: 540px; margin: 0 auto; padding: 14px 16px 80px; line-height: 1.6; }
+
+    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 6px 0 14px; }
+    .brand { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+    .controls { display: flex; gap: 6px; }
+    .icon-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 6px 10px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+
+    .weather-banner { background: linear-gradient(135deg, #172554, #1e293b); border: 1px solid #3b82f6; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .weather-title { font-size: 0.88rem; font-weight: 700; color: #e0f2fe; }
+    .weather-sub { font-size: 0.78rem; color: #93c5fd; margin-top: 2px; }
+    .weather-link { font-size: 0.75rem; color: #fff; background: #2563eb; padding: 6px 10px; border-radius: 8px; text-decoration: none; white-space: nowrap; font-weight: 600; }
+
+    .main-tabs { display: grid; grid-template-columns: 1fr 1fr 0.7fr; gap: 8px; background: var(--surface); padding: 5px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 12px; }
+    .main-tab { background: transparent; border: none; color: var(--sub); padding: 10px 6px; border-radius: 10px; font-size: 0.92rem; font-weight: 800; cursor: pointer; transition: 0.15s; }
+    .main-tab.active { background: var(--accent); color: #0b1120; }
+
+    .sub-tabs { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 14px; scrollbar-width: none; }
+    .sub-tabs::-webkit-scrollbar { display: none; }
+    .sub-tab { background: var(--surface); color: var(--sub); border: 1px solid var(--border); padding: 6px 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+    .sub-tab.active { background: var(--accent-bg); color: var(--accent); border-color: var(--accent); }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 14px; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .badge { font-size: 0.74rem; font-weight: 700; color: var(--accent); background: var(--accent-bg); padding: 3px 9px; border-radius: 6px; }
+    .head-right { display: flex; align-items: center; gap: 10px; }
+    .date { font-size: 0.74rem; color: var(--sub); }
+    .bm-btn { background: none; border: none; font-size: 1.15rem; cursor: pointer; color: var(--sub); line-height: 1; }
+    .bm-btn.saved { color: var(--gold); }
+
+    .title { font-size: 1.1rem; font-weight: 800; margin-bottom: 12px; line-height: 1.42; }
+    .summary { background: rgba(11, 17, 32, 0.65); border-left: 3px solid var(--accent); padding: 11px 12px; border-radius: 8px; font-size: 0.9rem; white-space: pre-line; color: #e2e8f0; margin-bottom: 12px; }
+
+    .action-btn { display: block; width: 100%; text-align: center; background: #0b1120; border: 1px solid var(--border); color: var(--text); padding: 10px; border-radius: 10px; font-size: 0.86rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .detail-box { display: none; font-size: 0.9rem; color: #cbd5e1; padding: 12px; background: rgba(11, 17, 32, 0.5); border-radius: 10px; margin-top: 10px; white-space: pre-line; }
+    .detail-box.open { display: block; }
+
+    .quiz-box { border-top: 1px dashed var(--border); padding-top: 14px; margin-top: 14px; }
+    .quiz-q { font-size: 0.92rem; font-weight: 700; margin-bottom: 10px; color: #f1f5f9; }
+    .opt-btn { display: block; width: 100%; text-align: left; background: #0b1120; border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 10px; margin-bottom: 7px; font-size: 0.86rem; cursor: pointer; }
+    .opt-btn.correct { background: rgba(34, 197, 94, 0.2); border-color: var(--green); color: #86efac; font-weight: 700; }
+    .opt-btn.wrong { background: rgba(239, 68, 68, 0.2); border-color: var(--red); color: #fca5a5; }
+    .quiz-exp { display: none; font-size: 0.84rem; margin-top: 8px; padding: 10px; border-radius: 8px; background: var(--accent-bg); color: #bae6fd; }
+    .quiz-exp.show { display: block; }
+
+    .empty { text-align: center; padding: 48px 0; color: var(--sub); font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">⚡ 오늘의 뉴스·상식</div>
+    <div class="controls">
+      <button class="icon-btn" onclick="changeFontSize(-1)">가-</button>
+      <button class="icon-btn" onclick="changeFontSize(1)">가+</button>
+      <button class="icon-btn" onclick="loadData()">↻</button>
+    </div>
+  </div>
+
+  <div id="weather-area"></div>
+
+  <div class="main-tabs">
+    <button class="main-tab active" data-main="news">📰 뉴스</button>
+    <button class="main-tab" data-main="knowledge">📚 상식</button>
+    <button class="main-tab" data-main="saved">⭐ 저장함</button>
+  </div>
+
+  <div class="sub-tabs" id="sub-tabs"></div>
+  <div id="feed"><div class="empty">최신 브리핑을 불러오는 중입니다...</div></div>
+
+  <script>
+    const SUPABASE_URL = "https://qupepporotgngdkrwojt.supabase.co";
+    const SUPABASE_KEY = "여기에_SUPABASE_PUBLISHABLE_KEY_붙여넣기";
+
+    const NEWS_CATS = ["전체", "급뜨는뉴스", "정치", "연예", "스포츠"];
+    const KNOW_CATS = ["전체", "일반상식", "스포츠상식", "역사·과학상식", "시사상식", "경제상식"];
+
+    let allItems = [];
+    let mainTab = "news";
+    let subCat = "전체";
+    let fontSize = Number(localStorage.getItem("app_fs") || 16);
+    let bookmarks = JSON.parse(localStorage.getItem("app_bm") || "[]");
+
+    document.documentElement.style.setProperty("--fs", fontSize + "px");
+
+    function changeFontSize(delta) {
+      fontSize = Math.min(21, Math.max(14, fontSize + delta));
+      localStorage.setItem("app_fs", fontSize);
+      document.documentElement.style.setProperty("--fs", fontSize + "px");
+    }
+
+    function toggleBookmark(id) {
+      if (bookmarks.includes(id)) bookmarks = bookmarks.filter(x => x !== id);
+      else bookmarks.push(id);
+      localStorage.setItem("app_bm", JSON.stringify(bookmarks));
+      renderFeed();
+    }
+
+    async function loadData() {
+      document.getElementById("feed").innerHTML = `<div class="empty">데이터를 불러오는 중입니다...</div>`;
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/knowledge_cards?select=*&order=created_at.desc&limit=100`, {
+          headers: { "apikey": SUPABASE_KEY }
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        allItems = await res.json();
+        renderWeather();
+        renderSubTabs();
+        renderFeed();
+      } catch (e) {
+        document.getElementById("feed").innerHTML = `<div class="empty">데이터를 불러오지 못했습니다. 키와 네트워크를 확인해 주세요.</div>`;
+      }
+    }
+
+    function renderWeather() {
+      const w = allItems.find(x => x.category === "날씨");
+      const area = document.getElementById("weather-area");
+      if (!w) { area.innerHTML = ""; return; }
+      const subLine = w.summary.split("\n")[1] || "";
+      area.innerHTML = `
+        <div class="weather-banner">
+          <div>
+            <div class="weather-title">🌤️ ${w.title}</div>
+            <div class="weather-sub">${subLine}</div>
+          </div>
+          <a class="weather-link" href="${w.detail || 'https://weather.naver.com'}" target="_blank" rel="noopener">상세날씨</a>
+        </div>
+      `;
+    }
+
+    function renderSubTabs() {
+      const box = document.getElementById("sub-tabs");
+      if (mainTab === "saved") { box.innerHTML = ""; return; }
+      const list = mainTab === "news" ? NEWS_CATS : KNOW_CATS;
+      box.innerHTML = list.map(cat =>
+        `<button class="sub-tab ${subCat === cat ? 'active' : ''}" onclick="selectSubCat('${cat}')">${cat}</button>`
+      ).join("");
+    }
+
+    function selectSubCat(cat) {
+      subCat = cat;
+      renderSubTabs();
+      renderFeed();
+    }
+
+    function renderFeed() {
+      const feed = document.getElementById("feed");
+      const newsSet = new Set(["급뜨는뉴스", "정치", "연예", "스포츠"]);
+
+      let filtered = allItems.filter(x => x.category !== "날씨");
+      if (mainTab === "saved") {
+        filtered = filtered.filter(x => bookmarks.includes(x.id));
+      } else if (mainTab === "news") {
+        filtered = filtered.filter(x => newsSet.has(x.category));
+        if (subCat !== "전체") filtered = filtered.filter(x => x.category === subCat);
+      } else {
+        filtered = filtered.filter(x => !newsSet.has(x.category));
+        if (subCat !== "전체") filtered = filtered.filter(x => x.category === subCat);
+      }
+
+      if (!filtered.length) {
+        feed.innerHTML = `<div class="empty">${mainTab === "saved" ? "저장한 카드가 없습니다." : "표시할 콘텐츠가 아직 없습니다."}</div>`;
+        return;
+      }
+
+      feed.innerHTML = filtered.map((item, idx) => {
+        const isNews = newsSet.has(item.category);
+        const isSaved = bookmarks.includes(item.id);
+        const dateStr = new Date(item.created_at).toLocaleDateString("ko-KR", { month: "short", day: "numeric" });
+
+        let bottomHtml = "";
+        if (isNews) {
+          bottomHtml = `<a class="action-btn" href="${item.detail}" target="_blank" rel="noopener">🔗 기사 원문 보기</a>`;
+        } else {
+          const opts = Array.isArray(item.quiz_options) ? item.quiz_options : [];
+          const quizHtml = item.quiz_question && opts.length ? `
+            <div class="quiz-box">
+              <div class="quiz-q">Q. ${item.quiz_question}</div>
+              ${opts.map((o, i) => `<button class="opt-btn" onclick="checkQuiz(this, ${idx}, ${i}, ${item.quiz_answer})">${i + 1}. ${o}</button>`).join("")}
+              <div class="quiz-exp" id="exp-${idx}">💡 ${item.quiz_explanation || ""}</div>
+            </div>` : "";
+
+          bottomHtml = `
+            <button class="action-btn" onclick="toggleDetail(this)">📖 상세 해설 펼치기</button>
+            <div class="detail-box">${item.detail || ""}</div>
+            ${quizHtml}
+          `;
+        }
+
+        return `
+          <div class="card">
+            <div class="card-head">
+              <span class="badge">${item.category}</span>
+              <div class="head-right">
+                <span class="date">${dateStr}</span>
+                <button class="bm-btn ${isSaved ? 'saved' : ''}" onclick="toggleBookmark(${item.id})">${isSaved ? '★' : '☆'}</button>
+              </div>
+            </div>
+            <div class="title">${item.title}</div>
+            <div class="summary">${item.summary}</div>
+            ${bottomHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleDetail(btn) {
+      const box = btn.nextElementSibling;
+      const open = box.classList.toggle("open");
+      btn.textContent = open ? "📕 상세 해설 접기" : "📖 상세 해설 펼치기";
+    }
+
+    function checkQuiz(btn, idx, chosen, answer) {
+      const buttons = btn.parentElement.querySelectorAll(".opt-btn");
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        if (i === answer) b.classList.add("correct");
+        else if (i === chosen) b.classList.add("wrong");
+      });
+      document.getElementById(`exp-${idx}`).classList.add("show");
+    }
+
+    document.querySelectorAll(".main-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".main-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        mainTab = btn.dataset.main;
+        subCat = "전체";
+        renderSubTabs();
+        renderFeed();
+      });
+    });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
