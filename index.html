@@ -28,6 +28,7 @@
     .weather-banner { background: linear-gradient(135deg, #172554, #1e293b); border: 1px solid #3b82f6; border-radius: 14px; padding: 11px 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .weather-title { font-size: 0.88rem; font-weight: 700; color: #e0f2fe; }
     .weather-sub { font-size: 0.78rem; color: #93c5fd; margin-top: 2px; }
+    .dust-line { font-size: 0.76rem; color: #bae6fd; margin-top: 4px; font-weight: 600; }
     .weather-link { font-size: 0.75rem; color: #fff; background: #2563eb; padding: 6px 10px; border-radius: 8px; text-decoration: none; white-space: nowrap; font-weight: 600; }
 
     .topbar { display: flex; justify-content: space-between; align-items: center; padding: 4px 0 14px; }
@@ -148,20 +149,44 @@
       renderFeed();
     }
 
+    function getPm10Grade(v) {
+      if (v <= 30) return "좋음 🟢";
+      if (v <= 80) return "보통 🟡";
+      if (v <= 150) return "나쁨 🟠";
+      return "매우나쁨 🔴";
+    }
+
+    function getPm25Grade(v) {
+      if (v <= 15) return "좋음 🟢";
+      if (v <= 35) return "보통 🟡";
+      if (v <= 75) return "나쁨 🟠";
+      return "매우나쁨 🔴";
+    }
+
     async function loadLiveWeather() {
       const area = document.getElementById("weather-area");
       try {
-        const res = await fetch("https://api.open-meteo.com/v1/forecast?latitude=37.5145&longitude=127.1059&current=temperature_2m,apparent_temperature,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul&forecast_days=1");
-        const data = await res.json();
+        const [wRes, aRes] = await Promise.all([
+          fetch("https://api.open-meteo.com/v1/forecast?latitude=37.5145&longitude=127.1059&current=temperature_2m,apparent_temperature,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul&forecast_days=1"),
+          fetch("https://air-quality-api.open-meteo.com/v1/air-quality?latitude=37.5145&longitude=127.1059&current=pm10,pm2_5&timezone=Asia%2FSeoul")
+        ]);
+        const data = await wRes.json();
+        const air = await aRes.json();
+
         const cur = data.current;
         const daily = data.daily;
         const code = cur.weather_code;
         const sky = code === 0 ? "맑음" : ([1, 2, 3].includes(code) ? "구름 조금" : (code >= 51 ? "비/눈 소식" : "흐림"));
+
+        const pm10 = Math.round(air.current.pm10);
+        const pm25 = Math.round(air.current.pm2_5);
+
         area.innerHTML = `
           <div class="weather-banner">
             <div>
               <div class="weather-title">🌤️ 서울 ${sky} · 현재 ${cur.temperature_2m}°C (체감 ${cur.apparent_temperature}°C)</div>
               <div class="weather-sub">최저 ${daily.temperature_2m_min[0]}° / 최고 ${daily.temperature_2m_max[0]}° · 강수확률 ${daily.precipitation_probability_max[0]}%</div>
+              <div class="dust-line">😷 미세먼지 ${pm10}㎍/㎥ (${getPm10Grade(pm10)}) · 초미세 ${pm25}㎍/㎥ (${getPm25Grade(pm25)})</div>
             </div>
             <a class="weather-link" href="https://weather.naver.com" target="_blank" rel="noopener">상세날씨</a>
           </div>
