@@ -1,0 +1,18 @@
+{
+  "name": "매일 1분 뉴스·상식 브리핑",
+  "short_name": "뉴스·상식",
+  "description": "급뜨는 뉴스, 정치, 연예, 스포츠, 날씨와 매일 상식 퀴즈를 한눈에 보는 브리핑 앱",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2965/2965879.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
