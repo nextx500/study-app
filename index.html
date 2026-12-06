@@ -191,21 +191,7 @@
             <a class="weather-link" href="https://weather.naver.com" target="_blank" rel="noopener">상세날씨</a>
           </div>
         `;
-      } catch (e) {
-        const w = allItems.find(x => x.category === "날씨");
-        if (w) {
-          const subLine = w.summary.split("\n")[1] || "";
-          area.innerHTML = `
-            <div class="weather-banner">
-              <div>
-                <div class="weather-title">🌤️ ${w.title}</div>
-                <div class="weather-sub">${subLine}</div>
-              </div>
-              <a class="weather-link" href="${w.detail || 'https://weather.naver.com'}" target="_blank" rel="noopener">상세날씨</a>
-            </div>
-          `;
-        }
-      }
+      } catch (e) {}
     }
 
     async function loadData() {
@@ -213,14 +199,20 @@
       document.getElementById("feed").innerHTML = `<div class="empty">데이터를 불러오는 중입니다...</div>`;
       try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/knowledge_cards?select=*&order=created_at.desc&limit=100`, {
-          headers: { "apikey": SUPABASE_KEY }
+          headers: {
+            "apikey": SUPABASE_KEY,
+            "Authorization": `Bearer ${SUPABASE_KEY}`
+          }
         });
-        if (!res.ok) throw new Error("HTTP " + res.status);
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(`HTTP ${res.status}: ${errText}`);
+        }
         allItems = await res.json();
         renderSubTabs();
         renderFeed();
       } catch (e) {
-        document.getElementById("feed").innerHTML = `<div class="empty">데이터를 불러오지 못했습니다. 네트워크를 확인해 주세요.</div>`;
+        document.getElementById("feed").innerHTML = `<div class="empty">불러오기 오류: ${e.message}</div>`;
       }
     }
 
