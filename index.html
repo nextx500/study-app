@@ -96,7 +96,7 @@
 
   <script>
     const SUPABASE_URL = "https://qupepporotgngdkrwojt.supabase.co";
-    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF1cGVwcG9yb3Rnbmdka3J3b2p0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ4MjM0MzUsImV4cCI6MjA4MDM5OTQzNX0.wDn91KUlj_PaAWxQ6hdv7oVej-ebUmySumuaZc3iixU";
+    const SUPABASE_KEY = "sb_publishable_VPvXEszQglSinnu7JSjklw_uquewFA0";
     const ONESIGNAL_APP_ID = "4f63a658-c90c-4ae3-b2e7-de7d9102c430";
 
     window.OneSignalDeferred = window.OneSignalDeferred || [];
@@ -200,8 +200,8 @@
       try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/knowledge_cards?select=*&order=created_at.desc&limit=100`, {
           headers: {
-            "apikey": SUPABASE_KEY,
-            "Authorization": `Bearer ${SUPABASE_KEY}`
+            "apikey": SUPABASE_KEY
+            
           }
         });
         if (!res.ok) {
