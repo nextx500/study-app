@@ -3,94 +3,121 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b1120" />
+  <meta name="theme-color" content="#0f172a" />
   <link rel="manifest" href="./manifest.json" />
   <title>매일 1분 뉴스·상식 브리핑</title>
   <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #151f32;
-      --border: #26334d;
+      --bg: #0c121e;
+      --surface: #161f30;
+      --surface-2: #1e293b;
+      --border: #2a374f;
       --text: #f8fafc;
       --sub: #94a3b8;
-      --accent: #38bdf8;
-      --accent-bg: rgba(56, 189, 248, 0.14);
-      --gold: #fbbf24;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.15);
+      --amber: #f59e0b;
+      --blue: #38bdf8;
       --green: #22c55e;
-      --red: #ef4444;
+      --red: #f43f5e;
       --fs: 16px;
     }
     html { font-size: var(--fs); }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg); color: var(--text); max-width: 540px; margin: 0 auto; padding: 12px 16px 80px; line-height: 1.6; }
+    body { background: var(--bg); color: var(--text); max-width: 540px; margin: 0 auto; padding: 14px 16px 84px; line-height: 1.62; }
 
-    .weather-banner { background: linear-gradient(135deg, #172554, #1e293b); border: 1px solid #3b82f6; border-radius: 14px; padding: 11px 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .weather-title { font-size: 0.88rem; font-weight: 700; color: #e0f2fe; }
-    .weather-sub { font-size: 0.78rem; color: #93c5fd; margin-top: 2px; }
-    .dust-line { font-size: 0.76rem; color: #bae6fd; margin-top: 4px; font-weight: 600; }
-    .weather-link { font-size: 0.75rem; color: #fff; background: #2563eb; padding: 6px 10px; border-radius: 8px; text-decoration: none; white-space: nowrap; font-weight: 600; }
+    /* 상단 헤더 & 오늘 날짜 */
+    .header-box { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; gap: 8px; }
+    .today-pill { font-size: 0.76rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 3px 10px; border-radius: 999px; display: inline-block; margin-bottom: 5px; }
+    .brand { font-size: 1.24rem; font-weight: 800; letter-spacing: -0.02em; color: #ffffff; }
+    .controls { display: flex; gap: 5px; flex-shrink: 0; padding-top: 2px; }
+    .icon-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 7px 10px; border-radius: 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: 0.15s; }
+    .icon-btn:active { transform: scale(0.96); }
+    .icon-btn.push-on { border-color: var(--accent); background: var(--accent-soft); color: #6ee7b7; }
 
-    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 4px 0 10px; }
-    .brand { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; }
-    .controls { display: flex; gap: 5px; }
-    .icon-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 6px 9px; border-radius: 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
-    .icon-btn.push-on { border-color: var(--green); color: #86efac; }
+    /* 날씨 배너 */
+    .weather-banner { background: linear-gradient(135deg, #132a2e, #161f30); border: 1px solid #1f4b4d; border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .weather-title { font-size: 0.88rem; font-weight: 700; color: #ecfdf5; }
+    .weather-sub { font-size: 0.77rem; color: #a7f3d0; margin-top: 2px; }
+    .dust-line { font-size: 0.75rem; color: #cbd5e1; margin-top: 4px; font-weight: 600; }
+    .weather-link { font-size: 0.75rem; color: #06281e; background: var(--accent); padding: 7px 11px; border-radius: 9px; text-decoration: none; white-space: nowrap; font-weight: 800; }
 
-    .date-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; margin-bottom: 12px; }
-    .date-label { font-size: 0.82rem; font-weight: 700; color: #cbd5e1; white-space: nowrap; }
-    .date-controls { display: flex; align-items: center; gap: 6px; }
-    .date-input { background: #0b1120; border: 1px solid var(--border); color: var(--text); padding: 5px 9px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; color-scheme: dark; cursor: pointer; }
-    .date-input.active { border-color: var(--accent); color: var(--accent); }
-    .date-clear { background: #0b1120; border: 1px solid var(--border); color: var(--sub); padding: 5px 9px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    /* 펼쳐지는 달력 컨트롤 */
+    .cal-toggle-bar { display: flex; justify-content: space-between; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 9px 13px; margin-bottom: 12px; }
+    .cal-status { font-size: 0.83rem; font-weight: 700; color: #e2e8f0; }
+    .cal-btns { display: flex; gap: 6px; }
+    .cal-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 5px 11px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .cal-btn.active { border-color: var(--accent); color: var(--accent); }
+    .cal-btn.reset { border-color: var(--amber); color: #fcd34d; }
 
-    .main-tabs { display: grid; grid-template-columns: 1fr 1fr 0.7fr; gap: 8px; background: var(--surface); padding: 5px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 12px; }
-    .main-tab { background: transparent; border: none; color: var(--sub); padding: 10px 6px; border-radius: 10px; font-size: 0.92rem; font-weight: 800; cursor: pointer; transition: 0.15s; }
-    .main-tab.active { background: var(--accent); color: #0b1120; }
+    .calendar-panel { display: none; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
+    .calendar-panel.open { display: block; }
+    .cal-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .cal-month-title { font-size: 0.95rem; font-weight: 800; color: #fff; }
+    .cal-nav-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); width: 32px; height: 32px; border-radius: 8px; font-weight: 800; cursor: pointer; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+    .cal-dow { font-size: 0.72rem; font-weight: 700; color: var(--sub); padding-bottom: 6px; }
+    .cal-dow.sun { color: #fb7185; }
+    .cal-dow.sat { color: #38bdf8; }
+    .cal-day { position: relative; background: #0c121e; border: 1px solid transparent; color: #cbd5e1; height: 38px; border-radius: 10px; font-size: 0.82rem; font-weight: 600; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .cal-day.empty { background: transparent; cursor: default; }
+    .cal-day.today { border-color: var(--amber); color: #fde68a; font-weight: 800; }
+    .cal-day.selected { background: var(--accent); color: #052e22; font-weight: 800; }
+    .cal-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); margin-top: 2px; }
+    .cal-day.selected .cal-dot { background: #052e22; }
+    .cal-legend { font-size: 0.72rem; color: var(--sub); margin-top: 10px; text-align: right; }
+
+    /* 메인 탭 & 서브 탭 */
+    .main-tabs { display: grid; grid-template-columns: 1fr 1fr 0.75fr; gap: 6px; background: var(--surface); padding: 5px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 12px; }
+    .main-tab { background: transparent; border: none; color: var(--sub); padding: 10px 6px; border-radius: 10px; font-size: 0.9rem; font-weight: 800; cursor: pointer; transition: 0.15s; }
+    .main-tab.active { background: var(--accent); color: #052e22; }
 
     .sub-tabs { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 12px; scrollbar-width: none; }
     .sub-tabs::-webkit-scrollbar { display: none; }
-    .sub-tab { background: var(--surface); color: var(--sub); border: 1px solid var(--border); padding: 6px 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
-    .sub-tab.active { background: var(--accent-bg); color: var(--accent); border-color: var(--accent); }
+    .sub-tab { background: var(--surface); color: var(--sub); border: 1px solid var(--border); padding: 6px 13px; border-radius: 999px; font-size: 0.81rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+    .sub-tab.active { background: var(--accent-soft); color: #6ee7b7; border-color: var(--accent); }
 
-    .status-bar { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--sub); margin-bottom: 10px; padding: 0 2px; }
+    .status-bar { display: flex; justify-content: space-between; align-items: center; font-size: 0.77rem; color: var(--sub); margin-bottom: 10px; padding: 0 2px; }
 
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 14px; }
+    /* 카드 디자인 */
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22); }
     .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .badge { font-size: 0.74rem; font-weight: 700; color: var(--accent); background: var(--accent-bg); padding: 3px 9px; border-radius: 6px; }
+    .badge { font-size: 0.74rem; font-weight: 800; color: #6ee7b7; background: var(--accent-soft); padding: 4px 10px; border-radius: 7px; }
     .head-right { display: flex; align-items: center; gap: 10px; }
-    .date { font-size: 0.74rem; color: var(--sub); }
-    .bm-btn { background: none; border: none; font-size: 1.15rem; cursor: pointer; color: var(--sub); line-height: 1; }
-    .bm-btn.saved { color: var(--gold); }
+    .date { font-size: 0.75rem; color: var(--sub); font-weight: 600; }
+    .bm-btn { background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--sub); line-height: 1; }
+    .bm-btn.saved { color: var(--amber); }
 
-    .title { font-size: 1.1rem; font-weight: 800; margin-bottom: 12px; line-height: 1.42; }
-    .summary { background: rgba(11, 17, 32, 0.65); border-left: 3px solid var(--accent); padding: 11px 12px; border-radius: 8px; font-size: 0.9rem; white-space: pre-line; color: #e2e8f0; margin-bottom: 12px; }
+    .title { font-size: 1.08rem; font-weight: 800; margin-bottom: 12px; line-height: 1.44; color: #f8fafc; }
+    .summary { background: #0c121e; border-left: 3px solid var(--accent); padding: 12px 13px; border-radius: 10px; font-size: 0.9rem; white-space: pre-line; color: #e2e8f0; margin-bottom: 12px; }
 
-    .action-btn { display: block; width: 100%; text-align: center; background: #0b1120; border: 1px solid var(--border); color: var(--text); padding: 10px; border-radius: 10px; font-size: 0.86rem; font-weight: 700; text-decoration: none; cursor: pointer; }
-    .detail-box { display: none; font-size: 0.9rem; color: #cbd5e1; padding: 12px; background: rgba(11, 17, 32, 0.5); border-radius: 10px; margin-top: 10px; white-space: pre-line; }
+    .action-btn { display: block; width: 100%; text-align: center; background: var(--surface-2); border: 1px solid var(--border); color: #f1f5f9; padding: 11px; border-radius: 11px; font-size: 0.86rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .detail-box { display: none; font-size: 0.9rem; color: #cbd5e1; padding: 13px; background: #0c121e; border-radius: 11px; margin-top: 10px; white-space: pre-line; border: 1px solid var(--border); }
     .detail-box.open { display: block; }
 
     .quiz-box { border-top: 1px dashed var(--border); padding-top: 14px; margin-top: 14px; }
-    .quiz-q { font-size: 0.92rem; font-weight: 700; margin-bottom: 10px; color: #f1f5f9; }
-    .opt-btn { display: block; width: 100%; text-align: left; background: #0b1120; border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 10px; margin-bottom: 7px; font-size: 0.86rem; cursor: pointer; }
-    .opt-btn.correct { background: rgba(34, 197, 94, 0.2); border-color: var(--green); color: #86efac; font-weight: 700; }
-    .opt-btn.wrong { background: rgba(239, 68, 68, 0.2); border-color: var(--red); color: #fca5a5; }
-    .quiz-exp { display: none; font-size: 0.84rem; margin-top: 8px; padding: 10px; border-radius: 8px; background: var(--accent-bg); color: #bae6fd; }
+    .quiz-q { font-size: 0.92rem; font-weight: 700; margin-bottom: 10px; color: #fef3c7; }
+    .opt-btn { display: block; width: 100%; text-align: left; background: #0c121e; border: 1px solid var(--border); color: var(--text); padding: 11px 13px; border-radius: 11px; margin-bottom: 7px; font-size: 0.86rem; cursor: pointer; }
+    .opt-btn.correct { background: rgba(16, 185, 129, 0.22); border-color: var(--accent); color: #6ee7b7; font-weight: 700; }
+    .opt-btn.wrong { background: rgba(244, 63, 94, 0.2); border-color: var(--red); color: #fda4af; }
+    .quiz-exp { display: none; font-size: 0.84rem; margin-top: 8px; padding: 11px; border-radius: 9px; background: var(--accent-soft); color: #a7f3d0; }
     .quiz-exp.show { display: block; }
 
     .pagination { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 18px; }
-    .page-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 9px 16px; border-radius: 10px; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+    .page-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 9px 16px; border-radius: 11px; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
     .page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-    .page-info { font-size: 0.88rem; font-weight: 700; color: var(--accent); min-width: 68px; text-align: center; }
+    .page-info { font-size: 0.88rem; font-weight: 800; color: var(--accent); min-width: 68px; text-align: center; }
 
     .empty { text-align: center; padding: 48px 0; color: var(--sub); font-size: 0.92rem; }
   </style>
 </head>
 <body>
-  <div id="weather-area"></div>
-
-  <div class="topbar">
-    <div class="brand">⚡ 오늘의 뉴스·상식</div>
+  <div class="header-box">
+    <div>
+      <div class="today-pill" id="today-text">오늘 날짜 불러오는 중...</div>
+      <div class="brand">⚡ 매일 1분 뉴스·상식</div>
+    </div>
     <div class="controls">
       <button class="icon-btn" id="push-btn" onclick="enablePush()">🔔 알림</button>
       <button class="icon-btn" onclick="changeFontSize(-1)">가-</button>
@@ -99,12 +126,24 @@
     </div>
   </div>
 
-  <div class="date-bar">
-    <span class="date-label">📅 날짜별 보기</span>
-    <div class="date-controls">
-      <input type="date" id="date-picker" class="date-input" onchange="onDateChange(this.value)" />
-      <button class="date-clear" id="date-clear-btn" onclick="clearDateFilter()" style="display:none;">전체보기</button>
+  <div id="weather-area"></div>
+
+  <div class="cal-toggle-bar">
+    <span class="cal-status" id="cal-status-text">📅 전체 날짜 보기</span>
+    <div class="cal-btns">
+      <button class="cal-btn reset" id="cal-reset-btn" onclick="clearDateFilter()" style="display:none;">전체</button>
+      <button class="cal-btn" id="cal-toggle-btn" onclick="toggleCalendar()">달력 펼치기 ▼</button>
     </div>
+  </div>
+
+  <div class="calendar-panel" id="calendar-panel">
+    <div class="cal-nav">
+      <button class="cal-nav-btn" onclick="moveMonth(-1)">◀</button>
+      <div class="cal-month-title" id="cal-month-title">2026년 12월</div>
+      <button class="cal-nav-btn" onclick="moveMonth(1)">▶</button>
+    </div>
+    <div class="cal-grid" id="cal-grid"></div>
+    <div class="cal-legend">● 초록 점이 있는 날짜에 뉴스·상식이 등록되어 있습니다</div>
   </div>
 
   <div class="main-tabs">
@@ -124,40 +163,93 @@
     const ONESIGNAL_APP_ID = "4f63a658-c90c-4ae3-b2e7-de7d9102c430";
     const PAGE_SIZE = 10;
 
+    // 오늘 날짜 표시 (한국 시간 기준)
+    function renderTodayHeader() {
+      const now = new Date();
+      const days = ["일", "월", "화", "수", "목", "금", "토"];
+      const y = now.getFullYear();
+      const m = now.getMonth() + 1;
+      const d = now.getDate();
+      const w = days[now.getDay()];
+      document.getElementById("today-text").textContent = `📆 ${y}년 ${m}월 ${d}일 (${w})`;
+    }
+    renderTodayHeader();
+
+    // OneSignal 푸시 알림 초기화 및 모바일 클릭 대응
+    let oneSignalReady = false;
     window.OneSignalDeferred = window.OneSignalDeferred || [];
     OneSignalDeferred.push(async function(OneSignal) {
-      await OneSignal.init({
-        appId: ONESIGNAL_APP_ID,
-        serviceWorkerParam: { scope: "/study-app/" },
-        serviceWorkerPath: "OneSignalSDKWorker.js"
-      });
-      if (OneSignal.Notifications.permission) {
-        const btn = document.getElementById("push-btn");
-        btn.textContent = "🔔 켜짐";
-        btn.classList.add("push-on");
+      try {
+        await OneSignal.init({
+          appId: ONESIGNAL_APP_ID,
+          serviceWorkerParam: { scope: "/study-app/" },
+          serviceWorkerPath: "OneSignalSDKWorker.js"
+        });
+        oneSignalReady = true;
+        updatePushButtonUI(OneSignal.Notifications.permission);
+      } catch (err) {
+        console.error("OneSignal init error:", err);
       }
     });
 
-    function enablePush() {
-      OneSignalDeferred.push(async function(OneSignal) {
-        await OneSignal.Notifications.requestPermission();
-        if (OneSignal.Notifications.permission) {
-          const btn = document.getElementById("push-btn");
-          btn.textContent = "🔔 켜짐";
-          btn.classList.add("push-on");
-          alert("매일 아침 날씨와 새 뉴스 알림이 설정되었습니다!");
+    function updatePushButtonUI(isGranted) {
+      const btn = document.getElementById("push-btn");
+      if (isGranted) {
+        btn.textContent = "🔔 켜짐";
+        btn.classList.add("push-on");
+      } else {
+        btn.textContent = "🔔 알림";
+        btn.classList.remove("push-on");
+      }
+    }
+
+    async function enablePush() {
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+      if (isIOS && !isStandalone) {
+        alert("아이폰은 하단 [공유] 버튼을 눌러 '홈 화면에 추가' 후 홈 화면 아이콘으로 실행해야 알림을 받을 수 있습니다.");
+        return;
+      }
+
+      if (!("Notification" in window)) {
+        alert("현재 브라우저에서는 푸시 알림을 지원하지 않습니다. 크롬(Chrome) 앱으로 열어주세요.");
+        return;
+      }
+
+      if (Notification.permission === "denied") {
+        alert("브라우저 설정에서 이 사이트의 알림이 '차단'되어 있습니다.\n주소창 왼쪽 자물쇠(또는 설정) 아이콘을 눌러 알림을 '허용'으로 바꿔주세요!");
+        return;
+      }
+
+      try {
+        const perm = await Notification.requestPermission();
+        if (perm === "granted") {
+          updatePushButtonUI(true);
+          window.OneSignalDeferred.push(async function(OneSignal) {
+            try {
+              await OneSignal.User.PushSubscription.optIn();
+            } catch (e) {}
+          });
+          alert("✅ 알림이 설정되었습니다! 매일 아침 날씨와 새 뉴스 알림을 보내드릴게요.");
+        } else {
+          alert("알림 권한이 허용되지 않았습니다. 팝업에서 '허용'을 눌러주세요.");
         }
-      });
+      } catch (e) {
+        alert("알림 설정 중 오류가 발생했습니다: " + e.message);
+      }
     }
 
     const NEWS_CATS = ["전체", "급뜨는뉴스", "정치", "연예", "스포츠"];
     const KNOW_CATS = ["전체", "일반상식", "시사상식", "경제상식", "스포츠상식", "역사·과학상식"];
 
     let allItems = [];
+    let activeDatesSet = new Set();
     let mainTab = "news";
     let subCat = "전체";
     let selectedDate = "";
     let currentPage = 1;
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth(); // 0~11
     let fontSize = Number(localStorage.getItem("app_fs") || 16);
     let bookmarks = JSON.parse(localStorage.getItem("app_bm") || "[]");
 
@@ -169,24 +261,88 @@
       return kst.toISOString().slice(0, 10);
     }
 
-    function onDateChange(val) {
-      selectedDate = val;
+    function getTodayKstStr() {
+      const now = new Date();
+      const kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+      return kst.toISOString().slice(0, 10);
+    }
+
+    // 달력 열고 닫기 & 렌더링
+    function toggleCalendar() {
+      const panel = document.getElementById("calendar-panel");
+      const btn = document.getElementById("cal-toggle-btn");
+      const isOpen = panel.classList.toggle("open");
+      btn.textContent = isOpen ? "달력 접기 ▲" : "달력 펼치기 ▼";
+      btn.classList.toggle("active", isOpen);
+      if (isOpen) renderCalendar();
+    }
+
+    function moveMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+    }
+
+    function selectCalendarDate(dateStr) {
+      selectedDate = (selectedDate === dateStr) ? "" : dateStr;
       currentPage = 1;
-      const picker = document.getElementById("date-picker");
-      const clearBtn = document.getElementById("date-clear-btn");
-      if (val) {
-        picker.classList.add("active");
-        clearBtn.style.display = "inline-block";
-      } else {
-        picker.classList.remove("active");
-        clearBtn.style.display = "none";
-      }
+      updateCalendarHeader();
+      renderCalendar();
       renderFeed();
     }
 
     function clearDateFilter() {
-      document.getElementById("date-picker").value = "";
-      onDateChange("");
+      selectedDate = "";
+      currentPage = 1;
+      updateCalendarHeader();
+      renderCalendar();
+      renderFeed();
+    }
+
+    function updateCalendarHeader() {
+      const statusText = document.getElementById("cal-status-text");
+      const resetBtn = document.getElementById("cal-reset-btn");
+      if (selectedDate) {
+        const parts = selectedDate.split("-");
+        statusText.textContent = `📅 ${Number(parts[1])}월 ${Number(parts[2])}일 선택됨`;
+        resetBtn.style.display = "inline-block";
+      } else {
+        statusText.textContent = "📅 전체 날짜 보기";
+        resetBtn.style.display = "none";
+      }
+    }
+
+    function renderCalendar() {
+      document.getElementById("cal-month-title").textContent = `${calYear}년 ${calMonth + 1}월`;
+      const grid = document.getElementById("cal-grid");
+      const dows = ["일", "월", "화", "수", "목", "금", "토"];
+      let html = dows.map((d, i) => `<div class="cal-dow ${i === 0 ? 'sun' : (i === 6 ? 'sat' : '')}">${d}</div>`).join("");
+
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const lastDate = new Date(calYear, calMonth + 1, 0).getDate();
+      const todayStr = getTodayKstStr();
+
+      for (let i = 0; i < firstDay; i++) {
+        html += `<div class="cal-day empty"></div>`;
+      }
+
+      for (let day = 1; day <= lastDate; day++) {
+        const mm = String(calMonth + 1).padStart(2, "0");
+        const dd = String(day).padStart(2, "0");
+        const fullDate = `${calYear}-${mm}-${dd}`;
+        const hasData = activeDatesSet.has(fullDate);
+        const isToday = (fullDate === todayStr);
+        const isSelected = (fullDate === selectedDate);
+
+        html += `
+          <button class="cal-day ${isToday ? 'today' : ''} ${isSelected ? 'selected' : ''}" onclick="selectCalendarDate('${fullDate}')">
+            <span>${day}</span>
+            ${hasData ? '<span class="cal-dot"></span>' : ''}
+          </button>
+        `;
+      }
+      grid.innerHTML = html;
     }
 
     function changeFontSize(delta) {
@@ -269,6 +425,10 @@
         const knowData = await knowRes.json();
         allItems = [...newsData, ...knowData];
 
+        // 데이터가 등록된 날짜 목록 수집 (달력 초록 점 표시용)
+        activeDatesSet = new Set(allItems.map(x => toKstDateStr(x.created_at)));
+
+        renderCalendar();
         renderSubTabs();
         renderFeed();
       } catch (e) {
