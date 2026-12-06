@@ -198,17 +198,23 @@
       loadLiveWeather();
       document.getElementById("feed").innerHTML = `<div class="empty">데이터를 불러오는 중입니다...</div>`;
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/knowledge_cards?select=*&order=created_at.desc&limit=100`, {
-          headers: {
-            "apikey": SUPABASE_KEY
-            
-          }
-        });
-        if (!res.ok) {
-          const errText = await res.text();
-          throw new Error(`HTTP ${res.status}: ${errText}`);
-        }
-        allItems = await res.json();
+        const newsFilter = encodeURIComponent('(급뜨는뉴스,정치,연예,스포츠)');
+        const [newsRes, knowRes] = await Promise.all([
+          fetch(`${SUPABASE_URL}/rest/v1/knowledge_cards?select=*&category=in.${newsFilter}&order=created_at.desc&limit=60`, {
+            headers: { "apikey": SUPABASE_KEY }
+          }),
+          fetch(`${SUPABASE_URL}/rest/v1/knowledge_cards?select=*&category=not.in.${newsFilter}&category=neq.${encodeURIComponent('날씨')}&order=created_at.desc&limit=500`, {
+            headers: { "apikey": SUPABASE_KEY }
+          })
+        ]);
+
+        if (!newsRes.ok) throw new Error(`HTTP ${newsRes.status}`);
+        if (!knowRes.ok) throw new Error(`HTTP ${knowRes.status}`);
+
+        const newsData = await newsRes.json();
+        const knowData = await knowRes.json();
+        allItems = [...newsData, ...knowData];
+
         renderSubTabs();
         renderFeed();
       } catch (e) {
