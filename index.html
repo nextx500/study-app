@@ -72,16 +72,17 @@
     .dust-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
     .weather-link { font-size: 0.74rem; color: var(--accent-fg); background: var(--accent); padding: 7px 10px; border-radius: 9px; text-decoration: none; white-space: nowrap; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; }
 
-    /* 3. 외부 앱 바로가기 */
-    .quick-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
-    .quick-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 2px; text-decoration: none; color: var(--text); font-size: 0.71rem; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap; }
+    /* 3. 외부 앱 바로가기 (6개: 카카오톡·네이버·유튜브·틱톡·네이버지도·일정보기) */
+    .quick-bar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-bottom: 10px; }
+    .quick-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 7px 1px; text-decoration: none; color: var(--text); font-size: 0.65rem; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap; }
     .quick-btn:active { transform: scale(0.96); border-color: var(--accent); }
-    .app-badge { width: 24px; height: 24px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 0.76rem; font-weight: 900; }
+    .app-badge { width: 23px; height: 23px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 900; }
     .app-kakao { background: #fee500; color: #191919; }
     .app-naver { background: #03c75a; color: #ffffff; }
     .app-yt { background: #ff0033; color: #ffffff; }
     .app-tiktok { background: #111827; color: #ffffff; border: 1px solid #374151; }
     .app-map { background: #2563eb; color: #ffffff; }
+    .app-cal { background: #10b981; color: #042f22; }
 
     /* 4. 달력 */
     .cal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 11px 13px; margin-bottom: 12px; box-shadow: var(--shadow); }
@@ -117,12 +118,13 @@
     .unread-btn { height: 38px; padding: 0 11px; background: var(--surface); border: 1px solid var(--border); border-radius: 11px; color: var(--text-muted); font-size: 0.77rem; font-weight: 700; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
     .unread-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 
-    /* 6. 메인 탭 (5개) */
-    .main-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; background: var(--surface); padding: 4px; border-radius: 13px; border: 1px solid var(--border); margin-bottom: 10px; }
-    .main-tab { background: transparent; border: none; color: var(--text-muted); padding: 8px 2px; border-radius: 9px; font-size: 0.74rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 2px; white-space: nowrap; transition: 0.15s; }
+    /* 6. 메인 탭 (6개) */
+    .main-tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; background: var(--surface); padding: 4px; border-radius: 13px; border: 1px solid var(--border); margin-bottom: 10px; }
+    .main-tab { background: transparent; border: none; color: var(--text-muted); padding: 8px 1px; border-radius: 9px; font-size: 0.71rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; transition: 0.15s; }
     .main-tab.active { background: var(--accent); color: var(--accent-fg); }
     .main-tab[data-main="coupang"].active { background: #ef4444; color: #ffffff; }
     .main-tab[data-main="credit"].active { background: #2563eb; color: #ffffff; }
+    .main-tab[data-main="fx"].active { background: #d97706; color: #ffffff; }
 
     .sub-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
     .sub-tabs::-webkit-scrollbar { display: none; }
@@ -217,7 +219,7 @@
     .tool-sub { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; margin-bottom: 9px; }
     .tool-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
     .tool-label { display: block; font-size: 0.7rem; color: var(--text-muted); font-weight: 700; margin-bottom: 3px; }
-    .tool-select, .tool-num { width: 100%; height: 36px; background: var(--surface-inset); border: 1px solid var(--border); border-radius: 9px; padding: 0 9px; color: var(--text); font-size: 0.82rem; font-weight: 700; outline: none; }
+    .tool-select, .tool-num { width: 100%; height: 36px; background: var(--surface-inset); border: 1px solid var(--border); border-radius: 9px; padding: 0 9px; color: var(--text); font-size: 0.8rem; font-weight: 700; outline: none; }
     .calc-result-card { background: var(--surface-inset); border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
     .calc-cell-lbl { font-size: 0.69rem; color: var(--text-muted); font-weight: 700; }
     .calc-cell-val { font-size: 0.88rem; font-weight: 900; margin-top: 2px; }
@@ -312,7 +314,7 @@
   <!-- 2. 날씨 -->
   <div id="weather-area"></div>
 
-  <!-- 3. 외부 앱 바로가기 -->
+  <!-- 3. 외부 앱 바로가기 (네이버지도 옆에 일정보기 추가) -->
   <div class="quick-bar">
     <a class="quick-btn" href="kakaotalk://launch" onclick="openAppFallback(event, 'kakaotalk://launch', 'https://www.kakaocorp.com/page/service/service/KakaoTalk')">
       <span class="app-badge app-kakao">TALK</span>
@@ -333,6 +335,10 @@
     <a class="quick-btn" href="nmap://map" onclick="openAppFallback(event, 'nmap://map', 'https://m.map.naver.com')">
       <span class="app-badge app-map">M</span>
       <span>네이버지도</span>
+    </a>
+    <a class="quick-btn" href="https://timetreeapp.com/calendars/YEr8RVMQmYmc" target="_blank" rel="noopener">
+      <span class="app-badge app-cal">일정</span>
+      <span>일정보기</span>
     </a>
   </div>
 
@@ -373,7 +379,7 @@
     </button>
   </div>
 
-  <!-- 6. 메인 탭 (5개) -->
+  <!-- 6. 메인 탭 (6개: 뉴스·상식·저장함·쿠팡추천·크레딧계산·환율계산) -->
   <div class="main-tabs">
     <button class="main-tab active" data-main="news">
       <span>뉴스</span>
@@ -389,6 +395,9 @@
     </button>
     <button class="main-tab" data-main="credit">
       <span>크레딧계산</span>
+    </button>
+    <button class="main-tab" data-main="fx">
+      <span>환율계산</span>
     </button>
   </div>
 
@@ -419,24 +428,30 @@
     <div id="cp-result-area"></div>
   </div>
 
-  <!-- 8-B. 크레딧계산 탭 (힉스필드 계산기 → 달러·위안·엔화 환율 계산기) -->
+  <!-- 8-B. 크레딧계산 탭 (힉스필드 엔진 선택 + 초수별 크레딧·할인가·정가) -->
   <div id="credit-calc-box" style="display:none;">
-    <!-- 1) 힉스필드 제작 크레딧 & 원화 계산기 -->
     <div class="tool-box">
       <div class="tool-title">
         <span>힉스필드 엔진·초수 비용 계산기</span>
         <span style="font-size:0.7rem; color:var(--accent);">11/13 연 68만(월 3,000크레딧)</span>
       </div>
-      <div class="tool-sub">할인 적용 1크레딧 ≈ 188.89원 · 할인 전(월 170,280원/3,000크레딧) ≈ 56.76원 기준</div>
+      <div class="tool-sub">할인 적용 1크레딧 ≈ 188.89원 · 할인 전(월 170,280원/3,000크레딧) ≈ 56.76원 기준 (초당 크레딧은 직접 수정 가능)</div>
       <div class="tool-grid-2">
         <div>
-          <label class="tool-label" for="hf-engine">엔진 선택</label>
+          <label class="tool-label" for="hf-engine">힉스필드 엔진 선택</label>
           <select class="tool-select" id="hf-engine" onchange="onHfEngineChange()">
-            <option value="7">Seedance 2.5 (720p · 7크레딧/초)</option>
-            <option value="3">Seedance 2.5 (480p · 3크레딧/초)</option>
-            <option value="2.5">MAGI-2 (웹 · 2.5크레딧/초)</option>
-            <option value="4">Wan 2.5 Speak 1080p (4크레딧/초)</option>
-            <option value="1.2">Wan 2.5 Speak 480p (1.2크레딧/초)</option>
+            <option value="7">Seedance 2.5 (720p · 7cr/초)</option>
+            <option value="3">Seedance 2.5 (480p · 3cr/초)</option>
+            <option value="2.5">MAGI-2 (웹 · 2.5cr/초)</option>
+            <option value="4">Wan 2.5 Speak 1080p (4cr/초)</option>
+            <option value="1.2">Wan 2.5 Speak 480p (1.2cr/초)</option>
+            <option value="5">Kling 1.6 / 2.x (5cr/초)</option>
+            <option value="8">Veo 2 / 3 (8cr/초)</option>
+            <option value="4.5">Minimax Hailuo (4.5cr/초)</option>
+            <option value="3.5">Luma Ray 2 (3.5cr/초)</option>
+            <option value="3">PixVerse v4 (3cr/초)</option>
+            <option value="5">Runway Gen-3 / Gen-4 (5cr/초)</option>
+            <option value="1">직접 입력 (1cr/초 시작)</option>
           </select>
         </div>
         <div>
@@ -456,8 +471,10 @@
       </div>
       <div class="calc-result-card" id="hf-calc-out"></div>
     </div>
+  </div>
 
-    <!-- 2) 달러 · 위안 · 엔화 ↔ 한화 양방향 계산기 (힉스필드 계산기 바로 아래) -->
+  <!-- 8-C. 환율계산 탭 (달러·위안·엔화 ↔ 한화 양방향) -->
+  <div id="fx-calc-box" style="display:none;">
     <div class="tool-box">
       <div class="tool-title">
         <span>달러·위안·엔화 ↔ 한화 환율 계산기</span>
@@ -1125,7 +1142,7 @@
 
     function renderSubTabs() {
       const box = document.getElementById("sub-tabs");
-      if (mainTab === "saved" || mainTab === "coupang" || mainTab === "credit") { box.innerHTML = ""; return; }
+      if (mainTab === "saved" || mainTab === "coupang" || mainTab === "credit" || mainTab === "fx") { box.innerHTML = ""; return; }
       const list = mainTab === "news" ? NEWS_CATS : KNOW_CATS;
       box.innerHTML = list.map(cat =>
         `<button class="sub-tab ${subCat === cat ? 'active' : ''}" onclick="selectSubCat('${cat}')">${cat}</button>`
@@ -1151,7 +1168,7 @@
       const pagination = document.getElementById("pagination");
       const newsSet = new Set(["급뜨는뉴스", "정치", "연예", "스포츠", "해외뉴스"]);
 
-      if (mainTab === "credit") {
+      if (mainTab === "credit" || mainTab === "fx") {
         statusBar.innerHTML = "";
         pagination.innerHTML = "";
         feed.innerHTML = "";
@@ -1523,10 +1540,12 @@
 
         const isCp = mainTab === "coupang";
         const isCredit = mainTab === "credit";
-        const hideFeedTools = isCp || isCredit;
+        const isFx = mainTab === "fx";
+        const hideFeedTools = isCp || isCredit || isFx;
 
         document.getElementById("coupang-quick-box").style.display = isCp ? "block" : "none";
         document.getElementById("credit-calc-box").style.display = isCredit ? "block" : "none";
+        document.getElementById("fx-calc-box").style.display = isFx ? "block" : "none";
         document.getElementById("cal-wrapper").style.display = hideFeedTools ? "none" : "block";
         document.getElementById("filter-row").style.display = hideFeedTools ? "none" : "flex";
 
