@@ -21,6 +21,8 @@
       --accent-soft: rgba(16, 185, 129, 0.14);
       --amber: #f59e0b;
       --red: #f43f5e;
+      --read-bg: #0e1624;
+      --read-border: #10b98166;
       --shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
       --fs: 16px;
     }
@@ -38,6 +40,8 @@
       --accent-soft: rgba(5, 150, 105, 0.11);
       --amber: #d97706;
       --red: #e11d48;
+      --read-bg: #e6f4ef;
+      --read-border: #05966988;
       --shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
     }
 
@@ -48,7 +52,7 @@
     svg.ico { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
     svg.ico-sm { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
-    /* 1. 상단 헤더 (모바일 1줄 고정) */
+    /* 1. 상단 헤더 */
     .header-box { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 6px; }
     .title-wrap { min-width: 0; flex: 1; }
     .today-pill { font-size: 0.72rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 4px; }
@@ -60,7 +64,7 @@
     .ctrl-btn:active { transform: scale(0.95); }
     .ctrl-btn.push-on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 
-    /* 2. 날씨 미니 대시보드 */
+    /* 2. 날씨 */
     .weather-banner { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 11px 13px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; box-shadow: var(--shadow); }
     .weather-title { font-size: 0.86rem; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 5px; }
     .weather-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; font-weight: 600; }
@@ -68,7 +72,7 @@
     .dust-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
     .weather-link { font-size: 0.74rem; color: var(--accent-fg); background: var(--accent); padding: 7px 10px; border-radius: 9px; text-decoration: none; white-space: nowrap; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; }
 
-    /* 3. 외부 앱 바로가기 (브랜드 심볼) */
+    /* 3. 외부 앱 바로가기 */
     .quick-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
     .quick-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 2px; text-decoration: none; color: var(--text); font-size: 0.71rem; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap; }
     .quick-btn:active { transform: scale(0.96); border-color: var(--accent); }
@@ -79,7 +83,7 @@
     .app-tiktok { background: #111827; color: #ffffff; border: 1px solid #374151; }
     .app-map { background: #2563eb; color: #ffffff; }
 
-    /* 4. 달력 (기본 펼침 상태) */
+    /* 4. 달력 */
     .cal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 11px 13px; margin-bottom: 12px; box-shadow: var(--shadow); }
     .cal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .cal-status { font-size: 0.82rem; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 6px; }
@@ -103,7 +107,7 @@
     .cal-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); margin-top: 2px; }
     .cal-day.selected .cal-dot { background: var(--accent-fg); }
 
-    /* 5. 검색창 & 안 읽은 글 필터 */
+    /* 5. 검색 & 필터 */
     .filter-row { display: flex; gap: 6px; margin-bottom: 10px; }
     .search-wrap { position: relative; flex: 1; display: flex; align-items: center; }
     .search-ico { position: absolute; left: 11px; color: var(--text-muted); pointer-events: none; display: flex; }
@@ -113,17 +117,18 @@
     .unread-btn { height: 38px; padding: 0 11px; background: var(--surface); border: 1px solid var(--border); border-radius: 11px; color: var(--text-muted); font-size: 0.77rem; font-weight: 700; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
     .unread-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 
-    /* 6. 메인 탭 & 세부 카테고리 */
-    .main-tabs { display: grid; grid-template-columns: 1fr 1fr 0.8fr; gap: 5px; background: var(--surface); padding: 4px; border-radius: 13px; border: 1px solid var(--border); margin-bottom: 10px; }
-    .main-tab { background: transparent; border: none; color: var(--text-muted); padding: 9px 6px; border-radius: 9px; font-size: 0.86rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; transition: 0.15s; }
+    /* 6. 메인 탭 (4개: 뉴스, 상식, 저장함, 쿠팡검수) */
+    .main-tabs { display: grid; grid-template-columns: 1fr 1fr 0.9fr 1.15fr; gap: 4px; background: var(--surface); padding: 4px; border-radius: 13px; border: 1px solid var(--border); margin-bottom: 10px; }
+    .main-tab { background: transparent; border: none; color: var(--text-muted); padding: 9px 4px; border-radius: 9px; font-size: 0.81rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; transition: 0.15s; }
     .main-tab.active { background: var(--accent); color: var(--accent-fg); }
+    .main-tab[data-main="coupang"].active { background: #ef4444; color: #ffffff; }
 
     .sub-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
     .sub-tabs::-webkit-scrollbar { display: none; }
     .sub-tab { background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); padding: 5px 12px; border-radius: 999px; font-size: 0.79rem; font-weight: 700; white-space: nowrap; cursor: pointer; }
     .sub-tab.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
 
-    /* 7. 오늘의 3줄 브리핑 카드 */
+    /* 7. 오늘의 3줄 브리핑 */
     .briefing-box { background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.08)); border: 1px solid var(--accent); border-radius: 15px; padding: 13px 14px; margin-bottom: 12px; }
     .briefing-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
     .briefing-label { font-size: 0.8rem; font-weight: 800; color: var(--accent); display: inline-flex; align-items: center; gap: 5px; }
@@ -132,11 +137,13 @@
 
     .status-bar { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 9px; padding: 0 2px; font-weight: 600; }
 
-    /* 8. 콘텐츠 카드 (분야별 컬러 코딩 & 3버튼 정렬) */
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow); transition: opacity 0.2s; }
-    .card.is-read { opacity: 0.62; }
-    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; gap: 8px; }
+    /* 8. 콘텐츠 카드 (읽음 색상 변화 + 자동 생성 썸네일) */
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow); transition: background 0.2s, border-color 0.2s; }
+    .card.is-read { background: var(--read-bg); border-color: var(--read-border); }
+    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; gap: 6px; }
+    .head-left { display: flex; align-items: center; gap: 6px; }
     .badge { font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 7px; white-space: nowrap; }
+    .read-tag { font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 6px; background: var(--accent); color: var(--accent-fg); }
     .badge-hot { background: rgba(244, 63, 94, 0.16); color: #fb7185; }
     .badge-pol { background: rgba(59, 130, 246, 0.16); color: #60a5fa; }
     .badge-ent { background: rgba(168, 85, 247, 0.16); color: #c084fc; }
@@ -150,16 +157,18 @@
     body.light .badge-wor { color: #0891b2; }
     body.light .badge-kno { color: #b45309; }
 
-    .head-right { display: flex; align-items: center; gap: 7px; }
-    .date { font-size: 0.73rem; color: var(--text-muted); font-weight: 600; white-space: nowrap; }
+    .head-right { display: flex; align-items: center; gap: 6px; }
+    .date { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; white-space: nowrap; }
     .mini-icon-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text-muted); height: 26px; padding: 0 7px; border-radius: 7px; font-size: 0.7rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; }
-    .mini-icon-btn.read-on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .mini-icon-btn.read-on { border-color: var(--accent); color: var(--accent-fg); background: var(--accent); }
     .mini-icon-btn.saved { border-color: var(--amber); color: var(--amber); background: rgba(245, 158, 11, 0.14); }
+
+    .card-thumb-wrap { width: 100%; aspect-ratio: 16 / 9; border-radius: 11px; overflow: hidden; margin-bottom: 10px; background: var(--surface-inset); border: 1px solid var(--border); }
+    .card-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .title { font-size: 1.05rem; font-weight: 800; margin-bottom: 10px; line-height: 1.42; color: var(--text); word-break: keep-all; }
     .summary { background: var(--surface-inset); border-left: 3px solid var(--accent); padding: 11px 12px; border-radius: 10px; font-size: 0.89rem; white-space: pre-line; color: var(--text); margin-bottom: 11px; line-height: 1.62; }
 
-    /* 하단 3버튼 툴바 */
     .card-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .act-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 9px 4px; border-radius: 10px; font-size: 0.76rem; font-weight: 700; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; transition: 0.15s; }
     .act-btn:active { transform: scale(0.97); }
@@ -175,6 +184,28 @@
     .opt-btn.wrong { background: rgba(244, 63, 94, 0.18); border-color: var(--red); color: var(--red); }
     .quiz-exp { display: none; font-size: 0.83rem; margin-top: 7px; padding: 10px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
     .quiz-exp.show { display: block; }
+
+    /* 9. 쿠팡 파트너스 3% 쇼츠 가치 검수기 */
+    .cp-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .cp-title { font-size: 1rem; font-weight: 800; color: var(--text); margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+    .cp-desc { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px; }
+    .cp-field { margin-bottom: 10px; }
+    .cp-label { display: block; font-size: 0.76rem; font-weight: 800; color: var(--text-muted); margin-bottom: 4px; }
+    .cp-input, .cp-textarea { width: 100%; background: var(--surface-inset); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; color: var(--text); font-size: 0.85rem; outline: none; }
+    .cp-input:focus, .cp-textarea:focus { border-color: #ef4444; }
+    .cp-textarea { min-height: 76px; resize: vertical; line-height: 1.5; }
+    .cp-api-row { display: flex; gap: 6px; }
+    .cp-save-key { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 0 12px; border-radius: 10px; font-size: 0.76rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .cp-submit { width: 100%; background: #ef4444; color: #ffffff; border: none; padding: 12px; border-radius: 11px; font-size: 0.9rem; font-weight: 800; cursor: pointer; margin-top: 4px; }
+    .cp-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .cp-result { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow); }
+    .cp-score-box { display: flex; justify-content: space-between; align-items: center; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
+    .cp-score-num { font-size: 1.45rem; font-weight: 900; color: #ef4444; }
+    .cp-sec { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .cp-sec:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .cp-sec-title { font-size: 0.82rem; font-weight: 800; color: var(--accent); margin-bottom: 5px; }
+    .cp-sec-body { font-size: 0.86rem; color: var(--text); white-space: pre-line; line-height: 1.6; }
 
     .pagination { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 16px; }
     .page-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 8px 15px; border-radius: 10px; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
@@ -210,7 +241,7 @@
     </div>
   </div>
 
-  <!-- 2. 날씨 영역 -->
+  <!-- 2. 날씨 -->
   <div id="weather-area"></div>
 
   <!-- 3. 외부 앱 바로가기 -->
@@ -237,8 +268,8 @@
     </a>
   </div>
 
-  <!-- 4. 달력 (기본 펼침 상태) -->
-  <div class="cal-box">
+  <!-- 4. 달력 -->
+  <div class="cal-box" id="cal-wrapper">
     <div class="cal-top">
       <span class="cal-status" id="cal-status-text">
         <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -259,8 +290,8 @@
     </div>
   </div>
 
-  <!-- 5. 검색창 & 안 읽은 글만 보기 -->
-  <div class="filter-row">
+  <!-- 5. 검색 & 안 읽은 글 필터 -->
+  <div class="filter-row" id="filter-row">
     <div class="search-wrap">
       <span class="search-ico">
         <svg class="ico-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -274,7 +305,7 @@
     </button>
   </div>
 
-  <!-- 6. 메인 탭 & 세부 카테고리 -->
+  <!-- 6. 메인 탭 (4개) -->
   <div class="main-tabs">
     <button class="main-tab active" data-main="news">
       <svg class="ico" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/></svg>
@@ -288,6 +319,10 @@
       <svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
       <span>저장함</span>
     </button>
+    <button class="main-tab" data-main="coupang">
+      <svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span>쿠팡검수</span>
+    </button>
   </div>
 
   <div class="sub-tabs" id="sub-tabs"></div>
@@ -295,10 +330,45 @@
   <!-- 7. 오늘의 3줄 브리핑 -->
   <div id="briefing-area"></div>
 
-  <!-- 8. 피드 목록 -->
-  <div class="status-bar" id="status-bar"></div>
-  <div id="feed"><div class="empty">최신 브리핑을 불러오는 중입니다...</div></div>
-  <div class="pagination" id="pagination"></div>
+  <!-- 8. 쿠팡 쇼츠 3% 가치 검수기 섹션 -->
+  <div id="coupang-section" style="display:none;">
+    <div class="cp-panel">
+      <div class="cp-title">
+        <svg class="ico" style="color:#ef4444" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span>쿠팡 파트너스(3%) 쇼츠 가치 검수기</span>
+      </div>
+      <div class="cp-desc">쿠팡 링크와 상품명(또는 복사한 후기/상세 내용)을 넣으면 쇼츠 제작 가치 점수와 15~30초 대본을 즉시 뽑아줍니다.</div>
+
+      <div class="cp-field">
+        <label class="cp-label">1. Gemini API 키 (최초 1회 입력 시 기기에 자동 저장)</label>
+        <div class="cp-api-row">
+          <input type="password" class="cp-input" id="cp-api-key" placeholder="AIzaSy... 키 붙여넣기" />
+          <button class="cp-save-key" onclick="saveCoupangApiKey()">키 저장</button>
+        </div>
+      </div>
+
+      <div class="cp-field">
+        <label class="cp-label">2. 쿠팡 상품 링크 (파트너스 링크 또는 일반 상품 URL)</label>
+        <input type="url" class="cp-input" id="cp-url" placeholder="https://link.coupang.com/... 또는 https://www.coupang.com/..." />
+      </div>
+
+      <div class="cp-field">
+        <label class="cp-label">3. 상품명 및 가격 · 후기 요약 (쿠팡에서 상품명/후기 몇 줄 복사해 넣으면 정확도 2배)</label>
+        <textarea class="cp-textarea" id="cp-info" placeholder="예: 곰곰 무선 미니 청소기 29,900원 / 흡입력 좋다는 후기 많고 차 안이나 책상 먼지 청소용으로 인기, 소음이 약간 있다는 평 있음"></textarea>
+      </div>
+
+      <button class="cp-submit" id="cp-submit-btn" onclick="analyzeCoupangProduct()">쇼츠 가치 검수 및 15~30초 대본 생성</button>
+    </div>
+
+    <div id="cp-result-area"></div>
+  </div>
+
+  <!-- 9. 피드 목록 -->
+  <div id="feed-wrapper">
+    <div class="status-bar" id="status-bar"></div>
+    <div id="feed"><div class="empty">최신 브리핑을 불러오는 중입니다...</div></div>
+    <div class="pagination" id="pagination"></div>
+  </div>
 
   <script>
     const SUPABASE_URL = "https://qupepporotgngdkrwojt.supabase.co";
@@ -400,6 +470,16 @@
       document.body.classList.add("light");
       document.getElementById("theme-btn").textContent = "🌙";
       document.getElementById("theme-meta").setAttribute("content", "#f1f5f9");
+    }
+
+    const savedCpKey = localStorage.getItem("cp_gemini_key") || "";
+    if (savedCpKey) document.getElementById("cp-api-key").value = savedCpKey;
+
+    function saveCoupangApiKey() {
+      const val = document.getElementById("cp-api-key").value.trim();
+      if (!val) { alert("API 키를 입력해 주세요."); return; }
+      localStorage.setItem("cp_gemini_key", val);
+      alert("API 키가 이 기기에 안전하게 저장되었습니다.");
     }
 
     function toggleTheme() {
@@ -552,6 +632,27 @@
       renderFeed();
     }
 
+    function getAutoImageUrl(item) {
+      const isNews = ["급뜨는뉴스", "정치", "연예", "스포츠", "해외뉴스"].includes(item.category);
+      const basePrompt = (isNews && item.quiz_explanation)
+        ? item.quiz_explanation
+        : `${item.category} ${item.title} editorial modern clean illustration`;
+      const encoded = encodeURIComponent(basePrompt);
+      return `https://image.pollinations.ai/prompt/${encoded}?width=640&height=360&nologo=true&seed=${item.id}`;
+    }
+
+    function copyTextDirect(btn, text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const origHtml = btn.innerHTML;
+        btn.classList.add("copied");
+        btn.innerHTML = `<svg class="ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>복사됨</span>`;
+        setTimeout(() => {
+          btn.classList.remove("copied");
+          btn.innerHTML = origHtml;
+        }, 1600);
+      });
+    }
+
     function copyContent(btn, id, type) {
       const item = allItems.find(x => x.id === id);
       if (!item) return;
@@ -580,16 +681,7 @@
           `#오늘의뉴스 #1분상식 #${item.category.replace(/[^가-힣a-zA-Z0-9]/g, "")}`
         ].join("\n");
       }
-
-      navigator.clipboard.writeText(textToCopy).then(() => {
-        const origHtml = btn.innerHTML;
-        btn.classList.add("copied");
-        btn.innerHTML = `<svg class="ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>복사됨</span>`;
-        setTimeout(() => {
-          btn.classList.remove("copied");
-          btn.innerHTML = origHtml;
-        }, 1600);
-      });
+      copyTextDirect(btn, textToCopy);
     }
 
     function getBadgeClass(cat) {
@@ -721,7 +813,7 @@
 
     function renderSubTabs() {
       const box = document.getElementById("sub-tabs");
-      if (mainTab === "saved") { box.innerHTML = ""; return; }
+      if (mainTab === "saved" || mainTab === "coupang") { box.innerHTML = ""; return; }
       const list = mainTab === "news" ? NEWS_CATS : KNOW_CATS;
       box.innerHTML = list.map(cat =>
         `<button class="sub-tab ${subCat === cat ? 'active' : ''}" onclick="selectSubCat('${cat}')">${cat}</button>`
@@ -742,6 +834,8 @@
     }
 
     function renderFeed() {
+      if (mainTab === "coupang") return;
+
       const feed = document.getElementById("feed");
       const statusBar = document.getElementById("status-bar");
       const pagination = document.getElementById("pagination");
@@ -796,6 +890,7 @@
         const isSaved = bookmarks.includes(item.id);
         const isRead = readIds.includes(item.id);
         const dateTimeStr = formatKstDateTime(item.created_at);
+        const imgUrl = getAutoImageUrl(item);
 
         let bottomHtml = "";
         if (isNews) {
@@ -847,12 +942,18 @@
         return `
           <div class="card ${isRead ? 'is-read' : ''}">
             <div class="card-head">
-              <span class="badge ${getBadgeClass(item.category)}">${item.category}</span>
+              <div class="head-left">
+                <span class="badge ${getBadgeClass(item.category)}">${item.category}</span>
+                ${isRead ? '<span class="read-tag">읽음완료</span>' : ''}
+              </div>
               <div class="head-right">
                 <span class="date">${dateTimeStr}</span>
                 <button class="mini-icon-btn ${isRead ? 'read-on' : ''}" onclick="markAsRead(${item.id})" title="읽음 표시">✓</button>
                 <button class="mini-icon-btn ${isSaved ? 'saved' : ''}" onclick="toggleBookmark(${item.id})" title="저장">★</button>
               </div>
+            </div>
+            <div class="card-thumb-wrap">
+              <img class="card-thumb" src="${imgUrl}" alt="" loading="lazy" onerror="this.parentElement.style.display='none'" />
             </div>
             <div class="title">${item.title}</div>
             <div class="summary">${item.summary}</div>
@@ -896,6 +997,143 @@
       }
     }
 
+    let lastCoupangData = null;
+
+    async function analyzeCoupangProduct() {
+      const apiKey = document.getElementById("cp-api-key").value.trim();
+      const prodUrl = document.getElementById("cp-url").value.trim();
+      const prodInfo = document.getElementById("cp-info").value.trim();
+
+      if (!apiKey) {
+        alert("먼저 위 칸에 본인의 Gemini API 키를 입력해 주세요!");
+        return;
+      }
+      if (!prodUrl && !prodInfo) {
+        alert("쿠팡 상품 링크 또는 상품명·후기 정보를 입력해 주세요!");
+        return;
+      }
+
+      localStorage.setItem("cp_gemini_key", apiKey);
+
+      const btn = document.getElementById("cp-submit-btn");
+      const resArea = document.getElementById("cp-result-area");
+      btn.disabled = true;
+      btn.textContent = "AI가 상품성과 후기·쇼츠 대본을 분석하는 중...";
+      resArea.innerHTML = `<div class="empty">상품 경쟁력과 쇼츠 전환율을 분석 중입니다 (약 5~10초 소요)...</div>`;
+
+      const prompt = `
+당신은 쿠팡 파트너스(수수료 3%) 숏폼 커머스 전문 PD이자 상품 분석가입니다.
+사용자가 제공한 쿠팡 상품 링크와 상품·후기 정보를 분석하여 쇼츠 제작 가치가 있는지 냉철하게 검수하고, 15~30초 분량의 전환율 높은 쇼츠 대본을 작성하세요.
+
+[입력 정보]
+- 상품 링크: ${prodUrl || "미입력"}
+- 상품명/가격/후기 정보: ${prodInfo || "링크 URL 텍스트 단서 기반으로 추론"}
+
+반드시 아래 순수 JSON 객체 형식으로만 응답하세요 (마크다운 기호 없이 JSON만 출력):
+{
+  "product_name": "추정 또는 입력된 핵심 상품명",
+  "shorts_score": 85,
+  "score_verdict": "강력 추천 / 조건부 추천 / 비추천 중 하나 + 한 줄 핵심 이유",
+  "pros_cons": "장점 3가지와 단점 2가지를 불릿으로 명확히 정리",
+  "target_age": "주 사용 연령대 및 가장 잘 팔리는 핵심 타겟층(성별·상황)",
+  "review_analysis": "실제 구매 후기 패턴 분석(가장 만족하는 포인트 + 구매 전 망설이는 의문점 및 영상 해결책)",
+  "competitors": "경쟁 제품·유사 제품(다이소, 알리, 타 브랜드 등) 대비 이 제품의 차별점과 가격 방어 논리",
+  "shorts_script": "[0~3초 후킹]\\n...\\n\\n[4~18초 시연·후기 핵심]\\n...\\n\\n[19~25초 구매 유도 마무리]\\n(고정댓글 링크 유도 멘트 포함)",
+  "visual_prompt": "9:16 vertical commercial product showcase video prompt in English for Higgsfield AI"
+}
+      `;
+
+      const models = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"];
+      let parsed = null;
+      let lastErr = "";
+
+      for (const m of models) {
+        try {
+          const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { responseMimeType: "application/json" }
+            })
+          });
+          if (!r.ok) {
+            lastErr = `HTTP ${r.status}`;
+            continue;
+          }
+          const json = await r.json();
+          const rawText = json.candidates[0].content.parts[0].text;
+          parsed = JSON.parse(rawText);
+          break;
+        } catch (e) {
+          lastErr = e.message;
+        }
+      }
+
+      btn.disabled = false;
+      btn.textContent = "쇼츠 가치 검수 및 15~30초 대본 생성";
+
+      if (!parsed) {
+        resArea.innerHTML = `<div class="empty">분석 오류 (${lastErr}). API 키가 올바른지 확인 후 다시 시도해 주세요.</div>`;
+        return;
+      }
+
+      lastCoupangData = parsed;
+      resArea.innerHTML = `
+        <div class="cp-result">
+          <div class="cp-score-box">
+            <div>
+              <div style="font-size:0.74rem; font-weight:700; color:var(--text-muted);">쇼츠 제작 가치 점수</div>
+              <div style="font-size:0.9rem; font-weight:800; color:var(--text); margin-top:2px;">${parsed.product_name || "검수 완료 상품"}</div>
+              <div style="font-size:0.78rem; color:#ef4444; font-weight:700; margin-top:2px;">${parsed.score_verdict || ""}</div>
+            </div>
+            <div class="cp-score-num">${parsed.shorts_score || 0}점</div>
+          </div>
+
+          <div class="cp-sec">
+            <div class="cp-sec-title">1. 핵심 장·단점 요약</div>
+            <div class="cp-sec-body">${parsed.pros_cons || ""}</div>
+          </div>
+
+          <div class="cp-sec">
+            <div class="cp-sec-title">2. 주 사용 연령대 & 핵심 타겟</div>
+            <div class="cp-sec-body">${parsed.target_age || ""}</div>
+          </div>
+
+          <div class="cp-sec">
+            <div class="cp-sec-title">3. 구매 후기·댓글 핵심 분석</div>
+            <div class="cp-sec-body">${parsed.review_analysis || ""}</div>
+          </div>
+
+          <div class="cp-sec">
+            <div class="cp-sec-title">4. 경쟁·유사 제품 비교</div>
+            <div class="cp-sec-body">${parsed.competitors || ""}</div>
+          </div>
+
+          <div class="cp-sec">
+            <div class="cp-sec-title">5. 15~30초 쇼츠 완성 대본</div>
+            <div class="cp-sec-body" style="background:var(--surface-inset); padding:10px; border-radius:9px;">${parsed.shorts_script || ""}</div>
+          </div>
+
+          <div class="cp-sec">
+            <div class="cp-sec-title">6. AI 영상 프롬프트 (9:16 세로형)</div>
+            <div class="cp-sec-body" style="background:var(--surface-inset); padding:10px; border-radius:9px; font-size:0.8rem;">${parsed.visual_prompt || ""}</div>
+          </div>
+
+          <div class="card-actions" style="grid-template-columns: 1fr 1fr; margin-top:12px;">
+            <button class="act-btn" onclick="copyTextDirect(this, lastCoupangData.shorts_script)">
+              <svg class="ico-sm" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+              <span>쇼츠대본 복사</span>
+            </button>
+            <button class="act-btn" onclick="copyTextDirect(this, lastCoupangData.visual_prompt)">
+              <svg class="ico-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>영상프롬프트 복사</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
     document.querySelectorAll(".main-tab").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".main-tab").forEach(b => b.classList.remove("active"));
@@ -903,9 +1141,16 @@
         mainTab = btn.dataset.main;
         subCat = "전체";
         currentPage = 1;
+
+        const isCp = mainTab === "coupang";
+        document.getElementById("coupang-section").style.display = isCp ? "block" : "none";
+        document.getElementById("feed-wrapper").style.display = isCp ? "none" : "block";
+        document.getElementById("cal-wrapper").style.display = isCp ? "none" : "block";
+        document.getElementById("filter-row").style.display = isCp ? "none" : "flex";
+
         renderSubTabs();
         renderBriefing();
-        renderFeed();
+        if (!isCp) renderFeed();
       });
     });
 
