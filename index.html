@@ -1507,12 +1507,30 @@
 }
       `;
       
-const models = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
-      let parsed = null;
+let parsed = null;
       let lastErr = "";
 
-      for (const m of models) {
-        try {
+      try {
+        // 1. 내 API 키로 실제 사용 가능한 모델 목록 자동 조회
+        const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+        if (!listRes.ok) {
+          throw new Error(`키 인증 실패 (HTTP ${listRes.status})`);
+        }
+        const listJson = await listRes.json();
+        const validModels = (listJson.models || [])
+          .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
+          .map(m => m.name.replace("models/", ""))
+          .filter(name => name.includes("gemini") && !name.includes("vision") && !name.includes("embedding"));
+
+        // flash 계열 우선 정렬
+        validModels.sort((a, b) => (b.includes("flash") ? 1 : 0) - (a.includes("flash") ? 1 : 0));
+
+        if (!validModels.length) {
+          throw new Error("사용 가능한 Gemini 모델을 찾을 수 없습니다.");
+        }
+
+        // 2. 조회된 활성 모델로 순차 호출
+        for (const m of validModels.slice(0, 4)) {
           const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(apiKey)}`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -1522,17 +1540,17 @@ const models = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"]
             })
           });
           if (!r.ok) {
-            lastErr = `HTTP ${r.status}`;
-            await new Promise(res => setTimeout(res, 600));
+            const errBody = await r.text();
+            lastErr = `HTTP ${r.status}: ${errBody.slice(0, 80)}`;
             continue;
           }
           const json = await r.json();
           const rawText = json.candidates[0].content.parts[0].text;
           parsed = JSON.parse(rawText);
           break;
-        } catch (e) {
-          lastErr = e.message;
         }
+      } catch (e) {
+        lastErr = e.message;
       }
 
 
