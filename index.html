@@ -220,9 +220,10 @@
     .tool-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
     .tool-label { display: block; font-size: 0.7rem; color: var(--text-muted); font-weight: 700; margin-bottom: 3px; }
     .tool-select, .tool-num { width: 100%; height: 36px; background: var(--surface-inset); border: 1px solid var(--border); border-radius: 9px; padding: 0 9px; color: var(--text); font-size: 0.8rem; font-weight: 700; outline: none; }
-    .calc-result-card { background: var(--surface-inset); border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
-    .calc-cell-lbl { font-size: 0.69rem; color: var(--text-muted); font-weight: 700; }
-    .calc-cell-val { font-size: 0.88rem; font-weight: 900; margin-top: 2px; }
+    .calc-result-card { background: var(--surface-inset); border: 1px solid var(--border); border-radius: 11px; padding: 10px 10px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; text-align: center; }
+    .calc-cell-lbl { font-size: 0.66rem; color: var(--text-muted); font-weight: 700; }
+    .calc-cell-val { font-size: 0.82rem; font-weight: 900; margin-top: 2px; word-break: break-all; }
+    .calc-cell-val.sec { color: #38bdf8; }
     .calc-cell-val.real { color: var(--accent); }
     .calc-cell-val.orig { color: var(--amber); }
 
@@ -428,14 +429,14 @@
     <div id="cp-result-area"></div>
   </div>
 
-  <!-- 8-B. 크레딧계산 탭 (힉스필드 엔진 선택 + 초수별 크레딧·할인가·정가) -->
+  <!-- 8-B. 크레딧계산 탭 (엔진 선택 + 분·초 입력 + 크레딧·할인가·정가) -->
   <div id="credit-calc-box" style="display:none;">
     <div class="tool-box">
       <div class="tool-title">
-        <span>힉스필드 엔진·초수 비용 계산기</span>
+        <span>힉스필드 엔진·분/초 비용 계산기</span>
         <span style="font-size:0.7rem; color:var(--accent);">11/13 연 68만(월 3,000크레딧)</span>
       </div>
-      <div class="tool-sub">할인 적용 1크레딧 ≈ 188.89원 · 할인 전(월 170,280원/3,000크레딧) ≈ 56.76원 기준 (초당 크레딧은 직접 수정 가능)</div>
+      <div class="tool-sub">분(分)과 초(秒)를 함께 적거나 한 가지만 적어도 자동 합산됩니다 · 1크레딧 할인가 ≈ 188.89원 / 정가 ≈ 56.76원</div>
       <div class="tool-grid-2">
         <div>
           <label class="tool-label" for="hf-engine">힉스필드 엔진 선택</label>
@@ -455,18 +456,28 @@
           </select>
         </div>
         <div>
-          <label class="tool-label" for="hf-sec">만든 초(秒) 수</label>
-          <input type="number" class="tool-num" id="hf-sec" value="10" min="1" step="1" oninput="calcHiggsfield()" />
+          <label class="tool-label" for="hf-cps">초당 크레딧 (직접 수정 가능)</label>
+          <input type="number" class="tool-num" id="hf-cps" value="2.5" min="0.1" step="0.1" oninput="calcHiggsfield()" />
         </div>
       </div>
       <div class="tool-grid-2">
         <div>
-          <label class="tool-label" for="hf-cps">초당 크레딧 (직접 수정 가능)</label>
-          <input type="number" class="tool-num" id="hf-cps" value="7" min="0.1" step="0.1" oninput="calcHiggsfield()" />
+          <label class="tool-label" for="hf-min">만든 분(分) 수</label>
+          <input type="number" class="tool-num" id="hf-min" value="0" min="0" step="1" oninput="calcHiggsfield()" />
         </div>
+        <div>
+          <label class="tool-label" for="hf-sec">만든 초(秒) 수</label>
+          <input type="number" class="tool-num" id="hf-sec" value="10" min="0" step="1" oninput="calcHiggsfield()" />
+        </div>
+      </div>
+      <div class="tool-grid-2">
         <div>
           <label class="tool-label" for="hf-real-won">할인된 1년 결제금액(원)</label>
           <input type="number" class="tool-num" id="hf-real-won" value="680000" min="1000" step="1000" oninput="calcHiggsfield()" />
+        </div>
+        <div>
+          <label class="tool-label">총 반영 시간</label>
+          <div class="tool-num" id="hf-total-time-view" style="display:flex; align-items:center; color:#38bdf8;">0분 10초 (총 10초)</div>
         </div>
       </div>
       <div class="calc-result-card" id="hf-calc-out"></div>
@@ -549,11 +560,18 @@
     }
 
     function calcHiggsfield() {
-      const sec = Math.max(0, Number(document.getElementById("hf-sec").value || 0));
+      const mins = Math.max(0, Number(document.getElementById("hf-min").value || 0));
+      const secs = Math.max(0, Number(document.getElementById("hf-sec").value || 0));
+      const totalSec = (mins * 60) + secs;
       const cps = Math.max(0, Number(document.getElementById("hf-cps").value || 0));
       const realYearWon = Math.max(1, Number(document.getElementById("hf-real-won").value || 680000));
 
-      const usedCredits = sec * cps;
+      const dispMin = Math.floor(totalSec / 60);
+      const dispSec = totalSec % 60;
+      document.getElementById("hf-total-time-view").textContent =
+        `${dispMin.toLocaleString()}분 ${dispSec}초 (총 ${totalSec.toLocaleString()}초)`;
+
+      const usedCredits = totalSec * cps;
       const realPerCredit = realYearWon / 36000;
       const origPerCredit = 170280 / 3000;
 
@@ -561,6 +579,10 @@
       const origCost = Math.round(usedCredits * origPerCredit);
 
       document.getElementById("hf-calc-out").innerHTML = `
+        <div>
+          <div class="calc-cell-lbl">총 반영 초</div>
+          <div class="calc-cell-val sec">${totalSec.toLocaleString()}초</div>
+        </div>
         <div>
           <div class="calc-cell-lbl">소모 크레딧</div>
           <div class="calc-cell-val">${usedCredits.toLocaleString()} cr</div>
