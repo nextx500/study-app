@@ -485,4 +485,710 @@
     function toggleTheme() {
       isLight = !isLight;
       document.body.classList.toggle("light", isLight);
-      localStorage.
+      localStorage.setItem("app_theme", isLight ? "light" : "dark");
+      document.getElementById("theme-btn").textContent = isLight ? "🌙" : "☀️";
+      document.getElementById("theme-meta").setAttribute("content", isLight ? "#f1f5f9" : "#0b1120");
+    }
+
+    function toKstDateStr(isoStr) {
+      const d = new Date(isoStr);
+      const kst = new Date(d.getTime() + 9 * 60 * 60 * 1000);
+      return kst.toISOString().slice(0, 10);
+    }
+
+    function formatKstDateTime(isoStr) {
+      const d = new Date(isoStr);
+      const kst = new Date(d.getTime() + 9 * 60 * 60 * 1000);
+      const m = kst.getUTCMonth() + 1;
+      const day = kst.getUTCDate();
+      const hh = String(kst.getUTCHours()).padStart(2, "0");
+      const mm = String(kst.getUTCMinutes()).padStart(2, "0");
+      return `${m}월 ${day}일 ${hh}:${mm}`;
+    }
+
+    function getTodayKstStr() {
+      const now = new Date();
+      const kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+      return kst.toISOString().slice(0, 10);
+    }
+
+    function toggleCalendar() {
+      const panel = document.getElementById("calendar-panel");
+      const btn = document.getElementById("cal-toggle-btn");
+      const isOpen = panel.classList.toggle("open");
+      btn.textContent = isOpen ? "접기 ▲" : "펼치기 ▼";
+      if (isOpen) renderCalendar();
+    }
+
+    function moveMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+    }
+
+    function selectCalendarDate(dateStr) {
+      selectedDate = (selectedDate === dateStr) ? "" : dateStr;
+      currentPage = 1;
+      updateCalendarHeader();
+      renderCalendar();
+      renderFeed();
+    }
+
+    function clearDateFilter() {
+      selectedDate = "";
+      currentPage = 1;
+      updateCalendarHeader();
+      renderCalendar();
+      renderFeed();
+    }
+
+    function updateCalendarHeader() {
+      const statusText = document.getElementById("cal-status-text");
+      const resetBtn = document.getElementById("cal-reset-btn");
+      const calSvg = `<svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`;
+      if (selectedDate) {
+        const parts = selectedDate.split("-");
+        statusText.innerHTML = `${calSvg}<span>${Number(parts[1])}월 ${Number(parts[2])}일 선택됨</span>`;
+        resetBtn.style.display = "inline-flex";
+      } else {
+        statusText.innerHTML = `${calSvg}<span>전체 날짜 보기</span>`;
+        resetBtn.style.display = "none";
+      }
+    }
+
+    function renderCalendar() {
+      document.getElementById("cal-month-title").textContent = `${calYear}년 ${calMonth + 1}월`;
+      const grid = document.getElementById("cal-grid");
+      const dows = ["일", "월", "화", "수", "목", "금", "토"];
+      let html = dows.map((d, i) => `<div class="cal-dow ${i === 0 ? 'sun' : (i === 6 ? 'sat' : '')}">${d}</div>`).join("");
+
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const lastDate = new Date(calYear, calMonth + 1, 0).getDate();
+      const todayStr = getTodayKstStr();
+
+      for (let i = 0; i < firstDay; i++) {
+        html += `<div class="cal-day empty"></div>`;
+      }
+
+      for (let day = 1; day <= lastDate; day++) {
+        const mm = String(calMonth + 1).padStart(2, "0");
+        const dd = String(day).padStart(2, "0");
+        const fullDate = `${calYear}-${mm}-${dd}`;
+        const hasData = activeDatesSet.has(fullDate);
+        const isToday = (fullDate === todayStr);
+        const isSelected = (fullDate === selectedDate);
+
+        html += `
+          <button class="cal-day ${isToday ? 'today' : ''} ${isSelected ? 'selected' : ''}" onclick="selectCalendarDate('${fullDate}')">
+            <span>${day}</span>
+            ${hasData ? '<span class="cal-dot"></span>' : ''}
+          </button>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    function onSearchInput(val) {
+      searchQuery = val.trim().toLowerCase();
+      document.getElementById("search-clear").style.display = searchQuery ? "block" : "none";
+      currentPage = 1;
+      renderFeed();
+    }
+
+    function clearSearch() {
+      document.getElementById("search-input").value = "";
+      onSearchInput("");
+    }
+
+    function toggleUnreadFilter() {
+      onlyUnread = !onlyUnread;
+      document.getElementById("unread-btn").classList.toggle("active", onlyUnread);
+      currentPage = 1;
+      renderFeed();
+    }
+
+    function changeFontSize(delta) {
+      fontSize = Math.min(21, Math.max(14, fontSize + delta));
+      localStorage.setItem("app_fs", fontSize);
+      document.documentElement.style.setProperty("--fs", fontSize + "px");
+    }
+
+    function toggleBookmark(id) {
+      if (bookmarks.includes(id)) bookmarks = bookmarks.filter(x => x !== id);
+      else bookmarks.push(id);
+      localStorage.setItem("app_bm", JSON.stringify(bookmarks));
+      renderFeed();
+    }
+
+    function markAsRead(id, forceTrue = false) {
+      if (forceTrue) {
+        if (!readIds.includes(id)) readIds.push(id);
+      } else {
+        if (readIds.includes(id)) readIds = readIds.filter(x => x !== id);
+        else readIds.push(id);
+      }
+      localStorage.setItem("app_read", JSON.stringify(readIds));
+      renderFeed();
+    }
+
+    function getAutoImageUrl(item) {
+      const tagMap = {
+        "급뜨는뉴스": "breaking,news,city",
+        "정치": "government,building,city",
+        "연예": "stage,concert,spotlight",
+        "스포츠": "stadium,sports,athlete",
+        "해외뉴스": "globe,world,earth",
+        "쿠팡추천": "gadget,home,minimal",
+        "경제상식": "finance,chart,money",
+        "시사상식": "newspaper,global,modern",
+        "스포츠상식": "trophy,sports,field",
+        "역사·과학상식": "science,space,technology"
+      };
+      const tags = tagMap[item.category] || "minimal,modern,desk";
+      return `https://loremflickr.com/640/360/${tags}?lock=${item.id}`;
+    }
+
+    function copyTextDirect(btn, text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const origHtml = btn.innerHTML;
+        btn.classList.add("copied");
+        btn.innerHTML = `<svg class="ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>복사됨</span>`;
+        setTimeout(() => {
+          btn.classList.remove("copied");
+          btn.innerHTML = origHtml;
+        }, 1600);
+      });
+    }
+
+    function copyByIdField(btn, id, field) {
+      const item = allItems.find(x => x.id === id);
+      if (!item) return;
+      copyTextDirect(btn, item[field] || "");
+    }
+
+    function copyContent(btn, id, type) {
+      const item = allItems.find(x => x.id === id);
+      if (!item) return;
+
+      const lines = (item.summary || "").split("\n").map(s => s.trim()).filter(Boolean);
+      let textToCopy = "";
+
+      if (type === "shorts") {
+        textToCopy = [
+          `[쇼츠·틱톡 30초 대본]`,
+          `후킹: 여러분, "${item.title}" 소식 들으셨나요?`,
+          `핵심1: ${lines[0] || ""}`,
+          `핵심2: ${lines[1] || ""}`,
+          `핵심3: ${lines[2] || ""}`,
+          `마무리: 1분 만에 핵심만 챙기셨다면 구독과 좋아요 부탁드립니다!`
+        ].filter(Boolean).join("\n");
+      } else {
+        const extraDetail = item.detail && !item.detail.startsWith("http") ? `\n\n[상세 배경 및 해설]\n${item.detail}` : "";
+        textToCopy = [
+          `제목: ${item.title}`,
+          ``,
+          `■ 핵심 요약`,
+          ...lines.map(l => `• ${l}`),
+          extraDetail,
+          ``,
+          `#오늘의뉴스 #1분상식 #${item.category.replace(/[^가-힣a-zA-Z0-9]/g, "")}`
+        ].join("\n");
+      }
+      copyTextDirect(btn, textToCopy);
+    }
+
+    function getBadgeClass(cat) {
+      if (cat === "급뜨는뉴스") return "badge-hot";
+      if (cat === "정치") return "badge-pol";
+      if (cat === "연예") return "badge-ent";
+      if (cat === "스포츠") return "badge-spo";
+      if (cat === "해외뉴스") return "badge-wor";
+      if (cat === "쿠팡추천") return "badge-cp";
+      return "badge-kno";
+    }
+
+    function getDustInfo(v, isFine) {
+      if (isFine ? v <= 15 : v <= 30) return { label: "좋음", color: "#10b981" };
+      if (isFine ? v <= 35 : v <= 80) return { label: "보통", color: "#f59e0b" };
+      if (isFine ? v <= 75 : v <= 150) return { label: "나쁨", color: "#f97316" };
+      return { label: "매우나쁨", color: "#f43f5e" };
+    }
+
+    async function loadLiveWeather() {
+      const area = document.getElementById("weather-area");
+      try {
+        const [wRes, aRes] = await Promise.all([
+          fetch("https://api.open-meteo.com/v1/forecast?latitude=37.5145&longitude=127.1059&current=temperature_2m,apparent_temperature,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul&forecast_days=1"),
+          fetch("https://air-quality-api.open-meteo.com/v1/air-quality?latitude=37.5145&longitude=127.1059&current=pm10,pm2_5&timezone=Asia%2FSeoul")
+        ]);
+        const data = await wRes.json();
+        const air = await aRes.json();
+
+        const cur = data.current;
+        const daily = data.daily;
+        const code = cur.weather_code;
+        const sky = code === 0 ? "맑음" : ([1, 2, 3].includes(code) ? "구름 조금" : (code >= 51 ? "비/눈 소식" : "흐림"));
+
+        const pm10 = Math.round(air.current.pm10);
+        const pm25 = Math.round(air.current.pm2_5);
+        const d10 = getDustInfo(pm10, false);
+        const d25 = getDustInfo(pm25, true);
+
+        area.innerHTML = `
+          <div class="weather-banner">
+            <div>
+              <div class="weather-title">
+                <svg class="ico" style="color:var(--amber)" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+                <span>서울 ${sky} · 현재 ${cur.temperature_2m}°C (체감 ${cur.apparent_temperature}°C)</span>
+              </div>
+              <div class="weather-sub">최저 ${daily.temperature_2m_min[0]}° / 최고 ${daily.temperature_2m_max[0]}° · 강수확률 ${daily.precipitation_probability_max[0]}%</div>
+              <div class="dust-line">
+                <span>미세 ${pm10}㎍/㎥ <span class="dust-dot" style="background:${d10.color}"></span>(${d10.label})</span>
+                <span>· 초미세 ${pm25}㎍/㎥ <span class="dust-dot" style="background:${d25.color}"></span>(${d25.label})</span>
+              </div>
+            </div>
+            <a class="weather-link" href="https://weather.naver.com" target="_blank" rel="noopener">상세날씨</a>
+          </div>
+        `;
+      } catch (e) {}
+    }
+
+    function toggleBriefingBox() {
+      hideBriefing = !hideBriefing;
+      localStorage.setItem("app_hide_briefing", hideBriefing ? "1" : "0");
+      renderBriefing();
+    }
+
+    function renderBriefing() {
+      const box = document.getElementById("briefing-area");
+      if (!latestBriefing || mainTab !== "news") {
+        box.innerHTML = "";
+        return;
+      }
+      if (hideBriefing) {
+        box.innerHTML = `
+          <div style="margin-bottom:10px; text-align:right;">
+            <button class="cal-btn" onclick="toggleBriefingBox()">오늘의 3줄 브리핑 펼치기 ▼</button>
+          </div>
+        `;
+        return;
+      }
+      box.innerHTML = `
+        <div class="briefing-box">
+          <div class="briefing-head">
+            <span class="briefing-label">
+              <svg class="ico-sm" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span>오늘의 3줄 핵심 브리핑 (${formatKstDateTime(latestBriefing.created_at)})</span>
+            </span>
+            <button class="briefing-hide" onclick="toggleBriefingBox()">숨기기</button>
+          </div>
+          <div class="briefing-body">${latestBriefing.summary}</div>
+        </div>
+      `;
+    }
+
+    async function loadData() {
+      loadLiveWeather();
+      document.getElementById("feed").innerHTML = `<div class="empty">데이터를 불러오는 중입니다...</div>`;
+      document.getElementById("pagination").innerHTML = "";
+      try {
+        const newsFilter = encodeURIComponent('(급뜨는뉴스,정치,연예,스포츠,해외뉴스)');
+        const [newsRes, knowRes, briefRes] = await Promise.all([
+          fetch(`${SUPABASE_URL}/rest/v1/knowledge_cards?select=*&category=in.${newsFilter}&order=created_at.desc&limit=250`, {
+            headers: { "apikey": SUPABASE_KEY }
+          }),
+          fetch(`${SUPABASE_URL}/rest/v1/knowledge_cards?select=*&category=not.in.${newsFilter}&category=neq.${encodeURIComponent('날씨')}&category=neq.${encodeURIComponent('브리핑')}&order=created_at.desc&limit=500`, {
+            headers: { "apikey": SUPABASE_KEY }
+          }),
+          fetch(`${SUPABASE_URL}/rest/v1/knowledge_cards?select=*&category=eq.${encodeURIComponent('브리핑')}&order=created_at.desc&limit=1`, {
+            headers: { "apikey": SUPABASE_KEY }
+          })
+        ]);
+
+        if (!newsRes.ok) throw new Error(`HTTP ${newsRes.status}`);
+        if (!knowRes.ok) throw new Error(`HTTP ${knowRes.status}`);
+
+        const newsData = await newsRes.json();
+        const knowData = await knowRes.json();
+        const briefData = briefRes.ok ? await briefRes.json() : [];
+
+        latestBriefing = briefData.length ? briefData[0] : null;
+        allItems = [...newsData, ...knowData];
+        activeDatesSet = new Set(allItems.filter(x => x.category !== "쿠팡추천").map(x => toKstDateStr(x.created_at)));
+
+        renderCalendar();
+        renderSubTabs();
+        renderBriefing();
+        renderFeed();
+      } catch (e) {
+        document.getElementById("feed").innerHTML = `<div class="empty">불러오기 오류: ${e.message}</div>`;
+      }
+    }
+
+    function renderSubTabs() {
+      const box = document.getElementById("sub-tabs");
+      if (mainTab === "saved" || mainTab === "coupang") { box.innerHTML = ""; return; }
+      const list = mainTab === "news" ? NEWS_CATS : KNOW_CATS;
+      box.innerHTML = list.map(cat =>
+        `<button class="sub-tab ${subCat === cat ? 'active' : ''}" onclick="selectSubCat('${cat}')">${cat}</button>`
+      ).join("");
+    }
+
+    function selectSubCat(cat) {
+      subCat = cat;
+      currentPage = 1;
+      renderSubTabs();
+      renderFeed();
+    }
+
+    function goPage(page) {
+      currentPage = page;
+      renderFeed();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderFeed() {
+      const feed = document.getElementById("feed");
+      const statusBar = document.getElementById("status-bar");
+      const pagination = document.getElementById("pagination");
+      const newsSet = new Set(["급뜨는뉴스", "정치", "연예", "스포츠", "해외뉴스"]);
+
+      let filtered = allItems.filter(x => x.category !== "날씨" && x.category !== "브리핑");
+
+      if (mainTab === "coupang") {
+        filtered = filtered.filter(x => x.category === "쿠팡추천");
+      } else {
+        filtered = filtered.filter(x => x.category !== "쿠팡추천");
+        if (selectedDate) {
+          filtered = filtered.filter(x => toKstDateStr(x.created_at) === selectedDate);
+        }
+        if (onlyUnread) {
+          filtered = filtered.filter(x => !readIds.includes(x.id));
+        }
+        if (searchQuery) {
+          filtered = filtered.filter(x =>
+            (x.title || "").toLowerCase().includes(searchQuery) ||
+            (x.summary || "").toLowerCase().includes(searchQuery) ||
+            (x.category || "").toLowerCase().includes(searchQuery)
+          );
+        }
+
+        if (mainTab === "saved") {
+          filtered = filtered.filter(x => bookmarks.includes(x.id));
+        } else if (mainTab === "news") {
+          filtered = filtered.filter(x => newsSet.has(x.category));
+          if (subCat !== "전체") filtered = filtered.filter(x => x.category === subCat);
+        } else {
+          filtered = filtered.filter(x => !newsSet.has(x.category));
+          if (subCat !== "전체") filtered = filtered.filter(x => x.category === subCat);
+        }
+      }
+
+      if (!filtered.length) {
+        statusBar.innerHTML = "";
+        pagination.innerHTML = "";
+        const msg = mainTab === "coupang"
+          ? "아직 자동 추천된 쿠팡 아이템이 없습니다. 다음 자동 실행 후 자동으로 쌓이며, 위 입력창에서 1줄 즉시 검수는 바로 사용 가능합니다."
+          : "조건에 맞는 뉴스·상식이 없습니다.";
+        feed.innerHTML = `<div class="empty">${msg}</div>`;
+        return;
+      }
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const startIdx = (currentPage - 1) * PAGE_SIZE;
+      const pageItems = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+
+      statusBar.innerHTML = `
+        <span>${mainTab === "coupang" ? "자동 발굴 쿠팡 3% 추천템" : (selectedDate ? `${selectedDate} 기준` : "전체 기간")} · 총 ${filtered.length}개</span>
+        <span>${currentPage} / ${totalPages} 페이지</span>
+      `;
+
+      feed.innerHTML = pageItems.map((item, idx) => {
+        const isCp = item.category === "쿠팡추천";
+        const isNews = newsSet.has(item.category);
+        const isSaved = bookmarks.includes(item.id);
+        const isRead = readIds.includes(item.id);
+        const dateTimeStr = formatKstDateTime(item.created_at);
+        const imgUrl = getAutoImageUrl(item);
+
+        let bottomHtml = "";
+        if (isCp) {
+          const kw = Array.isArray(item.quiz_options) && item.quiz_options[0] ? item.quiz_options[0] : item.title.replace(/^\[.*?\]\s*/, "");
+          const coupangReviewUrl = `https://www.coupang.com/np/search?q=${encodeURIComponent(kw)}&sorter=saleCountDesc`;
+          bottomHtml = `
+            <div class="card-actions">
+              <a class="act-btn" href="${coupangReviewUrl}" target="_blank" rel="noopener" onclick="markAsRead(${item.id}, true)">
+                <svg class="ico-sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span>실제후기·댓글</span>
+              </a>
+              <button class="act-btn" onclick="copyByIdField(this, ${item.id}, 'quiz_question')">
+                <svg class="ico-sm" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                <span>쇼츠대본 복사</span>
+              </button>
+              <button class="act-btn" onclick="toggleDetail(this, ${item.id})">
+                <svg class="ico-sm" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <span>리포트 접기/펼치기</span>
+              </button>
+            </div>
+            <div class="detail-box open">${item.detail || ""}\n\n[5. 15~30초 쇼츠 완성 대본]\n${item.quiz_question || ""}\n\n[6. 9:16 영상 프롬프트]\n${item.quiz_explanation || ""}</div>
+          `;
+        } else if (isNews) {
+          bottomHtml = `
+            <div class="card-actions">
+              <a class="act-btn" href="${item.detail}" target="_blank" rel="noopener" onclick="markAsRead(${item.id}, true)">
+                <svg class="ico-sm" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                <span>원문 보기</span>
+              </a>
+              <button class="act-btn" onclick="copyContent(this, ${item.id}, 'shorts')">
+                <svg class="ico-sm" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                <span>쇼츠대본</span>
+              </button>
+              <button class="act-btn" onclick="copyContent(this, ${item.id}, 'blog')">
+                <svg class="ico-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                <span>블로그초안</span>
+              </button>
+            </div>
+          `;
+        } else {
+          const opts = Array.isArray(item.quiz_options) ? item.quiz_options : [];
+          const quizHtml = item.quiz_question && opts.length ? `
+            <div class="quiz-box">
+              <div class="quiz-q">Q. ${item.quiz_question}</div>
+              ${opts.map((o, i) => `<button class="opt-btn" onclick="checkQuiz(this, ${idx}, ${i}, ${item.quiz_answer}, ${item.id})">${i + 1}. ${o}</button>`).join("")}
+              <div class="quiz-exp" id="exp-${idx}">해설: ${item.quiz_explanation || ""}</div>
+            </div>` : "";
+
+          bottomHtml = `
+            <div class="card-actions">
+              <button class="act-btn" onclick="toggleDetail(this, ${item.id})">
+                <svg class="ico-sm" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <span>상세해설</span>
+              </button>
+              <button class="act-btn" onclick="copyContent(this, ${item.id}, 'shorts')">
+                <svg class="ico-sm" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                <span>쇼츠대본</span>
+              </button>
+              <button class="act-btn" onclick="copyContent(this, ${item.id}, 'blog')">
+                <svg class="ico-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                <span>블로그초안</span>
+              </button>
+            </div>
+            <div class="detail-box">${item.detail || ""}</div>
+            ${quizHtml}
+          `;
+        }
+
+        return `
+          <div class="card ${isRead ? 'is-read' : ''}">
+            <div class="card-head">
+              <div class="head-left">
+                <span class="badge ${getBadgeClass(item.category)}">${item.category}</span>
+                ${isRead ? '<span class="read-tag">읽음완료</span>' : ''}
+              </div>
+              <div class="head-right">
+                <span class="date">${dateTimeStr}</span>
+                <button class="mini-icon-btn ${isRead ? 'read-on' : ''}" onclick="markAsRead(${item.id})" title="읽음 표시">✓</button>
+                <button class="mini-icon-btn ${isSaved ? 'saved' : ''}" onclick="toggleBookmark(${item.id})" title="저장">★</button>
+              </div>
+            </div>
+            <div class="card-thumb-wrap">
+              <img class="card-thumb" src="${imgUrl}" alt="" loading="lazy" onerror="this.parentElement.style.display='none'" />
+            </div>
+            <div class="title">${item.title}</div>
+            <div class="summary">${item.summary}</div>
+            ${bottomHtml}
+          </div>
+        `;
+      }).join("");
+
+      if (totalPages > 1) {
+        pagination.innerHTML = `
+          <button class="page-btn" onclick="goPage(${currentPage - 1})" ${currentPage === 1 ? "disabled" : ""}>◀ 이전</button>
+          <span class="page-info">${currentPage} / ${totalPages}</span>
+          <button class="page-btn" onclick="goPage(${currentPage + 1})" ${currentPage === totalPages ? "disabled" : ""}>다음 ▶</button>
+        `;
+      } else {
+        pagination.innerHTML = "";
+      }
+    }
+
+    function toggleDetail(btn, id) {
+      const box = btn.parentElement.nextElementSibling;
+      const open = box.classList.toggle("open");
+      if (!readIds.includes(id)) {
+        readIds.push(id);
+        localStorage.setItem("app_read", JSON.stringify(readIds));
+      }
+    }
+
+    function checkQuiz(btn, idx, chosen, answer, id) {
+      const buttons = btn.parentElement.querySelectorAll(".opt-btn");
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        if (i === answer) b.classList.add("correct");
+        else if (i === chosen) b.classList.add("wrong");
+      });
+      document.getElementById(`exp-${idx}`).classList.add("show");
+      if (!readIds.includes(id)) {
+        readIds.push(id);
+        localStorage.setItem("app_read", JSON.stringify(readIds));
+      }
+    }
+
+    let lastCoupangData = null;
+
+    async function analyzeCoupangOneLine() {
+      const apiKey = document.getElementById("cp-api-key").value.trim();
+      const oneLine = document.getElementById("cp-one-line").value.trim();
+
+      if (!apiKey) {
+        document.getElementById("cp-key-drawer").classList.add("open");
+        alert("위 'API키 설정' 칸에 Gemini API 키를 1회 입력해 주세요.");
+        return;
+      }
+      if (!oneLine) {
+        alert("쿠팡 링크 또는 상품명 1줄을 입력해 주세요.");
+        return;
+      }
+
+      localStorage.setItem("cp_gemini_key", apiKey);
+
+      const btn = document.getElementById("cp-submit-btn");
+      const resArea = document.getElementById("cp-result-area");
+      btn.disabled = true;
+      btn.textContent = "분석중...";
+      resArea.innerHTML = `<div class="empty">상품성과 후기 패턴·쇼츠 대본을 심층 분석 중입니다...</div>`;
+
+      const prompt = `
+당신은 쿠팡 파트너스(수수료 3%) 숏폼 커머스 전문 PD입니다.
+사용자가 입력한 쿠팡 링크 또는 상품명 한 줄만 보고 해당 제품군의 시장성, 실제 소비자 후기·댓글 패턴, 경쟁 제품 비교, 쇼츠 제작 가치를 심층 분석하여 15~30초 대본을 작성하세요.
+
+[입력값]: ${oneLine}
+
+반드시 아래 순수 JSON 객체 형식으로만 응답하세요 (마크다운 기호 없이 JSON만 출력):
+{
+  "product_name": "추정 또는 입력된 핵심 상품명",
+  "shorts_score": 88,
+  "score_verdict": "강력 추천 / 조건부 추천 / 비추천 중 하나 + 한 줄 핵심 이유",
+  "pros_cons": "• 장점1: ...\\n• 장점2: ...\\n• 장점3: ...\\n• 단점1: ...\\n• 단점2: ...",
+  "target_age": "주 사용 연령대 및 가장 잘 팔리는 핵심 타겟층",
+  "review_analysis": "• 긍정 댓글(약 85%): ...\\n• 부정/의문 댓글(약 15%) 및 영상 해결책: ...",
+  "competitors": "• 다이소/저가형 대비: ...\\n• 고가 브랜드 대비: ...",
+  "shorts_script": "[0~3초 후킹]\\n...\\n\\n[4~18초 시연·후기 핵심]\\n...\\n\\n[19~25초 마무리]\\n(고정댓글 링크 유도 멘트 포함)",
+  "visual_prompt": "9:16 vertical commercial product showcase video prompt in English for Higgsfield AI"
+}
+      `;
+
+      const models = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-4-hydrogen"];
+      let parsed = null;
+      let lastErr = "";
+
+      for (const m of models) {
+        try {
+          const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { responseMimeType: "application/json" }
+            })
+          });
+          if (!r.ok) {
+            lastErr = `HTTP ${r.status}`;
+            continue;
+          }
+          const json = await r.json();
+          const rawText = json.candidates[0].content.parts[0].text;
+          parsed = JSON.parse(rawText);
+          break;
+        } catch (e) {
+          lastErr = e.message;
+        }
+      }
+
+      btn.disabled = false;
+      btn.textContent = "즉시 검수";
+
+      if (!parsed) {
+        resArea.innerHTML = `<div class="empty">분석 오류 (${lastErr}). API 키를 확인 후 다시 시도해 주세요.</div>`;
+        return;
+      }
+
+      lastCoupangData = parsed;
+      const kw = parsed.product_name || oneLine;
+      const reviewSearchUrl = `https://www.coupang.com/np/search?q=${encodeURIComponent(kw)}&sorter=saleCountDesc`;
+
+      resArea.innerHTML = `
+        <div class="cp-result">
+          <div class="cp-score-box">
+            <div>
+              <div style="font-size:0.72rem; font-weight:700; color:var(--text-muted);">1줄 즉시 검수 결과</div>
+              <div style="font-size:0.9rem; font-weight:800; color:var(--text); margin-top:2px;">${kw}</div>
+              <div style="font-size:0.77rem; color:#ef4444; font-weight:700; margin-top:2px;">${parsed.score_verdict || ""}</div>
+            </div>
+            <div class="cp-score-num">${parsed.shorts_score || 0}점</div>
+          </div>
+
+          <div class="cp-sec">
+            <div class="cp-sec-title">1. 핵심 장·단점 & 주 사용 연령대</div>
+            <div class="cp-sec-body">${parsed.pros_cons || ""}\n\n• 타겟 연령층: ${parsed.target_age || ""}</div>
+          </div>
+
+          <div class="cp-sec">
+            <div class="cp-sec-title">2. 실제 후기·댓글 반응 패턴 & 경쟁 제품 비교</div>
+            <div class="cp-sec-body">${parsed.review_analysis || ""}\n\n${parsed.competitors || ""}</div>
+          </div>
+
+          <div class="cp-sec">
+            <div class="cp-sec-title">3. 15~30초 쇼츠 완성 대본</div>
+            <div class="cp-sec-body" style="background:var(--surface-inset); padding:10px; border-radius:9px;">${parsed.shorts_script || ""}</div>
+          </div>
+
+          <div class="card-actions" style="margin-top:10px;">
+            <a class="act-btn" href="${reviewSearchUrl}" target="_blank" rel="noopener">
+              <svg class="ico-sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>실제후기·댓글</span>
+            </a>
+            <button class="act-btn" onclick="copyTextDirect(this, lastCoupangData.shorts_script)">
+              <svg class="ico-sm" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+              <span>쇼츠대본 복사</span>
+            </button>
+            <button class="act-btn" onclick="copyTextDirect(this, lastCoupangData.visual_prompt)">
+              <svg class="ico-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>영상프롬프트</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    document.querySelectorAll(".main-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".main-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        mainTab = btn.dataset.main;
+        subCat = "전체";
+        currentPage = 1;
+
+        const isCp = mainTab === "coupang";
+        document.getElementById("coupang-quick-box").style.display = isCp ? "block" : "none";
+        document.getElementById("cal-wrapper").style.display = isCp ? "none" : "block";
+        document.getElementById("filter-row").style.display = isCp ? "none" : "flex";
+
+        renderSubTabs();
+        renderBriefing();
+        renderFeed();
+      });
+    });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
