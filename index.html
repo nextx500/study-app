@@ -165,13 +165,14 @@
     .mini-icon-btn.read-on { border-color: var(--accent); color: var(--accent-fg); background: var(--accent); }
     .mini-icon-btn.saved { border-color: var(--amber); color: var(--amber); background: rgba(245, 158, 11, 0.14); }
 
-    /* 쿠팡 전용 링크 발급 & 상품 찾기 박스 */
+    /* 쿠팡 전용 3버튼 액션 박스 */
     .cp-link-box { background: linear-gradient(135deg, rgba(239, 68, 68, 0.13) 0%, rgba(245, 158, 11, 0.07) 100%); border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 12px; padding: 11px 12px; margin-bottom: 10px; }
     .cp-link-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
     .cp-visual-label { font-size: 0.7rem; font-weight: 800; color: #f87171; }
     .cp-visual-kw { font-size: 0.88rem; font-weight: 800; color: var(--text); margin-top: 1px; }
-    .cp-link-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .cp-sub-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 7px 6px; border-radius: 9px; font-size: 0.74rem; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer; white-space: nowrap; }
+    .cp-link-btns-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .cp-sub-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 8px 4px; border-radius: 9px; font-size: 0.71rem; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 3px; cursor: pointer; white-space: nowrap; }
+    .cp-sub-btn.top1 { background: rgba(16, 185, 129, 0.16); border-color: var(--accent); color: var(--accent); }
     .cp-sub-btn.primary { background: #ef4444; border-color: #ef4444; color: #ffffff; }
     .cp-sub-btn:active { transform: scale(0.97); }
 
@@ -444,17 +445,14 @@
 
       const ratio = scrollTop / maxScroll;
       if (ratio < 0.2) {
-        // 맨 위쪽: 중간 + 맨아래 버튼 표시
         fabTop.style.display = "none";
         fabMid.style.display = "inline-flex";
         fabBot.style.display = "inline-flex";
       } else if (ratio > 0.8) {
-        // 맨 아래쪽: 맨위 + 중간 버튼 표시
         fabTop.style.display = "inline-flex";
         fabMid.style.display = "inline-flex";
         fabBot.style.display = "none";
       } else {
-        // 중간 구간: 맨위 + 맨아래 버튼 표시
         fabTop.style.display = "inline-flex";
         fabMid.style.display = "none";
         fabBot.style.display = "inline-flex";
@@ -1044,24 +1042,29 @@
         if (isCp) {
           const kw = Array.isArray(item.quiz_options) && item.quiz_options[0] ? item.quiz_options[0] : cleanTitle;
           const safeKw = kw.replace(/'/g, "\\'");
+          const coupangTop1Url = `https://www.coupang.com/np/search?q=${encodeURIComponent(kw)}&sorter=saleCountDesc&listSize=12&rank=1`;
           const coupangSearchUrl = `https://www.coupang.com/np/search?q=${encodeURIComponent(kw)}&sorter=saleCountDesc`;
 
           topBannerHtml = `
             <div class="cp-link-box">
               <div class="cp-link-top">
                 <div>
-                  <div class="cp-visual-label">추천 상품 키워드 (클릭 시 상품명 자동 복사)</div>
+                  <div class="cp-visual-label">추천 상품 키워드 (링크발급 클릭 시 상품명 자동 복사)</div>
                   <div class="cp-visual-kw">${kw}</div>
                 </div>
               </div>
-              <div class="cp-link-btns">
+              <div class="cp-link-btns-3">
+                <a class="cp-sub-btn top1" href="${coupangTop1Url}" target="_blank" rel="noopener" onclick="markAsRead(${item.id}, true)">
+                  <svg class="ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>1. 판매1위 가기</span>
+                </a>
                 <a class="cp-sub-btn" href="${coupangSearchUrl}" target="_blank" rel="noopener" onclick="markAsRead(${item.id}, true)">
                   <svg class="ico-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                  <span>1. 쿠팡 상품고르기</span>
+                  <span>2. 다양하게 보기</span>
                 </a>
                 <button class="cp-sub-btn primary" onclick="openPartnersWithKeyword('${safeKw}')">
                   <svg class="ico-sm" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-                  <span>2. 파트너스 링크발급</span>
+                  <span>3. 파트너스발급</span>
                 </button>
               </div>
             </div>
