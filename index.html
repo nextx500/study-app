@@ -173,6 +173,7 @@
     .cp-link-btns-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
     .cp-sub-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 8px 4px; border-radius: 9px; font-size: 0.71rem; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 3px; cursor: pointer; white-space: nowrap; }
     .cp-sub-btn.top1 { background: rgba(16, 185, 129, 0.16); border-color: var(--accent); color: var(--accent); }
+    .cp-sub-btn.naver { background: rgba(3, 199, 90, 0.15); border-color: #03c75a; color: #22c55e; }
     .cp-sub-btn.primary { background: #ef4444; border-color: #ef4444; color: #ffffff; }
     .cp-sub-btn:active { transform: scale(0.97); }
 
@@ -196,7 +197,7 @@
     .quiz-exp { display: none; font-size: 0.83rem; margin-top: 7px; padding: 10px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
     .quiz-exp.show { display: block; }
 
-    /* 9. 쿠팡 1줄 초간편 검수기 */
+    /* 9. 쿠팡 1줄 초간편 검수기 & 계산기 */
     .cp-panel { background: var(--surface); border: 1px solid rgba(239, 68, 68, 0.45); border-radius: 15px; padding: 13px 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
     .cp-head-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .cp-title { font-size: 0.9rem; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 5px; }
@@ -209,6 +210,26 @@
     .cp-submit { height: 40px; padding: 0 14px; background: #ef4444; color: #ffffff; border: none; border-radius: 10px; font-size: 0.82rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
     .cp-submit:disabled { opacity: 0.5; cursor: not-allowed; }
     .cp-save-key { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 0 11px; border-radius: 10px; font-size: 0.74rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+
+    .tool-box { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 13px 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
+    .tool-title { font-size: 0.88rem; font-weight: 800; color: var(--text); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .tool-sub { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; margin-bottom: 9px; }
+    .tool-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+    .tool-label { display: block; font-size: 0.7rem; color: var(--text-muted); font-weight: 700; margin-bottom: 3px; }
+    .tool-select, .tool-num { width: 100%; height: 36px; background: var(--surface-inset); border: 1px solid var(--border); border-radius: 9px; padding: 0 9px; color: var(--text); font-size: 0.82rem; font-weight: 700; outline: none; }
+    .calc-result-card { background: var(--surface-inset); border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
+    .calc-cell-lbl { font-size: 0.69rem; color: var(--text-muted); font-weight: 700; }
+    .calc-cell-val { font-size: 0.88rem; font-weight: 900; margin-top: 2px; }
+    .calc-cell-val.real { color: var(--accent); }
+    .calc-cell-val.orig { color: var(--amber); }
+
+    .fx-row { background: var(--surface-inset); border: 1px solid var(--border); border-radius: 11px; padding: 9px 10px; margin-bottom: 7px; }
+    .fx-row:last-child { margin-bottom: 0; }
+    .fx-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .fx-pair { font-size: 0.78rem; font-weight: 800; color: var(--text); }
+    .fx-dir-btn { background: var(--surface-2); border: 1px solid var(--accent); color: var(--accent); padding: 2px 8px; border-radius: 7px; font-size: 0.69rem; font-weight: 800; cursor: pointer; }
+    .fx-inputs { display: grid; grid-template-columns: 1fr 1.2fr 0.75fr; gap: 5px; align-items: center; }
+    .fx-out { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; font-size: 0.79rem; font-weight: 800; color: var(--accent); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .cp-result { background: var(--surface); border: 1px solid #ef4444; border-radius: 16px; padding: 15px; margin-bottom: 14px; box-shadow: var(--shadow); }
     .cp-score-box { display: flex; justify-content: space-between; align-items: center; background: rgba(239, 68, 68, 0.12); border-radius: 11px; padding: 10px 13px; margin-bottom: 11px; }
@@ -376,7 +397,7 @@
   <!-- 7. 오늘의 3줄 브리핑 -->
   <div id="briefing-area"></div>
 
-  <!-- 8. 쿠팡 1줄 간편 검수기 -->
+  <!-- 8. 쿠팡 1줄 간편 검수기 + 힉스필드 계산기 + 양방향 환율 계산기 -->
   <div id="coupang-quick-box" style="display:none;">
     <div class="cp-panel">
       <div class="cp-head-row">
@@ -396,6 +417,89 @@
       </div>
     </div>
     <div id="cp-result-area"></div>
+
+    <!-- 힉스필드 제작 크레딧 & 원화 계산기 -->
+    <div class="tool-box">
+      <div class="tool-title">
+        <span>힉스필드 엔진·초수 비용 계산기</span>
+        <span style="font-size:0.7rem; color:var(--accent);">11/13 연 68만(월 3,000크레딧)</span>
+      </div>
+      <div class="tool-sub">할인 적용 1크레딧 ≈ 188.89원 · 할인 전(월 170,280원/3,000크레딧) ≈ 56.76원 기준</div>
+      <div class="tool-grid-2">
+        <div>
+          <label class="tool-label" for="hf-engine">엔진 선택</label>
+          <select class="tool-select" id="hf-engine" onchange="onHfEngineChange()">
+            <option value="7">Seedance 2.5 (720p · 7크레딧/초)</option>
+            <option value="3">Seedance 2.5 (480p · 3크레딧/초)</option>
+            <option value="2.5">MAGI-2 (웹 · 2.5크레딧/초)</option>
+            <option value="4">Wan 2.5 Speak 1080p (4크레딧/초)</option>
+            <option value="1.2">Wan 2.5 Speak 480p (1.2크레딧/초)</option>
+          </select>
+        </div>
+        <div>
+          <label class="tool-label" for="hf-sec">만든 초(秒) 수</label>
+          <input type="number" class="tool-num" id="hf-sec" value="10" min="1" step="1" oninput="calcHiggsfield()" />
+        </div>
+      </div>
+      <div class="tool-grid-2">
+        <div>
+          <label class="tool-label" for="hf-cps">초당 크레딧 (직접 수정 가능)</label>
+          <input type="number" class="tool-num" id="hf-cps" value="7" min="0.1" step="0.1" oninput="calcHiggsfield()" />
+        </div>
+        <div>
+          <label class="tool-label" for="hf-real-won">할인된 1년 결제금액(원)</label>
+          <input type="number" class="tool-num" id="hf-real-won" value="680000" min="1000" step="1000" oninput="calcHiggsfield()" />
+        </div>
+      </div>
+      <div class="calc-result-card" id="hf-calc-out"></div>
+    </div>
+
+    <!-- 달러 · 위안 · 엔화 ↔ 한화 양방향 계산기 -->
+    <div class="tool-box">
+      <div class="tool-title">
+        <span>달러·위안·엔화 ↔ 한화 환율 계산기</span>
+        <span style="font-size:0.7rem; color:var(--text-muted);">버튼 눌러 역방향 변환</span>
+      </div>
+
+      <!-- USD ↔ KRW -->
+      <div class="fx-row">
+        <div class="fx-top">
+          <span class="fx-pair" id="fx-usd-label">미국 달러(USD) → 한화(KRW)</span>
+          <button class="fx-dir-btn" onclick="toggleFxDir('usd')">⇄ 반대로 변환</button>
+        </div>
+        <div class="fx-inputs">
+          <input type="number" class="tool-num" id="fx-usd-amt" value="10" min="0" step="any" oninput="calcFx('usd')" />
+          <input type="number" class="tool-num" id="fx-usd-rate" value="1323.46" min="1" step="0.01" oninput="calcFx('usd')" title="1 USD 당 원화" />
+          <div class="fx-out" id="fx-usd-out">-</div>
+        </div>
+      </div>
+
+      <!-- CNY ↔ KRW -->
+      <div class="fx-row">
+        <div class="fx-top">
+          <span class="fx-pair" id="fx-cny-label">중국 위안(CNY) → 한화(KRW)</span>
+          <button class="fx-dir-btn" onclick="toggleFxDir('cny')">⇄ 반대로 변환</button>
+        </div>
+        <div class="fx-inputs">
+          <input type="number" class="tool-num" id="fx-cny-amt" value="100" min="0" step="any" oninput="calcFx('cny')" />
+          <input type="number" class="tool-num" id="fx-cny-rate" value="198.24" min="1" step="0.01" oninput="calcFx('cny')" title="1 CNY 당 원화" />
+          <div class="fx-out" id="fx-cny-out">-</div>
+        </div>
+      </div>
+
+      <!-- JPY ↔ KRW -->
+      <div class="fx-row">
+        <div class="fx-top">
+          <span class="fx-pair" id="fx-jpy-label">일본 엔화(JPY) → 한화(KRW)</span>
+          <button class="fx-dir-btn" onclick="toggleFxDir('jpy')">⇄ 반대로 변환</button>
+        </div>
+        <div class="fx-inputs">
+          <input type="number" class="tool-num" id="fx-jpy-amt" value="1000" min="0" step="any" oninput="calcFx('jpy')" />
+          <input type="number" class="tool-num" id="fx-jpy-rate" value="8.201" min="0.1" step="0.001" oninput="calcFx('jpy')" title="1 JPY 당 원화" />
+          <div class="fx-out" id="fx-jpy-out">-</div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- 9. 피드 목록 -->
@@ -417,6 +521,75 @@
     const SUPABASE_KEY = "sb_publishable_VPvXEszQglSinnu7JSjklw_uquewFA0";
     const ONESIGNAL_APP_ID = "4f63a658-c90c-4ae3-b2e7-de7d9102c430";
     const PAGE_SIZE = 10;
+
+    function onHfEngineChange() {
+      const val = document.getElementById("hf-engine").value;
+      document.getElementById("hf-cps").value = val;
+      calcHiggsfield();
+    }
+
+    function calcHiggsfield() {
+      const sec = Math.max(0, Number(document.getElementById("hf-sec").value || 0));
+      const cps = Math.max(0, Number(document.getElementById("hf-cps").value || 0));
+      const realYearWon = Math.max(1, Number(document.getElementById("hf-real-won").value || 680000));
+
+      const usedCredits = sec * cps;
+      const realPerCredit = realYearWon / 36000;
+      const origPerCredit = 170280 / 3000;
+
+      const realCost = Math.round(usedCredits * realPerCredit);
+      const origCost = Math.round(usedCredits * origPerCredit);
+
+      document.getElementById("hf-calc-out").innerHTML = `
+        <div>
+          <div class="calc-cell-lbl">소모 크레딧</div>
+          <div class="calc-cell-val">${usedCredits.toLocaleString()} cr</div>
+        </div>
+        <div>
+          <div class="calc-cell-lbl">실제 소비(할인가)</div>
+          <div class="calc-cell-val real">${realCost.toLocaleString()}원</div>
+        </div>
+        <div>
+          <div class="calc-cell-lbl">할인 전 정가</div>
+          <div class="calc-cell-val orig">${origCost.toLocaleString()}원</div>
+        </div>
+      `;
+    }
+
+    const fxReverse = { usd: false, cny: false, jpy: false };
+    const fxMeta = {
+      usd: { name: "미국 달러(USD)", sym: "$", revSym: "원" },
+      cny: { name: "중국 위안(CNY)", sym: "¥", revSym: "원" },
+      jpy: { name: "일본 엔화(JPY)", sym: "¥", revSym: "원" }
+    };
+
+    function toggleFxDir(cur) {
+      fxReverse[cur] = !fxReverse[cur];
+      calcFx(cur);
+    }
+
+    function calcFx(cur) {
+      const amt = Math.max(0, Number(document.getElementById(`fx-${cur}-amt`).value || 0));
+      const rate = Math.max(0.0001, Number(document.getElementById(`fx-${cur}-rate`).value || 1));
+      const labelEl = document.getElementById(`fx-${cur}-label`);
+      const outEl = document.getElementById(`fx-${cur}-out`);
+      const info = fxMeta[cur];
+
+      if (!fxReverse[cur]) {
+        labelEl.textContent = `${info.name} → 한화(KRW)`;
+        const won = Math.round(amt * rate);
+        outEl.textContent = `${won.toLocaleString()}원`;
+      } else {
+        labelEl.textContent = `한화(KRW) → ${info.name}`;
+        const foreign = amt / rate;
+        outEl.textContent = `${foreign.toFixed(2)} ${cur.toUpperCase()}`;
+      }
+    }
+
+    calcHiggsfield();
+    calcFx("usd");
+    calcFx("cny");
+    calcFx("jpy");
 
     function scrollToPos(target) {
       const maxScroll = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight) - window.innerHeight;
@@ -1010,7 +1183,7 @@
         statusBar.innerHTML = "";
         pagination.innerHTML = "";
         const msg = mainTab === "coupang"
-          ? "아직 자동 추천된 쿠팡 아이템이 없습니다. 위 입력창에서 1줄 즉시 검수는 바로 사용 가능합니다."
+          ? "아직 자동 추천된 쿠팡 아이템이 없습니다. 위 계산기·검수기는 바로 사용 가능합니다."
           : "조건에 맞는 뉴스·상식이 없습니다.";
         feed.innerHTML = `<div class="empty">${msg}</div>`;
         setTimeout(updateScrollButtons, 100);
@@ -1043,27 +1216,25 @@
           const kw = Array.isArray(item.quiz_options) && item.quiz_options[0] ? item.quiz_options[0] : cleanTitle;
           const safeKw = kw.replace(/'/g, "\\'");
           const coupangTop1Url = `https://www.coupang.com/np/search?q=${encodeURIComponent(kw)}&sorter=saleCountDesc&listSize=12&rank=1`;
+          const naverSearchUrl = `https://m.search.naver.com/search.naver?query=${encodeURIComponent(kw)}`;
           const coupangSearchUrl = `https://www.coupang.com/np/search?q=${encodeURIComponent(kw)}&sorter=saleCountDesc`;
 
           topBannerHtml = `
             <div class="cp-link-box">
               <div class="cp-link-top">
                 <div>
-                  <div class="cp-visual-label">추천 상품 키워드 (링크발급 클릭 시 상품명 자동 복사)</div>
+                  <div class="cp-visual-label">추천 상품 키워드 (파트너스발급 클릭 시 상품명 자동 복사)</div>
                   <div class="cp-visual-kw">${kw}</div>
                 </div>
               </div>
               <div class="cp-link-btns-3">
                 <a class="cp-sub-btn top1" href="${coupangTop1Url}" target="_blank" rel="noopener" onclick="markAsRead(${item.id}, true)">
-                  <svg class="ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
                   <span>1. 판매1위 가기</span>
                 </a>
-                <a class="cp-sub-btn" href="${coupangSearchUrl}" target="_blank" rel="noopener" onclick="markAsRead(${item.id}, true)">
-                  <svg class="ico-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                  <span>2. 다양하게 보기</span>
+                <a class="cp-sub-btn naver" href="${naverSearchUrl}" target="_blank" rel="noopener" onclick="markAsRead(${item.id}, true)">
+                  <span>2. 네이버 검색</span>
                 </a>
                 <button class="cp-sub-btn primary" onclick="openPartnersWithKeyword('${safeKw}')">
-                  <svg class="ico-sm" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
                   <span>3. 파트너스발급</span>
                 </button>
               </div>
@@ -1074,7 +1245,7 @@
             <div class="card-actions grid-2x2">
               <a class="act-btn" href="${coupangSearchUrl}" target="_blank" rel="noopener" onclick="markAsRead(${item.id}, true)">
                 <svg class="ico-sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                <span>실제후기·댓글</span>
+                <span>쿠팡 상품목록</span>
               </a>
               <button class="act-btn" onclick="copyContent(this, ${item.id}, 'shorts')">
                 <svg class="ico-sm" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
@@ -1279,7 +1450,7 @@
       lastCoupangData = parsed;
       const kw = parsed.product_name || oneLine;
       const safeKw = kw.replace(/'/g, "\\'");
-      const reviewSearchUrl = isDirectUrl ? oneLine : `https://www.coupang.com/np/search?q=${encodeURIComponent(kw)}&sorter=saleCountDesc`;
+      const reviewSearchUrl = isDirectUrl ? oneLine : `https://m.search.naver.com/search.naver?query=${encodeURIComponent(kw)}`;
 
       resArea.innerHTML = `
         <div class="cp-result">
@@ -1312,7 +1483,7 @@
           <div class="card-actions grid-2x2" style="margin-top:10px;">
             <a class="act-btn" href="${reviewSearchUrl}" target="_blank" rel="noopener">
               <svg class="ico-sm" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              <span>${isDirectUrl ? "원본 상품열기" : "쿠팡 상품찾기"}</span>
+              <span>${isDirectUrl ? "원본 상품열기" : "네이버 검색"}</span>
             </a>
             <button class="act-btn" onclick="openPartnersWithKeyword('${safeKw}')">
               <svg class="ico-sm" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
