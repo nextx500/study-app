@@ -1565,27 +1565,53 @@ ${resolved.url ? `[원본 링크]: ${resolved.url}` : ""}
       let parsed = null;
       let lastErr = "";
 
-      for (const m of ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"]) {
-        try {
-          const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }] }],
-              generationConfig: { responseMimeType: "application/json" }
-            })
+let parsed = null;
+      let lastErr = "";
+
+      try {
+        // 내 키에서 실제로 활성화된 모델 목록 직접 조회
+        const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+        const listJson = await listRes.json();
+
+        if (!listRes.ok) {
+          lastErr = `목록조회 HTTP ${listRes.status}: ${listJson.error?.message || ""}`;
+        } else {
+          const allNames = (listJson.models || [])
+            .filter(m => (m.supportedGenerationMethods || []).includes("generateContent"))
+            .map(m => m.name.replace("models/", ""))
+            .filter(n => !n.includes("embedding") && !n.includes("imagen") && !n.includes("veo") && !n.includes("tts") && !n.includes("image"));
+
+          // 최신 flash/pro 모델 우선 정렬
+          allNames.sort((a, b) => {
+            const rank = s => s.includes("flash") ? 3 : (s.includes("pro") ? 2 : 1);
+            return rank(b) - rank(a);
           });
-          if (!r.ok) {
-            lastErr = `HTTP ${r.status}`;
-            continue;
+
+          if (!allNames.length) {
+            lastErr = "사용 가능한 모델 없음";
           }
-          const json = await r.json();
-          const rawText = json.candidates[0].content.parts[0].text;
-          parsed = JSON.parse(rawText);
-          break;
-        } catch (e) {
-          lastErr = e.message;
+
+          for (const m of allNames.slice(0, 5)) {
+            const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: prompt }] }],
+                generationConfig: { responseMimeType: "application/json" }
+              })
+            });
+            const json = await r.json();
+            if (!r.ok) {
+              lastErr = `[${m}] HTTP ${r.status}: ${json.error?.message || ""}`;
+              continue;
+            }
+            const rawText = json.candidates[0].content.parts[0].text;
+            parsed = JSON.parse(rawText);
+            break;
+          }
         }
+      } catch (e) {
+        lastErr = e.message;
       }
 
       btn.disabled = false;
