@@ -52,7 +52,6 @@
     svg.ico { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
     svg.ico-sm { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
-    /* 1. 상단 헤더 */
     .header-box { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 6px; }
     .title-wrap { min-width: 0; flex: 1; }
     .today-pill { font-size: 0.72rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 4px; }
@@ -64,7 +63,6 @@
     .ctrl-btn:active { transform: scale(0.95); }
     .ctrl-btn.push-on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 
-    /* 2. 날씨 */
     .weather-banner { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 11px 13px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; box-shadow: var(--shadow); }
     .weather-title { font-size: 0.86rem; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 5px; }
     .weather-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; font-weight: 600; }
@@ -72,7 +70,6 @@
     .dust-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
     .weather-link { font-size: 0.74rem; color: var(--accent-fg); background: var(--accent); padding: 7px 10px; border-radius: 9px; text-decoration: none; white-space: nowrap; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; }
 
-    /* 3-1. 외부 앱 바로가기 (6개: 카카오톡·네이버·유튜브·틱톡·네이버지도·일정보기) */
     .quick-bar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-bottom: 6px; }
     .quick-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 7px 1px; text-decoration: none; color: var(--text); font-size: 0.65rem; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap; }
     .quick-btn:active { transform: scale(0.96); border-color: var(--accent); }
@@ -84,13 +81,11 @@
     .app-map { background: #2563eb; color: #ffffff; }
     .app-cal { background: #10b981; color: #042f22; }
 
-    /* 3-2. AI 사용량 바로가기 줄 (챗GPT·제미나이·클로드) */
     .ai-usage-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 10px; }
     .ai-usage-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 7px 6px; text-decoration: none; color: var(--text); font-size: 0.73rem; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 5px; cursor: pointer; white-space: nowrap; }
     .ai-usage-btn:active { transform: scale(0.97); border-color: var(--accent); }
     .ai-logo { width: 17px; height: 17px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
 
-    /* 4. 달력 */
     .cal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 11px 13px; margin-bottom: 12px; box-shadow: var(--shadow); }
     .cal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .cal-status { font-size: 0.82rem; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 6px; }
@@ -114,7 +109,6 @@
     .cal-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); margin-top: 2px; }
     .cal-day.selected .cal-dot { background: var(--accent-fg); }
 
-    /* 5. 검색 & 필터 */
     .filter-row { display: flex; gap: 6px; margin-bottom: 10px; }
     .search-wrap { position: relative; flex: 1; display: flex; align-items: center; }
     .search-ico { position: absolute; left: 11px; color: var(--text-muted); pointer-events: none; display: flex; }
@@ -124,7 +118,6 @@
     .unread-btn { height: 38px; padding: 0 11px; background: var(--surface); border: 1px solid var(--border); border-radius: 11px; color: var(--text-muted); font-size: 0.77rem; font-weight: 700; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
     .unread-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 
-    /* 6. 메인 탭 (6개) */
     .main-tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; background: var(--surface); padding: 4px; border-radius: 13px; border: 1px solid var(--border); margin-bottom: 10px; }
     .main-tab { background: transparent; border: none; color: var(--text-muted); padding: 8px 1px; border-radius: 9px; font-size: 0.71rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; transition: 0.15s; }
     .main-tab.active { background: var(--accent); color: var(--accent-fg); }
@@ -137,7 +130,6 @@
     .sub-tab { background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); padding: 5px 12px; border-radius: 999px; font-size: 0.79rem; font-weight: 700; white-space: nowrap; cursor: pointer; }
     .sub-tab.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
 
-    /* 7. 오늘의 3줄 브리핑 */
     .briefing-box { background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.08)); border: 1px solid var(--accent); border-radius: 15px; padding: 13px 14px; margin-bottom: 12px; }
     .briefing-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
     .briefing-label { font-size: 0.8rem; font-weight: 800; color: var(--accent); display: inline-flex; align-items: center; gap: 5px; }
@@ -146,7 +138,6 @@
 
     .status-bar { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 9px; padding: 0 2px; font-weight: 600; }
 
-    /* 8. 콘텐츠 카드 */
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow); transition: background 0.2s, border-color 0.2s; }
     .card.is-read { background: var(--read-bg); border-color: var(--read-border); }
     .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; gap: 6px; }
@@ -174,7 +165,6 @@
     .mini-icon-btn.read-on { border-color: var(--accent); color: var(--accent-fg); background: var(--accent); }
     .mini-icon-btn.saved { border-color: var(--amber); color: var(--amber); background: rgba(245, 158, 11, 0.14); }
 
-    /* 쿠팡 전용 3버튼 액션 박스 */
     .cp-link-box { background: linear-gradient(135deg, rgba(239, 68, 68, 0.13) 0%, rgba(245, 158, 11, 0.07) 100%); border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 12px; padding: 11px 12px; margin-bottom: 10px; }
     .cp-link-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
     .cp-visual-label { font-size: 0.7rem; font-weight: 800; color: #f87171; }
@@ -206,7 +196,6 @@
     .quiz-exp { display: none; font-size: 0.83rem; margin-top: 7px; padding: 10px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
     .quiz-exp.show { display: block; }
 
-    /* 9. 쿠팡 1줄 초간편 검수기 & 크레딧/환율 계산기 */
     .cp-panel { background: var(--surface); border: 1px solid rgba(239, 68, 68, 0.45); border-radius: 15px; padding: 13px 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
     .cp-head-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .cp-title { font-size: 0.9rem; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 5px; }
@@ -256,44 +245,12 @@
 
     .empty { text-align: center; padding: 44px 0; color: var(--text-muted); font-size: 0.9rem; }
 
-    /* 10. 플로팅 스마트 스크롤 버튼 (맨위 / 중간 / 맨아래) */
-    .scroll-dock {
-      position: fixed;
-      right: 14px;
-      bottom: 18px;
-      z-index: 999;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .scroll-fab {
-      background: var(--surface);
-      border: 1.5px solid var(--accent);
-      color: var(--text);
-      height: 36px;
-      padding: 0 12px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      white-space: nowrap;
-      opacity: 0.94;
-      transition: transform 0.15s, background 0.15s;
-    }
-    .scroll-fab:active {
-      transform: scale(0.93);
-      background: var(--accent);
-      color: var(--accent-fg);
-    }
+    .scroll-dock { position: fixed; right: 14px; bottom: 18px; z-index: 999; display: flex; flex-direction: column; gap: 6px; }
+    .scroll-fab { background: var(--surface); border: 1.5px solid var(--accent); color: var(--text); height: 36px; padding: 0 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; opacity: 0.94; transition: transform 0.15s, background 0.15s; }
+    .scroll-fab:active { transform: scale(0.93); background: var(--accent); color: var(--accent-fg); }
   </style>
 </head>
 <body>
-  <!-- 1. 상단 타이틀 & 제어 버튼 -->
   <div class="header-box">
     <div class="title-wrap">
       <div class="today-pill" id="today-text">날짜 불러오는 중...</div>
@@ -318,10 +275,8 @@
     </div>
   </div>
 
-  <!-- 2. 날씨 -->
   <div id="weather-area"></div>
 
-  <!-- 3-1. 외부 앱 바로가기 (카카오톡·네이버·유튜브·틱톡·네이버지도·일정보기) -->
   <div class="quick-bar">
     <a class="quick-btn" href="kakaotalk://launch" onclick="openAppFallback(event, 'kakaotalk://launch', 'https://www.kakaocorp.com/page/service/service/KakaoTalk')">
       <span class="app-badge app-kakao">TALK</span>
@@ -349,7 +304,6 @@
     </a>
   </div>
 
-  <!-- 3-2. AI 사용량 바로가기 (챗GPT·제미나이·클로드 실제 로고) -->
   <div class="ai-usage-bar">
     <a class="ai-usage-btn" href="https://chatgpt.com/codex/settings/usage" target="_blank" rel="noopener">
       <span class="ai-logo">
@@ -389,7 +343,6 @@
     </a>
   </div>
 
-  <!-- 4. 달력 -->
   <div class="cal-box" id="cal-wrapper">
     <div class="cal-top">
       <span class="cal-status" id="cal-status-text">
@@ -411,7 +364,6 @@
     </div>
   </div>
 
-  <!-- 5. 검색 & 필터 -->
   <div class="filter-row" id="filter-row">
     <div class="search-wrap">
       <span class="search-ico">
@@ -426,34 +378,18 @@
     </button>
   </div>
 
-  <!-- 6. 메인 탭 (6개: 뉴스·상식·저장함·쿠팡추천·크레딧계산·환율계산) -->
   <div class="main-tabs">
-    <button class="main-tab active" data-main="news">
-      <span>뉴스</span>
-    </button>
-    <button class="main-tab" data-main="knowledge">
-      <span>상식</span>
-    </button>
-    <button class="main-tab" data-main="saved">
-      <span>저장함</span>
-    </button>
-    <button class="main-tab" data-main="coupang">
-      <span>쿠팡추천</span>
-    </button>
-    <button class="main-tab" data-main="credit">
-      <span>크레딧계산</span>
-    </button>
-    <button class="main-tab" data-main="fx">
-      <span>환율계산</span>
-    </button>
+    <button class="main-tab active" data-main="news"><span>뉴스</span></button>
+    <button class="main-tab" data-main="knowledge"><span>상식</span></button>
+    <button class="main-tab" data-main="saved"><span>저장함</span></button>
+    <button class="main-tab" data-main="coupang"><span>쿠팡추천</span></button>
+    <button class="main-tab" data-main="credit"><span>크레딧계산</span></button>
+    <button class="main-tab" data-main="fx"><span>환율계산</span></button>
   </div>
 
   <div class="sub-tabs" id="sub-tabs"></div>
-
-  <!-- 7. 오늘의 3줄 브리핑 -->
   <div id="briefing-area"></div>
 
-  <!-- 8-A. 쿠팡추천 탭 전용 1줄 간편 검수기 -->
   <div id="coupang-quick-box" style="display:none;">
     <div class="cp-panel">
       <div class="cp-head-row">
@@ -475,14 +411,13 @@
     <div id="cp-result-area"></div>
   </div>
 
-  <!-- 8-B. 크레딧계산 탭 (엔진 선택 + 분·초 입력 + 크레딧·할인가·정가) -->
   <div id="credit-calc-box" style="display:none;">
     <div class="tool-box">
       <div class="tool-title">
         <span>힉스필드 엔진·분/초 비용 계산기</span>
         <span style="font-size:0.7rem; color:var(--accent);">11/13 연 68만(월 3,000크레딧)</span>
       </div>
-      <div class="tool-sub">분(分)과 초(秒)를 함께 적거나 한 가지만 적어도 자동 합산됩니다 · 1크레딧 할인가 ≈ 188.89원 / 정가 ≈ 56.76원</div>
+      <div class="tool-sub">분(分)과 초(秒)를 함께 적거나 한 가지만 적어도 자동 합산됩니다</div>
       <div class="tool-grid-2">
         <div>
           <label class="tool-label" for="hf-engine">힉스필드 엔진 선택</label>
@@ -530,15 +465,12 @@
     </div>
   </div>
 
-  <!-- 8-C. 환율계산 탭 (달러·위안·엔화 ↔ 한화 양방향) -->
   <div id="fx-calc-box" style="display:none;">
     <div class="tool-box">
       <div class="tool-title">
         <span>달러·위안·엔화 ↔ 한화 환율 계산기</span>
         <span style="font-size:0.7rem; color:var(--text-muted);">버튼 눌러 역방향 변환</span>
       </div>
-
-      <!-- USD ↔ KRW -->
       <div class="fx-row">
         <div class="fx-top">
           <span class="fx-pair" id="fx-usd-label">미국 달러(USD) → 한화(KRW)</span>
@@ -546,12 +478,10 @@
         </div>
         <div class="fx-inputs">
           <input type="number" class="tool-num" id="fx-usd-amt" value="10" min="0" step="any" oninput="calcFx('usd')" />
-          <input type="number" class="tool-num" id="fx-usd-rate" value="1323.46" min="1" step="0.01" oninput="calcFx('usd')" title="1 USD 당 원화" />
+          <input type="number" class="tool-num" id="fx-usd-rate" value="1323.46" min="1" step="0.01" oninput="calcFx('usd')" />
           <div class="fx-out" id="fx-usd-out">-</div>
         </div>
       </div>
-
-      <!-- CNY ↔ KRW -->
       <div class="fx-row">
         <div class="fx-top">
           <span class="fx-pair" id="fx-cny-label">중국 위안(CNY) → 한화(KRW)</span>
@@ -559,12 +489,10 @@
         </div>
         <div class="fx-inputs">
           <input type="number" class="tool-num" id="fx-cny-amt" value="100" min="0" step="any" oninput="calcFx('cny')" />
-          <input type="number" class="tool-num" id="fx-cny-rate" value="198.24" min="1" step="0.01" oninput="calcFx('cny')" title="1 CNY 당 원화" />
+          <input type="number" class="tool-num" id="fx-cny-rate" value="198.24" min="1" step="0.01" oninput="calcFx('cny')" />
           <div class="fx-out" id="fx-cny-out">-</div>
         </div>
       </div>
-
-      <!-- JPY ↔ KRW -->
       <div class="fx-row">
         <div class="fx-top">
           <span class="fx-pair" id="fx-jpy-label">일본 엔화(JPY) → 한화(KRW)</span>
@@ -572,21 +500,19 @@
         </div>
         <div class="fx-inputs">
           <input type="number" class="tool-num" id="fx-jpy-amt" value="1000" min="0" step="any" oninput="calcFx('jpy')" />
-          <input type="number" class="tool-num" id="fx-jpy-rate" value="8.201" min="0.1" step="0.001" oninput="calcFx('jpy')" title="1 JPY 당 원화" />
+          <input type="number" class="tool-num" id="fx-jpy-rate" value="8.201" min="0.1" step="0.001" oninput="calcFx('jpy')" />
           <div class="fx-out" id="fx-jpy-out">-</div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 9. 피드 목록 -->
   <div id="feed-wrapper">
     <div class="status-bar" id="status-bar"></div>
     <div id="feed"><div class="empty">최신 브리핑을 불러오는 중입니다...</div></div>
     <div class="pagination" id="pagination"></div>
   </div>
 
-  <!-- 10. 플로팅 스마트 스크롤 버튼 -->
   <div class="scroll-dock" id="scroll-dock">
     <button class="scroll-fab" id="fab-top" onclick="scrollToPos('top')" style="display:none;">▲ 맨위</button>
     <button class="scroll-fab" id="fab-mid" onclick="scrollToPos('mid')">● 중간</button>
@@ -600,8 +526,7 @@
     const PAGE_SIZE = 10;
 
     function onHfEngineChange() {
-      const val = document.getElementById("hf-engine").value;
-      document.getElementById("hf-cps").value = val;
+      document.getElementById("hf-cps").value = document.getElementById("hf-engine").value;
       calcHiggsfield();
     }
 
@@ -611,66 +536,35 @@
       const totalSec = (mins * 60) + secs;
       const cps = Math.max(0, Number(document.getElementById("hf-cps").value || 0));
       const realYearWon = Math.max(1, Number(document.getElementById("hf-real-won").value || 680000));
-
       const dispMin = Math.floor(totalSec / 60);
       const dispSec = totalSec % 60;
-      document.getElementById("hf-total-time-view").textContent =
-        `${dispMin.toLocaleString()}분 ${dispSec}초 (총 ${totalSec.toLocaleString()}초)`;
-
+      document.getElementById("hf-total-time-view").textContent = `${dispMin.toLocaleString()}분 ${dispSec}초 (총 ${totalSec.toLocaleString()}초)`;
       const usedCredits = totalSec * cps;
-      const realPerCredit = realYearWon / 36000;
-      const origPerCredit = 170280 / 3000;
-
-      const realCost = Math.round(usedCredits * realPerCredit);
-      const origCost = Math.round(usedCredits * origPerCredit);
-
+      const realCost = Math.round(usedCredits * (realYearWon / 36000));
+      const origCost = Math.round(usedCredits * (170280 / 3000));
       document.getElementById("hf-calc-out").innerHTML = `
-        <div>
-          <div class="calc-cell-lbl">총 반영 초</div>
-          <div class="calc-cell-val sec">${totalSec.toLocaleString()}초</div>
-        </div>
-        <div>
-          <div class="calc-cell-lbl">소모 크레딧</div>
-          <div class="calc-cell-val">${usedCredits.toLocaleString()} cr</div>
-        </div>
-        <div>
-          <div class="calc-cell-lbl">실제 소비(할인가)</div>
-          <div class="calc-cell-val real">${realCost.toLocaleString()}원</div>
-        </div>
-        <div>
-          <div class="calc-cell-lbl">할인 전 정가</div>
-          <div class="calc-cell-val orig">${origCost.toLocaleString()}원</div>
-        </div>
+        <div><div class="calc-cell-lbl">총 반영 초</div><div class="calc-cell-val sec">${totalSec.toLocaleString()}초</div></div>
+        <div><div class="calc-cell-lbl">소모 크레딧</div><div class="calc-cell-val">${usedCredits.toLocaleString()} cr</div></div>
+        <div><div class="calc-cell-lbl">실제 소비(할인가)</div><div class="calc-cell-val real">${realCost.toLocaleString()}원</div></div>
+        <div><div class="calc-cell-lbl">할인 전 정가</div><div class="calc-cell-val orig">${origCost.toLocaleString()}원</div></div>
       `;
     }
 
     const fxReverse = { usd: false, cny: false, jpy: false };
-    const fxMeta = {
-      usd: { name: "미국 달러(USD)" },
-      cny: { name: "중국 위안(CNY)" },
-      jpy: { name: "일본 엔화(JPY)" }
-    };
-
-    function toggleFxDir(cur) {
-      fxReverse[cur] = !fxReverse[cur];
-      calcFx(cur);
-    }
-
+    const fxMeta = { usd: { name: "미국 달러(USD)" }, cny: { name: "중국 위안(CNY)" }, jpy: { name: "일본 엔화(JPY)" } };
+    function toggleFxDir(cur) { fxReverse[cur] = !fxReverse[cur]; calcFx(cur); }
     function calcFx(cur) {
       const amt = Math.max(0, Number(document.getElementById(`fx-${cur}-amt`).value || 0));
       const rate = Math.max(0.0001, Number(document.getElementById(`fx-${cur}-rate`).value || 1));
       const labelEl = document.getElementById(`fx-${cur}-label`);
       const outEl = document.getElementById(`fx-${cur}-out`);
       const info = fxMeta[cur];
-
       if (!fxReverse[cur]) {
         labelEl.textContent = `${info.name} → 한화(KRW)`;
-        const won = Math.round(amt * rate);
-        outEl.textContent = `${won.toLocaleString()}원`;
+        outEl.textContent = `${Math.round(amt * rate).toLocaleString()}원`;
       } else {
         labelEl.textContent = `한화(KRW) → ${info.name}`;
-        const foreign = amt / rate;
-        outEl.textContent = `${foreign.toFixed(2)} ${cur.toUpperCase()}`;
+        outEl.textContent = `${(amt / rate).toFixed(2)} ${cur.toUpperCase()}`;
       }
     }
 
@@ -681,13 +575,9 @@
 
     function scrollToPos(target) {
       const maxScroll = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight) - window.innerHeight;
-      if (target === "top") {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (target === "mid") {
-        window.scrollTo({ top: Math.round(maxScroll / 2), behavior: "smooth" });
-      } else {
-        window.scrollTo({ top: maxScroll, behavior: "smooth" });
-      }
+      if (target === "top") window.scrollTo({ top: 0, behavior: "smooth" });
+      else if (target === "mid") window.scrollTo({ top: Math.round(maxScroll / 2), behavior: "smooth" });
+      else window.scrollTo({ top: maxScroll, behavior: "smooth" });
     }
 
     function updateScrollButtons() {
@@ -696,27 +586,16 @@
       const fabTop = document.getElementById("fab-top");
       const fabMid = document.getElementById("fab-mid");
       const fabBot = document.getElementById("fab-bot");
-
       if (maxScroll <= 120) {
-        fabTop.style.display = "none";
-        fabMid.style.display = "none";
-        fabBot.style.display = "none";
-        return;
+        fabTop.style.display = "none"; fabMid.style.display = "none"; fabBot.style.display = "none"; return;
       }
-
       const ratio = scrollTop / maxScroll;
       if (ratio < 0.2) {
-        fabTop.style.display = "none";
-        fabMid.style.display = "inline-flex";
-        fabBot.style.display = "inline-flex";
+        fabTop.style.display = "none"; fabMid.style.display = "inline-flex"; fabBot.style.display = "inline-flex";
       } else if (ratio > 0.8) {
-        fabTop.style.display = "inline-flex";
-        fabMid.style.display = "inline-flex";
-        fabBot.style.display = "none";
+        fabTop.style.display = "inline-flex"; fabMid.style.display = "inline-flex"; fabBot.style.display = "none";
       } else {
-        fabTop.style.display = "inline-flex";
-        fabMid.style.display = "none";
-        fabBot.style.display = "inline-flex";
+        fabTop.style.display = "inline-flex"; fabMid.style.display = "none"; fabBot.style.display = "inline-flex";
       }
     }
 
@@ -727,11 +606,7 @@
       e.preventDefault();
       const start = Date.now();
       window.location.href = appScheme;
-      setTimeout(() => {
-        if (Date.now() - start < 1800) {
-          window.open(webFallback, "_blank", "noopener");
-        }
-      }, 1200);
+      setTimeout(() => { if (Date.now() - start < 1800) window.open(webFallback, "_blank", "noopener"); }, 1200);
     }
 
     function renderTodayHeader() {
@@ -744,11 +619,7 @@
     window.OneSignalDeferred = window.OneSignalDeferred || [];
     OneSignalDeferred.push(async function(OneSignal) {
       try {
-        await OneSignal.init({
-          appId: ONESIGNAL_APP_ID,
-          serviceWorkerParam: { scope: "/study-app/" },
-          serviceWorkerPath: "OneSignalSDKWorker.js"
-        });
+        await OneSignal.init({ appId: ONESIGNAL_APP_ID, serviceWorkerParam: { scope: "/study-app/" }, serviceWorkerPath: "OneSignalSDKWorker.js" });
         updatePushButtonUI(OneSignal.Notifications.permission);
       } catch (err) {}
     });
@@ -756,40 +627,19 @@
     function updatePushButtonUI(isGranted) {
       const btn = document.getElementById("push-btn");
       const lbl = document.getElementById("push-label");
-      if (isGranted) {
-        lbl.textContent = "켜짐";
-        btn.classList.add("push-on");
-      } else {
-        lbl.textContent = "알림";
-        btn.classList.remove("push-on");
-      }
+      if (isGranted) { lbl.textContent = "켜짐"; btn.classList.add("push-on"); }
+      else { lbl.textContent = "알림"; btn.classList.remove("push-on"); }
     }
 
     async function enablePush() {
-      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
-      if (isIOS && !isStandalone) {
-        alert("아이폰은 하단 [공유] 버튼을 눌러 '홈 화면에 추가' 후 홈 화면 아이콘으로 실행해야 알림을 받을 수 있습니다.");
-        return;
+      if (!("Notification" in window)) return;
+      const perm = await Notification.requestPermission();
+      if (perm === "granted") {
+        updatePushButtonUI(true);
+        window.OneSignalDeferred.push(async function(OneSignal) {
+          try { await OneSignal.User.PushSubscription.optIn(); } catch (e) {}
+        });
       }
-      if (!("Notification" in window)) {
-        alert("현재 브라우저에서는 푸시 알림을 지원하지 않습니다. 크롬(Chrome) 앱으로 열어주세요.");
-        return;
-      }
-      if (Notification.permission === "denied") {
-        alert("브라우저 설정에서 알림이 차단되어 있습니다. 주소창 설정에서 알림을 '허용'으로 바꿔주세요.");
-        return;
-      }
-      try {
-        const perm = await Notification.requestPermission();
-        if (perm === "granted") {
-          updatePushButtonUI(true);
-          window.OneSignalDeferred.push(async function(OneSignal) {
-            try { await OneSignal.User.PushSubscription.optIn(); } catch (e) {}
-          });
-          alert("알림이 설정되었습니다!");
-        }
-      } catch (e) {}
     }
 
     const NEWS_CATS = ["전체", "급뜨는뉴스", "정치", "연예", "스포츠", "해외뉴스"];
@@ -820,16 +670,10 @@
     }
 
     const savedCpKey = localStorage.getItem("cp_gemini_key") || "";
-    if (savedCpKey) {
-      document.getElementById("cp-api-key").value = savedCpKey;
-    } else {
-      document.getElementById("cp-key-drawer").classList.add("open");
-    }
+    if (savedCpKey) document.getElementById("cp-api-key").value = savedCpKey;
+    else document.getElementById("cp-key-drawer").classList.add("open");
 
-    function toggleCpKeyDrawer() {
-      document.getElementById("cp-key-drawer").classList.toggle("open");
-    }
-
+    function toggleCpKeyDrawer() { document.getElementById("cp-key-drawer").classList.toggle("open"); }
     function saveCoupangApiKey() {
       const val = document.getElementById("cp-api-key").value.trim();
       if (!val) { alert("API 키를 입력해 주세요."); return; }
@@ -855,17 +699,12 @@
     function formatKstDateTime(isoStr) {
       const d = new Date(isoStr);
       const kst = new Date(d.getTime() + 9 * 60 * 60 * 1000);
-      const m = kst.getUTCMonth() + 1;
-      const day = kst.getUTCDate();
-      const hh = String(kst.getUTCHours()).padStart(2, "0");
-      const mm = String(kst.getUTCMinutes()).padStart(2, "0");
-      return `${m}월 ${day}일 ${hh}:${mm}`;
+      return `${kst.getUTCMonth() + 1}월 ${kst.getUTCDate()}일 ${String(kst.getUTCHours()).padStart(2, "0")}:${String(kst.getUTCMinutes()).padStart(2, "0")}`;
     }
 
     function getTodayKstStr() {
       const now = new Date();
-      const kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
-      return kst.toISOString().slice(0, 10);
+      return new Date(now.getTime() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
     }
 
     function toggleCalendar() {
@@ -919,29 +758,16 @@
       const grid = document.getElementById("cal-grid");
       const dows = ["일", "월", "화", "수", "목", "금", "토"];
       let html = dows.map((d, i) => `<div class="cal-dow ${i === 0 ? 'sun' : (i === 6 ? 'sat' : '')}">${d}</div>`).join("");
-
       const firstDay = new Date(calYear, calMonth, 1).getDay();
       const lastDate = new Date(calYear, calMonth + 1, 0).getDate();
       const todayStr = getTodayKstStr();
-
-      for (let i = 0; i < firstDay; i++) {
-        html += `<div class="cal-day empty"></div>`;
-      }
-
+      for (let i = 0; i < firstDay; i++) html += `<div class="cal-day empty"></div>`;
       for (let day = 1; day <= lastDate; day++) {
-        const mm = String(calMonth + 1).padStart(2, "0");
-        const dd = String(day).padStart(2, "0");
-        const fullDate = `${calYear}-${mm}-${dd}`;
+        const fullDate = `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
         const hasData = activeDatesSet.has(fullDate);
         const isToday = (fullDate === todayStr);
         const isSelected = (fullDate === selectedDate);
-
-        html += `
-          <button class="cal-day ${isToday ? 'today' : ''} ${isSelected ? 'selected' : ''}" onclick="selectCalendarDate('${fullDate}')">
-            <span>${day}</span>
-            ${hasData ? '<span class="cal-dot"></span>' : ''}
-          </button>
-        `;
+        html += `<button class="cal-day ${isToday ? 'today' : ''} ${isSelected ? 'selected' : ''}" onclick="selectCalendarDate('${fullDate}')"><span>${day}</span>${hasData ? '<span class="cal-dot"></span>' : ''}</button>`;
       }
       grid.innerHTML = html;
     }
@@ -953,11 +779,7 @@
       renderFeed();
     }
 
-    function clearSearch() {
-      document.getElementById("search-input").value = "";
-      onSearchInput("");
-    }
-
+    function clearSearch() { document.getElementById("search-input").value = ""; onSearchInput(""); }
     function toggleUnreadFilter() {
       onlyUnread = !onlyUnread;
       document.getElementById("unread-btn").classList.toggle("active", onlyUnread);
@@ -980,12 +802,8 @@
     }
 
     function markAsRead(id, forceTrue = false) {
-      if (forceTrue) {
-        if (!readIds.includes(id)) readIds.push(id);
-      } else {
-        if (readIds.includes(id)) readIds = readIds.filter(x => x !== id);
-        else readIds.push(id);
-      }
+      if (forceTrue) { if (!readIds.includes(id)) readIds.push(id); }
+      else { if (readIds.includes(id)) readIds = readIds.filter(x => x !== id); else readIds.push(id); }
       localStorage.setItem("app_read", JSON.stringify(readIds));
       renderFeed();
     }
@@ -995,10 +813,7 @@
         const origHtml = btn.innerHTML;
         btn.classList.add("copied");
         btn.innerHTML = `<svg class="ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>복사됨</span>`;
-        setTimeout(() => {
-          btn.classList.remove("copied");
-          btn.innerHTML = origHtml;
-        }, 1600);
+        setTimeout(() => { btn.classList.remove("copied"); btn.innerHTML = origHtml; }, 1600);
       });
     }
 
@@ -1010,51 +825,23 @@
     function copyContent(btn, id, type) {
       const item = allItems.find(x => x.id === id);
       if (!item) return;
-
       const lines = (item.summary || "").split("\n").map(s => s.trim()).filter(Boolean);
       let textToCopy = "";
-
       if (item.category === "쿠팡추천") {
         const cleanTitle = item.title.replace(/^\[.*?\]\s*/, "");
-        if (type === "shorts") {
-          textToCopy = item.quiz_question || "";
-        } else {
-          textToCopy = [
-            `제목: 요즘 난리 난 "${cleanTitle}" 솔직 장단점 및 실제 후기 정리`,
-            ``,
-            `■ 한눈에 보는 핵심 요약`,
-            ...lines.map(l => `• ${l}`),
-            ``,
-            item.detail || "",
-            ``,
-            `※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`,
-            `#쿠팡추천템 #내돈내산추천 #생활꿀템 #가성비템 #${cleanTitle.replace(/\s+/g, "")}`
-          ].join("\n");
-        }
+        textToCopy = type === "shorts" ? (item.quiz_question || "") : [
+          `제목: 요즘 난리 난 "${cleanTitle}" 솔직 장단점 및 실제 후기 정리`,
+          ``, `■ 한눈에 보는 핵심 요약`, ...lines.map(l => `• ${l}`), ``, item.detail || "", ``,
+          `※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`
+        ].join("\n");
         copyTextDirect(btn, textToCopy);
         return;
       }
-
       if (type === "shorts") {
-        textToCopy = [
-          `[쇼츠·틱톡 30초 대본]`,
-          `후킹: 여러분, "${item.title}" 소식 들으셨나요?`,
-          `핵심1: ${lines[0] || ""}`,
-          `핵심2: ${lines[1] || ""}`,
-          `핵심3: ${lines[2] || ""}`,
-          `마무리: 1분 만에 핵심만 챙기셨다면 구독과 좋아요 부탁드립니다!`
-        ].filter(Boolean).join("\n");
+        textToCopy = `[쇼츠·틱톡 30초 대본]\n후킹: 여러분, "${item.title}" 소식 들으셨나요?\n핵심1: ${lines[0] || ""}\n핵심2: ${lines[1] || ""}\n핵심3: ${lines[2] || ""}\n마무리: 1분 만에 핵심만 챙기셨다면 구독과 좋아요 부탁드립니다!`;
       } else {
         const extraDetail = item.detail && !item.detail.startsWith("http") ? `\n\n[상세 배경 및 해설]\n${item.detail}` : "";
-        textToCopy = [
-          `제목: ${item.title}`,
-          ``,
-          `■ 핵심 요약`,
-          ...lines.map(l => `• ${l}`),
-          extraDetail,
-          ``,
-          `#오늘의뉴스 #1분상식 #${item.category.replace(/[^가-힣a-zA-Z0-9]/g, "")}`
-        ].join("\n");
+        textToCopy = `제목: ${item.title}\n\n■ 핵심 요약\n${lines.map(l => `• ${l}`).join("\n")}${extraDetail}`;
       }
       copyTextDirect(btn, textToCopy);
     }
@@ -1064,17 +851,9 @@
       const d = lastCoupangData;
       const text = [
         `제목: "${d.product_name}" 구매 전 꼭 봐야 할 장단점·후기·경쟁제품 비교 총정리`,
-        ``,
-        `■ 핵심 요약 (${d.shorts_score}점 - ${d.score_verdict})`,
-        d.pros_cons || "",
-        `• 주 타겟층: ${d.target_age || ""}`,
-        ``,
-        `■ 실제 후기 반응 및 경쟁 제품 비교`,
-        d.review_analysis || "",
-        d.competitors || "",
-        ``,
-        `※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`,
-        `#쿠팡추천 #리뷰분석 #가성비추천 #${(d.product_name || "").replace(/\s+/g, "")}`
+        ``, `■ 핵심 요약 (${d.shorts_score}점 - ${d.score_verdict})`, d.pros_cons || "", `• 주 타겟층: ${d.target_age || ""}`,
+        ``, `■ 실제 후기 반응 및 경쟁 제품 비교`, d.review_analysis || "", d.competitors || "",
+        ``, `※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`
       ].join("\n");
       copyTextDirect(btn, text);
     }
@@ -1105,24 +884,17 @@
         ]);
         const data = await wRes.json();
         const air = await aRes.json();
-
         const cur = data.current;
         const daily = data.daily;
-        const code = cur.weather_code;
-        const sky = code === 0 ? "맑음" : ([1, 2, 3].includes(code) ? "구름 조금" : (code >= 51 ? "비/눈 소식" : "흐림"));
-
+        const sky = cur.weather_code === 0 ? "맑음" : ([1, 2, 3].includes(cur.weather_code) ? "구름 조금" : (cur.weather_code >= 51 ? "비/눈 소식" : "흐림"));
         const pm10 = Math.round(air.current.pm10);
         const pm25 = Math.round(air.current.pm2_5);
         const d10 = getDustInfo(pm10, false);
         const d25 = getDustInfo(pm25, true);
-
         area.innerHTML = `
           <div class="weather-banner">
             <div>
-              <div class="weather-title">
-                <svg class="ico" style="color:var(--amber)" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
-                <span>서울 ${sky} · 현재 ${cur.temperature_2m}°C (체감 ${cur.apparent_temperature}°C)</span>
-              </div>
+              <div class="weather-title"><span>서울 ${sky} · 현재 ${cur.temperature_2m}°C (체감 ${cur.apparent_temperature}°C)</span></div>
               <div class="weather-sub">최저 ${daily.temperature_2m_min[0]}° / 최고 ${daily.temperature_2m_max[0]}° · 강수확률 ${daily.precipitation_probability_max[0]}%</div>
               <div class="dust-line">
                 <span>미세 ${pm10}㎍/㎥ <span class="dust-dot" style="background:${d10.color}"></span>(${d10.label})</span>
@@ -1144,25 +916,15 @@
 
     function renderBriefing() {
       const box = document.getElementById("briefing-area");
-      if (!latestBriefing || mainTab !== "news") {
-        box.innerHTML = "";
-        return;
-      }
+      if (!latestBriefing || mainTab !== "news") { box.innerHTML = ""; return; }
       if (hideBriefing) {
-        box.innerHTML = `
-          <div style="margin-bottom:10px; text-align:right;">
-            <button class="cal-btn" onclick="toggleBriefingBox()">오늘의 3줄 브리핑 펼치기 ▼</button>
-          </div>
-        `;
+        box.innerHTML = `<div style="margin-bottom:10px; text-align:right;"><button class="cal-btn" onclick="toggleBriefingBox()">오늘의 3줄 브리핑 펼치기 ▼</button></div>`;
         return;
       }
       box.innerHTML = `
         <div class="briefing-box">
           <div class="briefing-head">
-            <span class="briefing-label">
-              <svg class="ico-sm" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <span>오늘의 3줄 핵심 브리핑 (${formatKstDateTime(latestBriefing.created_at)})</span>
-            </span>
+            <span class="briefing-label"><span>오늘의 3줄 핵심 브리핑 (${formatKstDateTime(latestBriefing.created_at)})</span></span>
             <button class="briefing-hide" onclick="toggleBriefingBox()">숨기기</button>
           </div>
           <div class="briefing-body">${latestBriefing.summary}</div>
@@ -1177,28 +939,18 @@
       try {
         const newsFilter = encodeURIComponent('(급뜨는뉴스,정치,연예,스포츠,해외뉴스)');
         const [newsRes, knowRes, briefRes] = await Promise.all([
-          fetch(`${SUPABASE_URL}/rest/v1/knowledge_cards?select=*&category=in.${newsFilter}&order=created_at.desc&limit=250`, {
-            headers: { "apikey": SUPABASE_KEY }
-          }),
-          fetch(`${SUPABASE_URL}/rest/v1/knowledge_cards?select=*&category=not.in.${newsFilter}&category=neq.${encodeURIComponent('날씨')}&category=neq.${encodeURIComponent('브리핑')}&order=created_at.desc&limit=500`, {
-            headers: { "apikey": SUPABASE_KEY }
-          }),
-          fetch(`${SUPABASE_URL}/rest/v1/knowledge_cards?select=*&category=eq.${encodeURIComponent('브리핑')}&order=created_at.desc&limit=1`, {
-            headers: { "apikey": SUPABASE_KEY }
-          })
+          fetch(`${SUPABASE_URL}/rest/v1/knowledge_cards?select=*&category=in.${newsFilter}&order=created_at.desc&limit=250`, { headers: { "apikey": SUPABASE_KEY } }),
+          fetch(`${SUPABASE_URL}/rest/v1/knowledge_cards?select=*&category=not.in.${newsFilter}&category=neq.${encodeURIComponent('날씨')}&category=neq.${encodeURIComponent('브리핑')}&order=created_at.desc&limit=500`, { headers: { "apikey": SUPABASE_KEY } }),
+          fetch(`${SUPABASE_URL}/rest/v1/knowledge_cards?select=*&category=eq.${encodeURIComponent('브리핑')}&order=created_at.desc&limit=1`, { headers: { "apikey": SUPABASE_KEY } })
         ]);
-
         if (!newsRes.ok) throw new Error(`HTTP ${newsRes.status}`);
         if (!knowRes.ok) throw new Error(`HTTP ${knowRes.status}`);
-
         const newsData = await newsRes.json();
         const knowData = await knowRes.json();
         const briefData = briefRes.ok ? await briefRes.json() : [];
-
         latestBriefing = briefData.length ? briefData[0] : null;
         allItems = [...newsData, ...knowData];
         activeDatesSet = new Set(allItems.filter(x => x.category !== "쿠팡추천").map(x => toKstDateStr(x.created_at)));
-
         renderCalendar();
         renderSubTabs();
         renderBriefing();
@@ -1212,91 +964,45 @@
       const box = document.getElementById("sub-tabs");
       if (mainTab === "saved" || mainTab === "coupang" || mainTab === "credit" || mainTab === "fx") { box.innerHTML = ""; return; }
       const list = mainTab === "news" ? NEWS_CATS : KNOW_CATS;
-      box.innerHTML = list.map(cat =>
-        `<button class="sub-tab ${subCat === cat ? 'active' : ''}" onclick="selectSubCat('${cat}')">${cat}</button>`
-      ).join("");
+      box.innerHTML = list.map(cat => `<button class="sub-tab ${subCat === cat ? 'active' : ''}" onclick="selectSubCat('${cat}')">${cat}</button>`).join("");
     }
 
-    function selectSubCat(cat) {
-      subCat = cat;
-      currentPage = 1;
-      renderSubTabs();
-      renderFeed();
-    }
-
-    function goPage(page) {
-      currentPage = page;
-      renderFeed();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    function selectSubCat(cat) { subCat = cat; currentPage = 1; renderSubTabs(); renderFeed(); }
+    function goPage(page) { currentPage = page; renderFeed(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 
     function renderFeed() {
       const feed = document.getElementById("feed");
       const statusBar = document.getElementById("status-bar");
       const pagination = document.getElementById("pagination");
       const newsSet = new Set(["급뜨는뉴스", "정치", "연예", "스포츠", "해외뉴스"]);
-
       if (mainTab === "credit" || mainTab === "fx") {
-        statusBar.innerHTML = "";
-        pagination.innerHTML = "";
-        feed.innerHTML = "";
-        setTimeout(updateScrollButtons, 100);
-        return;
+        statusBar.innerHTML = ""; pagination.innerHTML = ""; feed.innerHTML = "";
+        setTimeout(updateScrollButtons, 100); return;
       }
-
       let filtered = allItems.filter(x => x.category !== "날씨" && x.category !== "브리핑");
-
       if (mainTab === "coupang") {
         filtered = filtered.filter(x => x.category === "쿠팡추천");
       } else {
         filtered = filtered.filter(x => x.category !== "쿠팡추천");
-        if (selectedDate) {
-          filtered = filtered.filter(x => toKstDateStr(x.created_at) === selectedDate);
-        }
-        if (onlyUnread) {
-          filtered = filtered.filter(x => !readIds.includes(x.id));
-        }
+        if (selectedDate) filtered = filtered.filter(x => toKstDateStr(x.created_at) === selectedDate);
+        if (onlyUnread) filtered = filtered.filter(x => !readIds.includes(x.id));
         if (searchQuery) {
-          filtered = filtered.filter(x =>
-            (x.title || "").toLowerCase().includes(searchQuery) ||
-            (x.summary || "").toLowerCase().includes(searchQuery) ||
-            (x.category || "").toLowerCase().includes(searchQuery)
-          );
+          filtered = filtered.filter(x => (x.title || "").toLowerCase().includes(searchQuery) || (x.summary || "").toLowerCase().includes(searchQuery) || (x.category || "").toLowerCase().includes(searchQuery));
         }
-
-        if (mainTab === "saved") {
-          filtered = filtered.filter(x => bookmarks.includes(x.id));
-        } else if (mainTab === "news") {
-          filtered = filtered.filter(x => newsSet.has(x.category));
-          if (subCat !== "전체") filtered = filtered.filter(x => x.category === subCat);
-        } else {
-          filtered = filtered.filter(x => !newsSet.has(x.category));
-          if (subCat !== "전체") filtered = filtered.filter(x => x.category === subCat);
-        }
+        if (mainTab === "saved") filtered = filtered.filter(x => bookmarks.includes(x.id));
+        else if (mainTab === "news") { filtered = filtered.filter(x => newsSet.has(x.category)); if (subCat !== "전체") filtered = filtered.filter(x => x.category === subCat); }
+        else { filtered = filtered.filter(x => !newsSet.has(x.category)); if (subCat !== "전체") filtered = filtered.filter(x => x.category === subCat); }
       }
-
       if (!filtered.length) {
-        statusBar.innerHTML = "";
-        pagination.innerHTML = "";
-        const msg = mainTab === "coupang"
-          ? "아직 자동 추천된 쿠팡 아이템이 없습니다. 위 입력창에서 1줄 즉시 검수는 바로 사용 가능합니다."
-          : "조건에 맞는 뉴스·상식이 없습니다.";
-        feed.innerHTML = `<div class="empty">${msg}</div>`;
-        setTimeout(updateScrollButtons, 100);
-        return;
+        statusBar.innerHTML = ""; pagination.innerHTML = "";
+        feed.innerHTML = `<div class="empty">${mainTab === "coupang" ? "아직 자동 추천된 쿠팡 아이템이 없습니다. 위 입력창에서 1줄 즉시 검수는 바로 사용 가능합니다." : "조건에 맞는 뉴스·상식이 없습니다."}</div>`;
+        setTimeout(updateScrollButtons, 100); return;
       }
-
       const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
       if (currentPage > totalPages) currentPage = totalPages;
-
       const startIdx = (currentPage - 1) * PAGE_SIZE;
       const pageItems = filtered.slice(startIdx, startIdx + PAGE_SIZE);
-
-      statusBar.innerHTML = `
-        <span>${mainTab === "coupang" ? "자동 발굴 쿠팡 3% 추천템" : (selectedDate ? `${selectedDate} 기준` : "전체 기간")} · 총 ${filtered.length}개</span>
-        <span>${currentPage} / ${totalPages} 페이지</span>
-      `;
-
+      statusBar.innerHTML = `<span>${mainTab === "coupang" ? "자동 발굴 쿠팡 3% 추천템" : (selectedDate ? `${selectedDate} 기준` : "전체 기간")} · 총 ${filtered.length}개</span><span>${currentPage} / ${totalPages} 페이지</span>`;
       feed.innerHTML = pageItems.map((item, idx) => {
         const isCp = item.category === "쿠팡추천";
         const isNews = newsSet.has(item.category);
@@ -1304,74 +1010,38 @@
         const isRead = readIds.includes(item.id);
         const dateTimeStr = formatKstDateTime(item.created_at);
         const cleanTitle = item.title.replace(/^\[.*?\]\s*/, "");
-
         let topBannerHtml = "";
         let bottomHtml = "";
-
         if (isCp) {
           const kw = Array.isArray(item.quiz_options) && item.quiz_options[0] ? item.quiz_options[0] : cleanTitle;
           const safeKw = kw.replace(/'/g, "\\'");
           const coupangSearchUrl = `https://www.coupang.com/np/search?q=${encodeURIComponent(kw)}&sorter=saleCountDesc`;
           const naverSearchUrl = `https://m.search.naver.com/search.naver?query=${encodeURIComponent(kw)}`;
-
           topBannerHtml = `
             <div class="cp-link-box">
-              <div class="cp-link-top">
-                <div>
-                  <div class="cp-visual-label">추천 상품 키워드 (파트너스발급 클릭 시 상품명 자동 복사)</div>
-                  <div class="cp-visual-kw">${kw}</div>
-                </div>
-              </div>
+              <div class="cp-link-top"><div><div class="cp-visual-label">추천 상품 키워드 (파트너스발급 클릭 시 상품명 자동 복사)</div><div class="cp-visual-kw">${kw}</div></div></div>
               <div class="cp-link-btns-3">
-                <a class="cp-sub-btn coupang-search" href="${coupangSearchUrl}" target="_blank" rel="noopener" onclick="markAsRead(${item.id}, true)">
-                  <span>1. 쿠팡 검색</span>
-                </a>
-                <a class="cp-sub-btn naver" href="${naverSearchUrl}" target="_blank" rel="noopener" onclick="markAsRead(${item.id}, true)">
-                  <span>2. 네이버 검색</span>
-                </a>
-                <button class="cp-sub-btn primary" onclick="openPartnersWithKeyword('${safeKw}')">
-                  <span>3. 파트너스발급</span>
-                </button>
+                <a class="cp-sub-btn coupang-search" href="${coupangSearchUrl}" target="_blank" rel="noopener" onclick="markAsRead(${item.id}, true)"><span>1. 쿠팡 검색</span></a>
+                <a class="cp-sub-btn naver" href="${naverSearchUrl}" target="_blank" rel="noopener" onclick="markAsRead(${item.id}, true)"><span>2. 네이버 검색</span></a>
+                <button class="cp-sub-btn primary" onclick="openPartnersWithKeyword('${safeKw}')"><span>3. 파트너스발급</span></button>
               </div>
             </div>
           `;
-
           bottomHtml = `
             <div class="card-actions grid-2x2">
-              <a class="act-btn" href="${coupangSearchUrl}" target="_blank" rel="noopener" onclick="markAsRead(${item.id}, true)">
-                <svg class="ico-sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                <span>쿠팡 상품목록</span>
-              </a>
-              <button class="act-btn" onclick="copyContent(this, ${item.id}, 'shorts')">
-                <svg class="ico-sm" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
-                <span>쇼츠대본 복사</span>
-              </button>
-              <button class="act-btn" onclick="copyContent(this, ${item.id}, 'blog')">
-                <svg class="ico-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                <span>블로그초안 복사</span>
-              </button>
-              <button class="act-btn" onclick="toggleDetail(this, ${item.id})">
-                <svg class="ico-sm" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                <span>리포트 접기/펼치기</span>
-              </button>
+              <a class="act-btn" href="${coupangSearchUrl}" target="_blank" rel="noopener" onclick="markAsRead(${item.id}, true)"><span>쿠팡 상품목록</span></a>
+              <button class="act-btn" onclick="copyContent(this, ${item.id}, 'shorts')"><span>쇼츠대본 복사</span></button>
+              <button class="act-btn" onclick="copyContent(this, ${item.id}, 'blog')"><span>블로그초안 복사</span></button>
+              <button class="act-btn" onclick="toggleDetail(this, ${item.id})"><span>리포트 접기/펼치기</span></button>
             </div>
             <div class="detail-box open">${item.detail || ""}\n\n[5. 15~30초 쇼츠 완성 대본]\n${item.quiz_question || ""}\n\n[6. 9:16 영상 프롬프트]\n${item.quiz_explanation || ""}</div>
           `;
         } else if (isNews) {
           bottomHtml = `
             <div class="card-actions">
-              <a class="act-btn" href="${item.detail}" target="_blank" rel="noopener" onclick="markAsRead(${item.id}, true)">
-                <svg class="ico-sm" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                <span>원문 보기</span>
-              </a>
-              <button class="act-btn" onclick="copyContent(this, ${item.id}, 'shorts')">
-                <svg class="ico-sm" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
-                <span>쇼츠대본</span>
-              </button>
-              <button class="act-btn" onclick="copyContent(this, ${item.id}, 'blog')">
-                <svg class="ico-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                <span>블로그초안</span>
-              </button>
+              <a class="act-btn" href="${item.detail}" target="_blank" rel="noopener" onclick="markAsRead(${item.id}, true)"><span>원문 보기</span></a>
+              <button class="act-btn" onclick="copyContent(this, ${item.id}, 'shorts')"><span>쇼츠대본</span></button>
+              <button class="act-btn" onclick="copyContent(this, ${item.id}, 'blog')"><span>블로그초안</span></button>
             </div>
           `;
         } else {
@@ -1382,38 +1052,24 @@
               ${opts.map((o, i) => `<button class="opt-btn" onclick="checkQuiz(this, ${idx}, ${i}, ${item.quiz_answer}, ${item.id})">${i + 1}. ${o}</button>`).join("")}
               <div class="quiz-exp" id="exp-${idx}">해설: ${item.quiz_explanation || ""}</div>
             </div>` : "";
-
           bottomHtml = `
             <div class="card-actions">
-              <button class="act-btn" onclick="toggleDetail(this, ${item.id})">
-                <svg class="ico-sm" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                <span>상세해설</span>
-              </button>
-              <button class="act-btn" onclick="copyContent(this, ${item.id}, 'shorts')">
-                <svg class="ico-sm" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
-                <span>쇼츠대본</span>
-              </button>
-              <button class="act-btn" onclick="copyContent(this, ${item.id}, 'blog')">
-                <svg class="ico-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                <span>블로그초안</span>
-              </button>
+              <button class="act-btn" onclick="toggleDetail(this, ${item.id})"><span>상세해설</span></button>
+              <button class="act-btn" onclick="copyContent(this, ${item.id}, 'shorts')"><span>쇼츠대본</span></button>
+              <button class="act-btn" onclick="copyContent(this, ${item.id}, 'blog')"><span>블로그초안</span></button>
             </div>
             <div class="detail-box">${item.detail || ""}</div>
             ${quizHtml}
           `;
         }
-
         return `
           <div class="card ${isRead ? 'is-read' : ''}">
             <div class="card-head">
-              <div class="head-left">
-                <span class="badge ${getBadgeClass(item.category)}">${item.category}</span>
-                ${isRead ? '<span class="read-tag">읽음완료</span>' : ''}
-              </div>
+              <div class="head-left"><span class="badge ${getBadgeClass(item.category)}">${item.category}</span>${isRead ? '<span class="read-tag">읽음완료</span>' : ''}</div>
               <div class="head-right">
                 <span class="date">${dateTimeStr}</span>
-                <button class="mini-icon-btn ${isRead ? 'read-on' : ''}" onclick="markAsRead(${item.id})" title="읽음 표시">✓</button>
-                <button class="mini-icon-btn ${isSaved ? 'saved' : ''}" onclick="toggleBookmark(${item.id})" title="저장">★</button>
+                <button class="mini-icon-btn ${isRead ? 'read-on' : ''}" onclick="markAsRead(${item.id})">✓</button>
+                <button class="mini-icon-btn ${isSaved ? 'saved' : ''}" onclick="toggleBookmark(${item.id})">★</button>
               </div>
             </div>
             ${topBannerHtml}
@@ -1423,91 +1079,49 @@
           </div>
         `;
       }).join("");
-
-      if (totalPages > 1) {
-        pagination.innerHTML = `
-          <button class="page-btn" onclick="goPage(${currentPage - 1})" ${currentPage === 1 ? "disabled" : ""}>◀ 이전</button>
-          <span class="page-info">${currentPage} / ${totalPages}</span>
-          <button class="page-btn" onclick="goPage(${currentPage + 1})" ${currentPage === totalPages ? "disabled" : ""}>다음 ▶</button>
-        `;
-      } else {
-        pagination.innerHTML = "";
-      }
-
+      pagination.innerHTML = totalPages > 1
+        ? `<button class="page-btn" onclick="goPage(${currentPage - 1})" ${currentPage === 1 ? "disabled" : ""}>◀ 이전</button><span class="page-info">${currentPage} / ${totalPages}</span><button class="page-btn" onclick="goPage(${currentPage + 1})" ${currentPage === totalPages ? "disabled" : ""}>다음 ▶</button>`
+        : "";
       setTimeout(updateScrollButtons, 120);
     }
 
     function toggleDetail(btn, id) {
-      const box = btn.parentElement.nextElementSibling;
-      box.classList.toggle("open");
-      if (!readIds.includes(id)) {
-        readIds.push(id);
-        localStorage.setItem("app_read", JSON.stringify(readIds));
-      }
+      btn.parentElement.nextElementSibling.classList.toggle("open");
+      if (!readIds.includes(id)) { readIds.push(id); localStorage.setItem("app_read", JSON.stringify(readIds)); }
       setTimeout(updateScrollButtons, 100);
     }
 
     function checkQuiz(btn, idx, chosen, answer, id) {
       const buttons = btn.parentElement.querySelectorAll(".opt-btn");
-      buttons.forEach((b, i) => {
-        b.disabled = true;
-        if (i === answer) b.classList.add("correct");
-        else if (i === chosen) b.classList.add("wrong");
-      });
+      buttons.forEach((b, i) => { b.disabled = true; if (i === answer) b.classList.add("correct"); else if (i === chosen) b.classList.add("wrong"); });
       document.getElementById(`exp-${idx}`).classList.add("show");
-      if (!readIds.includes(id)) {
-        readIds.push(id);
-        localStorage.setItem("app_read", JSON.stringify(readIds));
-      }
+      if (!readIds.includes(id)) { readIds.push(id); localStorage.setItem("app_read", JSON.stringify(readIds)); }
     }
 
-    // 쿠팡 URL에서 상품명 자동 추출 함수
     async function resolveCoupangInput(rawText) {
       const urlMatch = rawText.match(/https?:\/\/[^\s]+/i);
       if (!urlMatch) return { queryText: rawText, url: "" };
-
       const targetUrl = urlMatch[0];
       const extraText = rawText.replace(targetUrl, "").trim();
-      if (extraText.length >= 2) {
-        return { queryText: extraText, url: targetUrl };
-      }
-
-      // 링크만 넣은 경우: 프록시로 상품 제목(og:title) 추출 시도
+      if (extraText.length >= 2) return { queryText: extraText, url: targetUrl };
       const proxies = [
         `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`,
         `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`
       ];
-
       for (const pUrl of proxies) {
         try {
           const res = await fetch(pUrl);
           if (!res.ok) continue;
-          let html = "";
-          if (pUrl.includes("allorigins")) {
-            const j = await res.json();
-            html = j.contents || "";
-          } else {
-            html = await res.text();
-          }
-
+          const html = pUrl.includes("allorigins") ? ((await res.json()).contents || "") : (await res.text());
           const ogMatch = html.match(/property=["']og:title["'][^>]*content=["']([^"']+)["']/i)
                        || html.match(/content=["']([^"']+)["'][^>]*property=["']og:title["']/i)
                        || html.match(/<title[^>]*>([^<]+)<\/title>/i);
-
           if (ogMatch && ogMatch[1]) {
-            const cleaned = ogMatch[1]
-              .replace(/\s*-\s*쿠팡.*$/i, "")
-              .replace(/쿠팡!\s*/i, "")
-              .replace(/&amp;/g, "&")
-              .replace(/&quot;/g, '"')
-              .trim();
-            if (cleaned && !cleaned.includes("Access Denied") && cleaned.length > 1) {
-              return { queryText: cleaned, url: targetUrl };
-            }
+            const cleaned = ogMatch[1].replace(/\s*-\s*쿠팡.*$/i, "").replace(/쿠팡!\s*/i, "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').trim();
+            if (cleaned && !cleaned.includes("Access Denied") && cleaned.length > 1) return { queryText: cleaned, url: targetUrl };
           }
         } catch (e) {}
       }
-
       return { queryText: rawText, url: targetUrl };
     }
 
@@ -1516,17 +1130,8 @@
     async function analyzeCoupangOneLine() {
       const apiKey = document.getElementById("cp-api-key").value.trim();
       const oneLine = document.getElementById("cp-one-line").value.trim();
-
-      if (!apiKey) {
-        document.getElementById("cp-key-drawer").classList.add("open");
-        alert("위 'API키 설정' 칸에 Gemini API 키를 1회 입력해 주세요.");
-        return;
-      }
-      if (!oneLine) {
-        alert("쿠팡 링크 또는 상품명을 입력해 주세요.");
-        return;
-      }
-
+      if (!apiKey) { document.getElementById("cp-key-drawer").classList.add("open"); alert("위 'API키 설정' 칸에 Gemini API 키를 1회 입력해 주세요."); return; }
+      if (!oneLine) { alert("쿠팡 링크 또는 상품명을 입력해 주세요."); return; }
       localStorage.setItem("cp_gemini_key", apiKey);
 
       const btn = document.getElementById("cp-submit-btn");
@@ -1538,13 +1143,10 @@
       const resolved = await resolveCoupangInput(oneLine);
       const isDirectUrl = Boolean(resolved.url);
       const productTarget = resolved.queryText;
-
       btn.textContent = "분석중...";
 
       const prompt = `
 당신은 쿠팡 파트너스(수수료 3%) 숏폼 커머스 전문 PD입니다.
-사용자가 입력한 상품 정보(상품명 또는 URL)를 바탕으로 해당 제품군의 시장성, 실제 소비자 후기·댓글 패턴, 경쟁 제품 비교, 쇼츠 제작 가치를 심층 분석하여 15~30초 대본을 작성하세요.
-
 [분석 대상 상품]: ${productTarget}
 ${resolved.url ? `[원본 링크]: ${resolved.url}` : ""}
 
@@ -1565,14 +1167,9 @@ ${resolved.url ? `[원본 링크]: ${resolved.url}` : ""}
       let parsed = null;
       let lastErr = "";
 
-let parsed = null;
-      let lastErr = "";
-
       try {
-        // 내 키에서 실제로 활성화된 모델 목록 직접 조회
         const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
         const listJson = await listRes.json();
-
         if (!listRes.ok) {
           lastErr = `목록조회 HTTP ${listRes.status}: ${listJson.error?.message || ""}`;
         } else {
@@ -1580,16 +1177,7 @@ let parsed = null;
             .filter(m => (m.supportedGenerationMethods || []).includes("generateContent"))
             .map(m => m.name.replace("models/", ""))
             .filter(n => !n.includes("embedding") && !n.includes("imagen") && !n.includes("veo") && !n.includes("tts") && !n.includes("image"));
-
-          // 최신 flash/pro 모델 우선 정렬
-          allNames.sort((a, b) => {
-            const rank = s => s.includes("flash") ? 3 : (s.includes("pro") ? 2 : 1);
-            return rank(b) - rank(a);
-          });
-
-          if (!allNames.length) {
-            lastErr = "사용 가능한 모델 없음";
-          }
+          allNames.sort((a, b) => (b.includes("flash") ? 3 : (b.includes("pro") ? 2 : 1)) - (a.includes("flash") ? 3 : (a.includes("pro") ? 2 : 1)));
 
           for (const m of allNames.slice(0, 5)) {
             const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(apiKey)}`, {
@@ -1605,8 +1193,7 @@ let parsed = null;
               lastErr = `[${m}] HTTP ${r.status}: ${json.error?.message || ""}`;
               continue;
             }
-            const rawText = json.candidates[0].content.parts[0].text;
-            parsed = JSON.parse(rawText);
+            parsed = JSON.parse(json.candidates[0].content.parts[0].text);
             break;
           }
         }
@@ -1618,7 +1205,7 @@ let parsed = null;
       btn.textContent = "즉시 검수";
 
       if (!parsed) {
-        resArea.innerHTML = `<div class="empty">분석 오류 (${lastErr}). 'API키 설정'에서 study-bot-2 키(...qNtA)로 변경 후 다시 시도해 주세요.</div>`;
+        resArea.innerHTML = `<div class="empty">분석 오류 (${lastErr})</div>`;
         return;
       }
 
@@ -1637,41 +1224,15 @@ let parsed = null;
             </div>
             <div class="cp-score-num">${parsed.shorts_score || 0}점</div>
           </div>
-
           ${isDirectUrl ? `<div style="font-size:0.76rem; background:var(--surface-inset); padding:8px 10px; border-radius:8px; margin-bottom:10px; word-break:break-all; color:var(--accent);">원본 링크: ${resolved.url}</div>` : ""}
-
-          <div class="cp-sec">
-            <div class="cp-sec-title">1. 핵심 장·단점 & 주 사용 연령대</div>
-            <div class="cp-sec-body">${parsed.pros_cons || ""}\n\n• 타겟 연령층: ${parsed.target_age || ""}</div>
-          </div>
-
-          <div class="cp-sec">
-            <div class="cp-sec-title">2. 실제 후기·댓글 반응 패턴 & 경쟁 제품 비교</div>
-            <div class="cp-sec-body">${parsed.review_analysis || ""}\n\n${parsed.competitors || ""}</div>
-          </div>
-
-          <div class="cp-sec">
-            <div class="cp-sec-title">3. 15~30초 쇼츠 완성 대본</div>
-            <div class="cp-sec-body" style="background:var(--surface-inset); padding:10px; border-radius:9px;">${parsed.shorts_script || ""}</div>
-          </div>
-
+          <div class="cp-sec"><div class="cp-sec-title">1. 핵심 장·단점 & 주 사용 연령대</div><div class="cp-sec-body">${parsed.pros_cons || ""}\n\n• 타겟 연령층: ${parsed.target_age || ""}</div></div>
+          <div class="cp-sec"><div class="cp-sec-title">2. 실제 후기·댓글 반응 패턴 & 경쟁 제품 비교</div><div class="cp-sec-body">${parsed.review_analysis || ""}\n\n${parsed.competitors || ""}</div></div>
+          <div class="cp-sec"><div class="cp-sec-title">3. 15~30초 쇼츠 완성 대본</div><div class="cp-sec-body" style="background:var(--surface-inset); padding:10px; border-radius:9px;">${parsed.shorts_script || ""}</div></div>
           <div class="card-actions grid-2x2" style="margin-top:10px;">
-            <a class="act-btn" href="${reviewSearchUrl}" target="_blank" rel="noopener">
-              <svg class="ico-sm" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              <span>${isDirectUrl ? "원본 상품열기" : "네이버 검색"}</span>
-            </a>
-            <button class="act-btn" onclick="openPartnersWithKeyword('${safeKw}')">
-              <svg class="ico-sm" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-              <span>파트너스 링크발급</span>
-            </button>
-            <button class="act-btn" onclick="copyTextDirect(this, lastCoupangData.shorts_script)">
-              <svg class="ico-sm" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
-              <span>쇼츠대본 복사</span>
-            </button>
-            <button class="act-btn" onclick="copyQuickBlogDraft(this)">
-              <svg class="ico-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-              <span>블로그초안 복사</span>
-            </button>
+            <a class="act-btn" href="${reviewSearchUrl}" target="_blank" rel="noopener"><span>${isDirectUrl ? "원본 상품열기" : "네이버 검색"}</span></a>
+            <button class="act-btn" onclick="openPartnersWithKeyword('${safeKw}')"><span>파트너스 링크발급</span></button>
+            <button class="act-btn" onclick="copyTextDirect(this, lastCoupangData.shorts_script)"><span>쇼츠대본 복사</span></button>
+            <button class="act-btn" onclick="copyQuickBlogDraft(this)"><span>블로그초안 복사</span></button>
           </div>
         </div>
       `;
@@ -1685,28 +1246,22 @@ let parsed = null;
         mainTab = btn.dataset.main;
         subCat = "전체";
         currentPage = 1;
-
         const isCp = mainTab === "coupang";
         const isCredit = mainTab === "credit";
         const isFx = mainTab === "fx";
         const hideFeedTools = isCp || isCredit || isFx;
-
         document.getElementById("coupang-quick-box").style.display = isCp ? "block" : "none";
         document.getElementById("credit-calc-box").style.display = isCredit ? "block" : "none";
         document.getElementById("fx-calc-box").style.display = isFx ? "block" : "none";
         document.getElementById("cal-wrapper").style.display = hideFeedTools ? "none" : "block";
         document.getElementById("filter-row").style.display = hideFeedTools ? "none" : "flex";
-
         renderSubTabs();
         renderBriefing();
         renderFeed();
       });
     });
 
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    }
-
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
     loadData();
   </script>
 </body>
