@@ -1506,8 +1506,8 @@
   "visual_prompt": "9:16 vertical commercial product showcase video prompt in English for Higgsfield AI"
 }
       `;
-
-      const models = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-4-hydrogen"];
+      
+const models = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
       let parsed = null;
       let lastErr = "";
 
@@ -1523,6 +1523,7 @@
           });
           if (!r.ok) {
             lastErr = `HTTP ${r.status}`;
+            await new Promise(res => setTimeout(res, 600));
             continue;
           }
           const json = await r.json();
@@ -1533,6 +1534,7 @@
           lastErr = e.message;
         }
       }
+
 
       btn.disabled = false;
       btn.textContent = "즉시 검수";
