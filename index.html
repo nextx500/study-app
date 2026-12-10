@@ -304,7 +304,7 @@
     </a>
   </div>
 
-<div class="ai-usage-bar">
+  <div class="ai-usage-bar">
     <a class="ai-usage-btn" href="https://chatgpt.com/settings/usage?tab=overview" target="_blank" rel="noopener">
       <span class="ai-logo">
         <svg viewBox="0 0 24 24" width="17" height="17" fill="#10a37f">
@@ -411,7 +411,7 @@
     <div id="cp-result-area"></div>
   </div>
 
-<div id="credit-calc-box" style="display:none;">
+  <div id="credit-calc-box" style="display:none;">
     <div class="tool-box">
       <div class="tool-title">
         <span>힉스필드 엔진·분/초 비용 계산기</span>
@@ -462,7 +462,7 @@
         </div>
       </div>
       <div class="calc-result-card" id="hf-calc-out"></div>
-<div style="margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
+      <div style="margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
         <div class="tool-grid-2" style="margin-bottom:0;">
           <div>
             <label class="tool-label" for="hf-rem-credits">남은 크레딧 입력</label>
@@ -472,6 +472,48 @@
             <label class="tool-label">남은 크레딧 제작 가능 시간</label>
             <div class="tool-num" id="hf-rem-time-view" style="display:flex; align-items:center; color:var(--accent);">-</div>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="fx-calc-box" style="display:none;">
+    <div class="tool-box">
+      <div class="tool-title">
+        <span>달러·위안·엔화 ↔ 한화 환율 계산기</span>
+        <span style="font-size:0.7rem; color:var(--text-muted);">버튼 눌러 역방향 변환</span>
+      </div>
+      <div class="fx-row">
+        <div class="fx-top">
+          <span class="fx-pair" id="fx-usd-label">미국 달러(USD) → 한화(KRW)</span>
+          <button class="fx-dir-btn" onclick="toggleFxDir('usd')">⇄ 반대로 변환</button>
+        </div>
+        <div class="fx-inputs">
+          <input type="number" class="tool-num" id="fx-usd-amt" value="10" min="0" step="any" oninput="calcFx('usd')" />
+          <input type="number" class="tool-num" id="fx-usd-rate" value="1323.46" min="1" step="0.01" oninput="calcFx('usd')" />
+          <div class="fx-out" id="fx-usd-out">-</div>
+        </div>
+      </div>
+      <div class="fx-row">
+        <div class="fx-top">
+          <span class="fx-pair" id="fx-cny-label">중국 위안(CNY) → 한화(KRW)</span>
+          <button class="fx-dir-btn" onclick="toggleFxDir('cny')">⇄ 반대로 변환</button>
+        </div>
+        <div class="fx-inputs">
+          <input type="number" class="tool-num" id="fx-cny-amt" value="100" min="0" step="any" oninput="calcFx('cny')" />
+          <input type="number" class="tool-num" id="fx-cny-rate" value="198.24" min="1" step="0.01" oninput="calcFx('cny')" />
+          <div class="fx-out" id="fx-cny-out">-</div>
+        </div>
+      </div>
+      <div class="fx-row">
+        <div class="fx-top">
+          <span class="fx-pair" id="fx-jpy-label">일본 엔화(JPY) → 한화(KRW)</span>
+          <button class="fx-dir-btn" onclick="toggleFxDir('jpy')">⇄ 반대로 변환</button>
+        </div>
+        <div class="fx-inputs">
+          <input type="number" class="tool-num" id="fx-jpy-amt" value="1000" min="0" step="any" oninput="calcFx('jpy')" />
+          <input type="number" class="tool-num" id="fx-jpy-rate" value="8.201" min="0.1" step="0.001" oninput="calcFx('jpy')" />
+          <div class="fx-out" id="fx-jpy-out">-</div>
         </div>
       </div>
     </div>
@@ -500,7 +542,7 @@
       calcHiggsfield();
     }
 
-function calcHiggsfield() {
+    function calcHiggsfield() {
       const mins = Math.max(0, Number(document.getElementById("hf-min").value || 0));
       const secs = Math.max(0, Number(document.getElementById("hf-sec").value || 0));
       const totalSec = (mins * 60) + secs;
