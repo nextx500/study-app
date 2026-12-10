@@ -172,6 +172,7 @@
     .summary { background: var(--surface-inset); border-left: 3px solid var(--accent); padding: 11px 12px; border-radius: 10px; font-size: 0.89rem; white-space: pre-line; color: var(--text); margin-bottom: 11px; line-height: 1.62; }
 
     .card-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .card-actions.grid-2x2 { grid-template-columns: repeat(2, 1fr); }
     .act-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 9px 4px; border-radius: 10px; font-size: 0.76rem; font-weight: 700; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; transition: 0.15s; }
     .act-btn:active { transform: scale(0.97); }
     .act-btn.copied { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
@@ -633,20 +634,8 @@
     }
 
     function getAutoImageUrl(item) {
-      const tagMap = {
-        "급뜨는뉴스": "breaking,news,city",
-        "정치": "government,building,city",
-        "연예": "stage,concert,spotlight",
-        "스포츠": "stadium,sports,athlete",
-        "해외뉴스": "globe,world,earth",
-        "쿠팡추천": "gadget,home,minimal",
-        "경제상식": "finance,chart,money",
-        "시사상식": "newspaper,global,modern",
-        "스포츠상식": "trophy,sports,field",
-        "역사·과학상식": "science,space,technology"
-      };
-      const tags = tagMap[item.category] || "minimal,modern,desk";
-      return `https://loremflickr.com/640/360/${tags}?lock=${item.id}`;
+      const seed = Number(item.id) || 100;
+      return `https://picsum.photos/seed/briefing${seed}/640/360`;
     }
 
     function copyTextDirect(btn, text) {
@@ -674,6 +663,27 @@
       const lines = (item.summary || "").split("\n").map(s => s.trim()).filter(Boolean);
       let textToCopy = "";
 
+      if (item.category === "쿠팡추천") {
+        const cleanTitle = item.title.replace(/^\[.*?\]\s*/, "");
+        if (type === "shorts") {
+          textToCopy = item.quiz_question || "";
+        } else {
+          textToCopy = [
+            `제목: 요즘 난리 난 "${cleanTitle}" 솔직 장단점 및 실제 후기 정리`,
+            ``,
+            `■ 한눈에 보는 핵심 요약`,
+            ...lines.map(l => `• ${l}`),
+            ``,
+            item.detail || "",
+            ``,
+            `※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`,
+            `#쿠팡추천템 #내돈내산추천 #생활꿀템 #가성비템 #${cleanTitle.replace(/\s+/g, "")}`
+          ].join("\n");
+        }
+        copyTextDirect(btn, textToCopy);
+        return;
+      }
+
       if (type === "shorts") {
         textToCopy = [
           `[쇼츠·틱톡 30초 대본]`,
@@ -696,6 +706,26 @@
         ].join("\n");
       }
       copyTextDirect(btn, textToCopy);
+    }
+
+    function copyQuickBlogDraft(btn) {
+      if (!lastCoupangData) return;
+      const d = lastCoupangData;
+      const text = [
+        `제목: "${d.product_name}" 구매 전 꼭 봐야 할 장단점·후기·경쟁제품 비교 총정리`,
+        ``,
+        `■ 핵심 요약 (${d.shorts_score}점 - ${d.score_verdict})`,
+        d.pros_cons || "",
+        `• 주 타겟층: ${d.target_age || ""}`,
+        ``,
+        `■ 실제 후기 반응 및 경쟁 제품 비교`,
+        d.review_analysis || "",
+        d.competitors || "",
+        ``,
+        `※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`,
+        `#쿠팡추천 #리뷰분석 #가성비추천 #${(d.product_name || "").replace(/\s+/g, "")}`
+      ].join("\n");
+      copyTextDirect(btn, text);
     }
 
     function getBadgeClass(cat) {
@@ -889,7 +919,7 @@
         statusBar.innerHTML = "";
         pagination.innerHTML = "";
         const msg = mainTab === "coupang"
-          ? "아직 자동 추천된 쿠팡 아이템이 없습니다. 다음 자동 실행 후 자동으로 쌓이며, 위 입력창에서 1줄 즉시 검수는 바로 사용 가능합니다."
+          ? "아직 자동 추천된 쿠팡 아이템이 없습니다. 위 입력창에서 1줄 즉시 검수는 바로 사용 가능합니다."
           : "조건에 맞는 뉴스·상식이 없습니다.";
         feed.innerHTML = `<div class="empty">${msg}</div>`;
         return;
@@ -919,14 +949,18 @@
           const kw = Array.isArray(item.quiz_options) && item.quiz_options[0] ? item.quiz_options[0] : item.title.replace(/^\[.*?\]\s*/, "");
           const coupangReviewUrl = `https://www.coupang.com/np/search?q=${encodeURIComponent(kw)}&sorter=saleCountDesc`;
           bottomHtml = `
-            <div class="card-actions">
+            <div class="card-actions grid-2x2">
               <a class="act-btn" href="${coupangReviewUrl}" target="_blank" rel="noopener" onclick="markAsRead(${item.id}, true)">
                 <svg class="ico-sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                 <span>실제후기·댓글</span>
               </a>
-              <button class="act-btn" onclick="copyByIdField(this, ${item.id}, 'quiz_question')">
+              <button class="act-btn" onclick="copyContent(this, ${item.id}, 'shorts')">
                 <svg class="ico-sm" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
                 <span>쇼츠대본 복사</span>
+              </button>
+              <button class="act-btn" onclick="copyContent(this, ${item.id}, 'blog')">
+                <svg class="ico-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                <span>블로그초안 복사</span>
               </button>
               <button class="act-btn" onclick="toggleDetail(this, ${item.id})">
                 <svg class="ico-sm" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
@@ -1147,7 +1181,7 @@
             <div class="cp-sec-body" style="background:var(--surface-inset); padding:10px; border-radius:9px;">${parsed.shorts_script || ""}</div>
           </div>
 
-          <div class="card-actions" style="margin-top:10px;">
+          <div class="card-actions grid-2x2" style="margin-top:10px;">
             <a class="act-btn" href="${reviewSearchUrl}" target="_blank" rel="noopener">
               <svg class="ico-sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
               <span>실제후기·댓글</span>
@@ -1155,6 +1189,10 @@
             <button class="act-btn" onclick="copyTextDirect(this, lastCoupangData.shorts_script)">
               <svg class="ico-sm" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
               <span>쇼츠대본 복사</span>
+            </button>
+            <button class="act-btn" onclick="copyQuickBlogDraft(this)">
+              <svg class="ico-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              <span>블로그초안 복사</span>
             </button>
             <button class="act-btn" onclick="copyTextDirect(this, lastCoupangData.visual_prompt)">
               <svg class="ico-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
