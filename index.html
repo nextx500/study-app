@@ -165,8 +165,13 @@
     .mini-icon-btn.read-on { border-color: var(--accent); color: var(--accent-fg); background: var(--accent); }
     .mini-icon-btn.saved { border-color: var(--amber); color: var(--amber); background: rgba(245, 158, 11, 0.14); }
 
-    .card-thumb-wrap { width: 100%; aspect-ratio: 16 / 9; border-radius: 11px; overflow: hidden; margin-bottom: 10px; background: var(--surface-inset); border: 1px solid var(--border); }
-    .card-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-thumb-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 11px; overflow: hidden; margin-bottom: 10px; background: linear-gradient(135deg, #16223b 0%, #0d1526 100%); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; }
+    body.light .card-thumb-wrap { background: linear-gradient(135deg, #e2e8f0 0%, #f8fafc 100%); }
+    .card-thumb { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 0.25s; }
+    .card-thumb.loaded { opacity: 1; }
+    .thumb-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; text-align: center; gap: 6px; pointer-events: none; }
+    .thumb-fallback-tag { font-size: 0.72rem; font-weight: 800; color: var(--accent); background: var(--accent-soft); padding: 2px 10px; border-radius: 999px; }
+    .thumb-fallback-title { font-size: 0.96rem; font-weight: 800; color: var(--text); line-height: 1.38; max-width: 90%; word-break: keep-all; }
 
     .title { font-size: 1.05rem; font-weight: 800; margin-bottom: 10px; line-height: 1.42; color: var(--text); word-break: keep-all; }
     .summary { background: var(--surface-inset); border-left: 3px solid var(--accent); padding: 11px 12px; border-radius: 10px; font-size: 0.89rem; white-space: pre-line; color: var(--text); margin-bottom: 11px; line-height: 1.62; }
@@ -633,9 +638,56 @@
       renderFeed();
     }
 
-    function getAutoImageUrl(item) {
-      const seed = Number(item.id) || 100;
-      return `https://picsum.photos/seed/briefing${seed}/640/360`;
+    // 실제 관련 사진 자동 검색 (위키미디어 한국어/영어 API 연동)
+    const imageCache = {};
+
+    async function fetchWikiRealImage(query) {
+      const cleanQ = query.replace(/^\[.*?\]\s*/, "").replace(/[^\w가-힣\s]/g, " ").trim();
+      if (!cleanQ) return null;
+      if (imageCache[cleanQ] !== undefined) return imageCache[cleanQ];
+
+      const words = cleanQ.split(/\s+/).filter(w => w.length >= 2);
+      const candidates = [cleanQ];
+      if (words.length >= 2) candidates.push(words.slice(-2).join(" "));
+      if (words.length >= 1) candidates.push(words[words.length - 1]);
+
+      for (const term of candidates) {
+        for (const lang of ["ko", "en"]) {
+          try {
+            const apiUrl = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(term)}&gsrlimit=3&prop=pageimages&pithumbsize=640&format=json&origin=*`;
+            const res = await fetch(apiUrl);
+            if (!res.ok) continue;
+            const data = await res.json();
+            const pages = data?.query?.pages ? Object.values(data.query.pages) : [];
+            const hit = pages.find(p => p.thumbnail && p.thumbnail.source && !p.thumbnail.source.includes("Flag_of_") && !p.thumbnail.source.includes(".svg"));
+            if (hit) {
+              imageCache[cleanQ] = hit.thumbnail.source;
+              return hit.thumbnail.source;
+            }
+          } catch (e) {}
+        }
+      }
+      imageCache[cleanQ] = null;
+      return null;
+    }
+
+    async function hydrateRealImages(items) {
+      for (const item of items) {
+        const imgEl = document.getElementById(`thumb-img-${item.id}`);
+        if (!imgEl) continue;
+        const kw = (item.category === "쿠팡추천" && Array.isArray(item.quiz_options) && item.quiz_options[0])
+          ? item.quiz_options[0]
+          : item.title;
+        const realUrl = await fetchWikiRealImage(kw);
+        if (realUrl && document.getElementById(`thumb-img-${item.id}`)) {
+          imgEl.src = realUrl;
+          imgEl.onload = () => {
+            imgEl.classList.add("loaded");
+            const fb = document.getElementById(`thumb-fb-${item.id}`);
+            if (fb) fb.style.display = "none";
+          };
+        }
+      }
     }
 
     function copyTextDirect(btn, text) {
@@ -648,12 +700,6 @@
           btn.innerHTML = origHtml;
         }, 1600);
       });
-    }
-
-    function copyByIdField(btn, id, field) {
-      const item = allItems.find(x => x.id === id);
-      if (!item) return;
-      copyTextDirect(btn, item[field] || "");
     }
 
     function copyContent(btn, id, type) {
@@ -942,11 +988,11 @@
         const isSaved = bookmarks.includes(item.id);
         const isRead = readIds.includes(item.id);
         const dateTimeStr = formatKstDateTime(item.created_at);
-        const imgUrl = getAutoImageUrl(item);
+        const cleanTitle = item.title.replace(/^\[.*?\]\s*/, "");
 
         let bottomHtml = "";
         if (isCp) {
-          const kw = Array.isArray(item.quiz_options) && item.quiz_options[0] ? item.quiz_options[0] : item.title.replace(/^\[.*?\]\s*/, "");
+          const kw = Array.isArray(item.quiz_options) && item.quiz_options[0] ? item.quiz_options[0] : cleanTitle;
           const coupangReviewUrl = `https://www.coupang.com/np/search?q=${encodeURIComponent(kw)}&sorter=saleCountDesc`;
           bottomHtml = `
             <div class="card-actions grid-2x2">
@@ -1029,7 +1075,11 @@
               </div>
             </div>
             <div class="card-thumb-wrap">
-              <img class="card-thumb" src="${imgUrl}" alt="" loading="lazy" onerror="this.parentElement.style.display='none'" />
+              <div class="thumb-fallback" id="thumb-fb-${item.id}">
+                <span class="thumb-fallback-tag">${item.category}</span>
+                <span class="thumb-fallback-title">${cleanTitle}</span>
+              </div>
+              <img class="card-thumb" id="thumb-img-${item.id}" alt="" />
             </div>
             <div class="title">${item.title}</div>
             <div class="summary">${item.summary}</div>
@@ -1037,6 +1087,8 @@
           </div>
         `;
       }).join("");
+
+      hydrateRealImages(pageItems);
 
       if (totalPages > 1) {
         pagination.innerHTML = `
@@ -1051,7 +1103,7 @@
 
     function toggleDetail(btn, id) {
       const box = btn.parentElement.nextElementSibling;
-      const open = box.classList.toggle("open");
+      box.classList.toggle("open");
       if (!readIds.includes(id)) {
         readIds.push(id);
         localStorage.setItem("app_read", JSON.stringify(readIds));
