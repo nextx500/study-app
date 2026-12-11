@@ -927,7 +927,7 @@
           </div>
         `;
       } catch (e) {
-        area.innerHTML = `<div class="empty" style="padding:16px 0;">생성 중 오류가 발생했습니다. API 키를 확인해 주세요.</div>`;
+        area.innerHTML = `<div class="empty" style="padding:16px 0;">오류 원인: ${e.message}</div>`;
       }
       btn.disabled = false;
       btn.textContent = "가사 생성";
