@@ -459,7 +459,7 @@
     <div id="cp-result-area"></div>
   </div>
 
-  <!-- 제작도구 탭 (Suno 가사·태그 생성기 + 대본 시간 계산기 + 프롬프트 보관함) -->
+  <!-- 제작도구 탭 -->
   <div id="studio-box" style="display:none;">
     <div class="tool-box">
       <div class="tool-title">
@@ -522,7 +522,7 @@
     </div>
   </div>
 
-  <!-- 크레딧계산 탭 (힉스필드 비용/역산 + 9:16 컷 분할기 + 쿠팡 3% 손익분기 계산기) -->
+  <!-- 크레딧계산 탭 (힉스필드 크레딧·비용 계산기만 유지) -->
   <div id="credit-calc-box" style="display:none;">
     <div class="tool-box">
       <div class="tool-title">
@@ -587,55 +587,9 @@
         </div>
       </div>
     </div>
-
-    <!-- 9:16 숏폼·에피소드 컷 분할기 -->
-    <div class="tool-box">
-      <div class="tool-title">
-        <span>9:16 영상 컷 분할기 (씬 플래너)</span>
-        <span style="font-size:0.7rem; color:#38bdf8;">위 선택 엔진 단가 연동</span>
-      </div>
-      <div class="tool-grid-3">
-        <div>
-          <label class="tool-label" for="cut-target-sec">1편 목표 초(秒)</label>
-          <input type="number" class="tool-num" id="cut-target-sec" value="60" min="5" step="5" oninput="calcHiggsfield()" />
-        </div>
-        <div>
-          <label class="tool-label" for="cut-per-sec">1컷당 길이(초)</label>
-          <input type="number" class="tool-num" id="cut-per-sec" value="5" min="1" step="1" oninput="calcHiggsfield()" />
-        </div>
-        <div>
-          <label class="tool-label" for="cut-ep-cnt">제작 편수(화)</label>
-          <input type="number" class="tool-num" id="cut-ep-cnt" value="1" min="1" step="1" oninput="calcHiggsfield()" />
-        </div>
-      </div>
-      <div class="calc-result-card" id="cut-calc-out"></div>
-    </div>
-
-    <!-- 쿠팡 파트너스 3% 수익·손익분기 계산기 -->
-    <div class="tool-box">
-      <div class="tool-title">
-        <span>쿠팡 파트너스 3% 수익·손익분기 계산기</span>
-        <span style="font-size:0.7rem; color:#f87171;">월 구독료 56,667원 기준</span>
-      </div>
-      <div class="tool-grid-3">
-        <div>
-          <label class="tool-label" for="cp-price">상품 판매가(원)</label>
-          <input type="number" class="tool-num" id="cp-price" value="29900" min="100" step="100" oninput="calcCoupangProfit()" />
-        </div>
-        <div>
-          <label class="tool-label" for="cp-rate">수수료율(%)</label>
-          <input type="number" class="tool-num" id="cp-rate" value="3" min="0.1" step="0.1" oninput="calcCoupangProfit()" />
-        </div>
-        <div>
-          <label class="tool-label" for="cp-qty">예상 판매수량(개)</label>
-          <input type="number" class="tool-num" id="cp-qty" value="30" min="1" step="1" oninput="calcCoupangProfit()" />
-        </div>
-      </div>
-      <div class="calc-result-card" id="cp-profit-out"></div>
-    </div>
   </div>
 
-  <!-- 환율계산 탭 -->
+  <!-- 환율계산 탭 (환율 계산기 + 간편 사칙연산 계산기만 포함) -->
   <div id="fx-calc-box" style="display:none;">
     <div class="tool-box">
       <div class="tool-title">
@@ -677,8 +631,8 @@
         </div>
       </div>
     </div>
-  </div>
-  <div class="tool-box">
+
+    <div class="tool-box">
       <div class="tool-title">
         <span>간편 사칙연산 계산기</span>
         <button class="cal-btn" onclick="calcPadClear()">초기화 (C)</button>
@@ -703,6 +657,7 @@
         <button class="act-btn" style="color:var(--amber);" onclick="calcPadInput('+')">+</button>
       </div>
     </div>
+  </div>
 
   <div id="feed-wrapper">
     <div class="status-bar" id="status-bar"></div>
@@ -754,38 +709,6 @@
         const leftSec = canSec % 60;
         remView.textContent = `${canMin.toLocaleString()}분 ${leftSec}초 (총 ${canSec.toLocaleString()}초)`;
       }
-
-      const cutTarget = Math.max(1, Number(document.getElementById("cut-target-sec").value || 60));
-      const cutPer = Math.max(1, Number(document.getElementById("cut-per-sec").value || 5));
-      const epCnt = Math.max(1, Number(document.getElementById("cut-ep-cnt").value || 1));
-      const totalCuts = Math.ceil(cutTarget / cutPer) * epCnt;
-      const totalPlanSec = totalCuts * cutPer;
-      const planCredits = totalPlanSec * cps;
-      const planWon = Math.round(planCredits * (realYearWon / 36000));
-      document.getElementById("cut-calc-out").innerHTML = `
-        <div><div class="calc-cell-lbl">필요 총 컷 수</div><div class="calc-cell-val sec">${totalCuts.toLocaleString()}컷</div></div>
-        <div><div class="calc-cell-lbl">총 생성 시간</div><div class="calc-cell-val">${totalPlanSec.toLocaleString()}초</div></div>
-        <div><div class="calc-cell-lbl">필요 크레딧</div><div class="calc-cell-val orig">${planCredits.toLocaleString()} cr</div></div>
-        <div><div class="calc-cell-lbl">예상 실비용</div><div class="calc-cell-val real">${planWon.toLocaleString()}원</div></div>
-      `;
-    }
-
-    function calcCoupangProfit() {
-      const price = Math.max(0, Number(document.getElementById("cp-price").value || 0));
-      const rate = Math.max(0, Number(document.getElementById("cp-rate").value || 3)) / 100;
-      const qty = Math.max(0, Number(document.getElementById("cp-qty").value || 0));
-      const realYearWon = Math.max(1, Number(document.getElementById("hf-real-won").value || 680000));
-      const monthlySub = Math.round(realYearWon / 12);
-      const unitProfit = Math.round(price * rate);
-      const totalProfit = unitProfit * qty;
-      const breakEvenQty = unitProfit > 0 ? Math.ceil(monthlySub / unitProfit) : 0;
-      const netProfit = totalProfit - monthlySub;
-      document.getElementById("cp-profit-out").innerHTML = `
-        <div><div class="calc-cell-lbl">1개당 수익</div><div class="calc-cell-val sec">${unitProfit.toLocaleString()}원</div></div>
-        <div><div class="calc-cell-lbl">예상 총수익</div><div class="calc-cell-val real">${totalProfit.toLocaleString()}원</div></div>
-        <div><div class="calc-cell-lbl">구독료 본전</div><div class="calc-cell-val orig">${breakEvenQty.toLocaleString()}개 판매</div></div>
-        <div><div class="calc-cell-lbl">구독료 제외 순익</div><div class="calc-cell-val ${netProfit >= 0 ? 'real' : 'red'}">${netProfit >= 0 ? '+' : ''}${netProfit.toLocaleString()}원</div></div>
-      `;
     }
 
     const fxReverse = { usd: false, cny: false, jpy: false };
@@ -830,7 +753,8 @@
       }
       btn.textContent = "실시간 환율 불러오기";
     }
-let calcPadExpr = "";
+
+    let calcPadExpr = "";
     function calcPadInput(ch) {
       calcPadExpr += ch;
       document.getElementById("calc-pad-disp").value = calcPadExpr;
@@ -850,6 +774,7 @@ let calcPadExpr = "";
         calcPadExpr = "";
       }
     }
+
     function calcScriptTimer() {
       const txt = document.getElementById("script-timer-input").value || "";
       const noSpace = txt.replace(/\s+/g, "");
@@ -978,7 +903,6 @@ let calcPadExpr = "";
     }
 
     calcHiggsfield();
-    calcCoupangProfit();
     calcFx("usd");
     calcFx("cny");
     calcFx("jpy");
