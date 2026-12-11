@@ -522,7 +522,7 @@
     </div>
   </div>
 
-  <!-- 크레딧계산 탭 (힉스필드 크레딧·비용 계산기만 유지) -->
+  <!-- 크레딧계산 탭 -->
   <div id="credit-calc-box" style="display:none;">
     <div class="tool-box">
       <div class="tool-title">
@@ -587,9 +587,35 @@
         </div>
       </div>
     </div>
+
+    <div class="tool-box">
+      <div class="tool-title">
+        <span>간편 사칙연산 계산기</span>
+        <button class="cal-btn" onclick="calcPadClear()">초기화 (C)</button>
+      </div>
+      <input type="text" class="tool-num calc-pad-disp" value="0" readonly style="height:44px; font-size:1.15rem; text-align:right; margin-bottom:8px; color:var(--accent);" />
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px;">
+        <button class="act-btn" onclick="calcPadInput('7')">7</button>
+        <button class="act-btn" onclick="calcPadInput('8')">8</button>
+        <button class="act-btn" onclick="calcPadInput('9')">9</button>
+        <button class="act-btn" style="color:var(--amber);" onclick="calcPadInput('/')">÷</button>
+        <button class="act-btn" onclick="calcPadInput('4')">4</button>
+        <button class="act-btn" onclick="calcPadInput('5')">5</button>
+        <button class="act-btn" onclick="calcPadInput('6')">6</button>
+        <button class="act-btn" style="color:var(--amber);" onclick="calcPadInput('*')">×</button>
+        <button class="act-btn" onclick="calcPadInput('1')">1</button>
+        <button class="act-btn" onclick="calcPadInput('2')">2</button>
+        <button class="act-btn" onclick="calcPadInput('3')">3</button>
+        <button class="act-btn" style="color:var(--amber);" onclick="calcPadInput('-')">−</button>
+        <button class="act-btn" onclick="calcPadInput('0')">0</button>
+        <button class="act-btn" onclick="calcPadInput('.')">.</button>
+        <button class="act-btn" style="background:var(--accent); color:var(--accent-fg); border-color:var(--accent);" onclick="calcPadEqual()">=</button>
+        <button class="act-btn" style="color:var(--amber);" onclick="calcPadInput('+')">+</button>
+      </div>
+    </div>
   </div>
 
-  <!-- 환율계산 탭 (환율 계산기 + 간편 사칙연산 계산기만 포함) -->
+  <!-- 환율계산 탭 -->
   <div id="fx-calc-box" style="display:none;">
     <div class="tool-box">
       <div class="tool-title">
@@ -637,7 +663,7 @@
         <span>간편 사칙연산 계산기</span>
         <button class="cal-btn" onclick="calcPadClear()">초기화 (C)</button>
       </div>
-      <input type="text" class="tool-num" id="calc-pad-disp" value="0" readonly style="height:44px; font-size:1.15rem; text-align:right; margin-bottom:8px; color:var(--accent);" />
+      <input type="text" class="tool-num calc-pad-disp" value="0" readonly style="height:44px; font-size:1.15rem; text-align:right; margin-bottom:8px; color:var(--accent);" />
       <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px;">
         <button class="act-btn" onclick="calcPadInput('7')">7</button>
         <button class="act-btn" onclick="calcPadInput('8')">8</button>
@@ -755,22 +781,25 @@
     }
 
     let calcPadExpr = "";
+    function setCalcPadDisplays(val) {
+      document.querySelectorAll(".calc-pad-disp").forEach(el => { el.value = val; });
+    }
     function calcPadInput(ch) {
       calcPadExpr += ch;
-      document.getElementById("calc-pad-disp").value = calcPadExpr;
+      setCalcPadDisplays(calcPadExpr);
     }
     function calcPadClear() {
       calcPadExpr = "";
-      document.getElementById("calc-pad-disp").value = "0";
+      setCalcPadDisplays("0");
     }
     function calcPadEqual() {
       try {
         if (!/^[0-9+\-*/.() ]+$/.test(calcPadExpr)) return;
         const res = Function('"use strict";return (' + calcPadExpr + ')')();
         calcPadExpr = String(Number(res.toFixed(6)));
-        document.getElementById("calc-pad-disp").value = calcPadExpr;
+        setCalcPadDisplays(calcPadExpr);
       } catch (e) {
-        document.getElementById("calc-pad-disp").value = "오류";
+        setCalcPadDisplays("오류");
         calcPadExpr = "";
       }
     }
