@@ -70,16 +70,22 @@
     .dust-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
     .weather-link { font-size: 0.74rem; color: var(--accent-fg); background: var(--accent); padding: 7px 10px; border-radius: 9px; text-decoration: none; white-space: nowrap; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; }
 
-    .quick-bar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-bottom: 6px; }
-    .quick-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 7px 1px; text-decoration: none; color: var(--text); font-size: 0.65rem; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap; }
+    .quick-bar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-bottom: 5px; }
+    .quick-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 6px 1px; text-decoration: none; color: var(--text); font-size: 0.64rem; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; white-space: nowrap; }
     .quick-btn:active { transform: scale(0.96); border-color: var(--accent); }
-    .app-badge { width: 23px; height: 23px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 900; }
+    .app-badge { width: 22px; height: 22px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 900; }
     .app-kakao { background: #fee500; color: #191919; }
     .app-naver { background: #03c75a; color: #ffffff; }
     .app-yt { background: #ff0033; color: #ffffff; }
     .app-tiktok { background: #111827; color: #ffffff; border: 1px solid #374151; }
     .app-map { background: #2563eb; color: #ffffff; }
     .app-cal { background: #10b981; color: #042f22; }
+    .app-hf { background: #7c3aed; color: #ffffff; }
+    .app-suno { background: #f97316; color: #ffffff; }
+    .app-cp { background: #ef4444; color: #ffffff; }
+    .app-ig { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); color: #ffffff; }
+    .app-drv { background: #0ea5e9; color: #ffffff; }
+    .app-cap { background: #1e293b; color: #38bdf8; border: 1px solid #38bdf8; }
 
     .ai-usage-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 10px; }
     .ai-usage-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 7px 6px; text-decoration: none; color: var(--text); font-size: 0.73rem; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 5px; cursor: pointer; white-space: nowrap; }
@@ -118,10 +124,11 @@
     .unread-btn { height: 38px; padding: 0 11px; background: var(--surface); border: 1px solid var(--border); border-radius: 11px; color: var(--text-muted); font-size: 0.77rem; font-weight: 700; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
     .unread-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 
-    .main-tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; background: var(--surface); padding: 4px; border-radius: 13px; border: 1px solid var(--border); margin-bottom: 10px; }
-    .main-tab { background: transparent; border: none; color: var(--text-muted); padding: 8px 1px; border-radius: 9px; font-size: 0.71rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; transition: 0.15s; }
+    .main-tabs { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; background: var(--surface); padding: 4px; border-radius: 13px; border: 1px solid var(--border); margin-bottom: 10px; }
+    .main-tab { background: transparent; border: none; color: var(--text-muted); padding: 8px 1px; border-radius: 9px; font-size: 0.66rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; transition: 0.15s; letter-spacing: -0.02em; }
     .main-tab.active { background: var(--accent); color: var(--accent-fg); }
     .main-tab[data-main="coupang"].active { background: #ef4444; color: #ffffff; }
+    .main-tab[data-main="studio"].active { background: #7c3aed; color: #ffffff; }
     .main-tab[data-main="credit"].active { background: #2563eb; color: #ffffff; }
     .main-tab[data-main="fx"].active { background: #d97706; color: #ffffff; }
 
@@ -210,17 +217,27 @@
     .cp-save-key { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 0 11px; border-radius: 10px; font-size: 0.74rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
 
     .tool-box { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 13px 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
-    .tool-title { font-size: 0.88rem; font-weight: 800; color: var(--text); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .tool-title { font-size: 0.88rem; font-weight: 800; color: var(--text); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .tool-sub { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; margin-bottom: 9px; }
     .tool-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+    .tool-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
     .tool-label { display: block; font-size: 0.7rem; color: var(--text-muted); font-weight: 700; margin-bottom: 3px; }
     .tool-select, .tool-num { width: 100%; height: 36px; background: var(--surface-inset); border: 1px solid var(--border); border-radius: 9px; padding: 0 9px; color: var(--text); font-size: 0.8rem; font-weight: 700; outline: none; }
-    .calc-result-card { background: var(--surface-inset); border: 1px solid var(--border); border-radius: 11px; padding: 10px 10px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; text-align: center; }
-    .calc-cell-lbl { font-size: 0.66rem; color: var(--text-muted); font-weight: 700; }
-    .calc-cell-val { font-size: 0.82rem; font-weight: 900; margin-top: 2px; word-break: break-all; }
+    .tool-area { width: 100%; min-height: 76px; background: var(--surface-inset); border: 1px solid var(--border); border-radius: 9px; padding: 9px; color: var(--text); font-size: 0.81rem; line-height: 1.5; outline: none; resize: vertical; }
+    .tool-area:focus, .tool-num:focus, .tool-select:focus { border-color: var(--accent); }
+    .calc-result-card { background: var(--surface-inset); border: 1px solid var(--border); border-radius: 11px; padding: 10px 8px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; text-align: center; }
+    .calc-result-card.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .calc-cell-lbl { font-size: 0.65rem; color: var(--text-muted); font-weight: 700; }
+    .calc-cell-val { font-size: 0.81rem; font-weight: 900; margin-top: 2px; word-break: break-all; }
     .calc-cell-val.sec { color: #38bdf8; }
     .calc-cell-val.real { color: var(--accent); }
     .calc-cell-val.orig { color: var(--amber); }
+    .calc-cell-val.red { color: #f87171; }
+
+    .memo-item { background: var(--surface-inset); border: 1px solid var(--border); border-radius: 11px; padding: 10px 11px; margin-top: 8px; }
+    .memo-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 5px; }
+    .memo-tag { font-size: 0.72rem; font-weight: 800; color: var(--accent); }
+    .memo-body { font-size: 0.8rem; color: var(--text); white-space: pre-line; line-height: 1.5; word-break: break-word; }
 
     .fx-row { background: var(--surface-inset); border: 1px solid var(--border); border-radius: 11px; padding: 9px 10px; margin-bottom: 7px; }
     .fx-row:last-child { margin-bottom: 0; }
@@ -277,6 +294,7 @@
 
   <div id="weather-area"></div>
 
+  <!-- 1줄째: 일상·채널 바로가기 -->
   <div class="quick-bar">
     <a class="quick-btn" href="kakaotalk://launch" onclick="openAppFallback(event, 'kakaotalk://launch', 'https://www.kakaocorp.com/page/service/service/KakaoTalk')">
       <span class="app-badge app-kakao">TALK</span>
@@ -304,6 +322,34 @@
     </a>
   </div>
 
+  <!-- 2줄째: AI 제작·제휴 작업 바로가기 -->
+  <div class="quick-bar">
+    <a class="quick-btn" href="https://higgsfield.ai" target="_blank" rel="noopener">
+      <span class="app-badge app-hf">HF</span>
+      <span>힉스필드</span>
+    </a>
+    <a class="quick-btn" href="https://suno.com/create" target="_blank" rel="noopener">
+      <span class="app-badge app-suno">♫</span>
+      <span>Suno AI</span>
+    </a>
+    <a class="quick-btn" href="https://partners.coupang.com" target="_blank" rel="noopener">
+      <span class="app-badge app-cp">3%</span>
+      <span>파트너스</span>
+    </a>
+    <a class="quick-btn" href="https://www.instagram.com" target="_blank" rel="noopener">
+      <span class="app-badge app-ig">IG</span>
+      <span>인스타</span>
+    </a>
+    <a class="quick-btn" href="https://drive.google.com" target="_blank" rel="noopener">
+      <span class="app-badge app-drv">D</span>
+      <span>드라이브</span>
+    </a>
+    <a class="quick-btn" href="https://www.capcut.com" target="_blank" rel="noopener">
+      <span class="app-badge app-cap">CC</span>
+      <span>캡컷</span>
+    </a>
+  </div>
+
   <div class="ai-usage-bar">
     <a class="ai-usage-btn" href="https://chatgpt.com/settings/usage?tab=overview" target="_blank" rel="noopener">
       <span class="ai-logo">
@@ -313,7 +359,7 @@
       </span>
       <span>챗GPT 사용량</span>
     </a>
-   <a class="ai-usage-btn" href="https://gemini.google.com/usage?hl=ko" target="_blank" rel="noopener">
+    <a class="ai-usage-btn" href="https://gemini.google.com/usage?hl=ko" target="_blank" rel="noopener">
       <span class="ai-logo">
         <svg viewBox="0 0 24 24" width="17" height="17">
           <defs>
@@ -383,6 +429,7 @@
     <button class="main-tab" data-main="knowledge"><span>상식</span></button>
     <button class="main-tab" data-main="saved"><span>저장함</span></button>
     <button class="main-tab" data-main="coupang"><span>쿠팡추천</span></button>
+    <button class="main-tab" data-main="studio"><span>제작도구</span></button>
     <button class="main-tab" data-main="credit"><span>크레딧계산</span></button>
     <button class="main-tab" data-main="fx"><span>환율계산</span></button>
   </div>
@@ -390,6 +437,7 @@
   <div class="sub-tabs" id="sub-tabs"></div>
   <div id="briefing-area"></div>
 
+  <!-- 쿠팡추천 탭 상단 패널 -->
   <div id="coupang-quick-box" style="display:none;">
     <div class="cp-panel">
       <div class="cp-head-row">
@@ -411,6 +459,70 @@
     <div id="cp-result-area"></div>
   </div>
 
+  <!-- 제작도구 탭 (Suno 가사·태그 생성기 + 대본 시간 계산기 + 프롬프트 보관함) -->
+  <div id="studio-box" style="display:none;">
+    <div class="tool-box">
+      <div class="tool-title">
+        <span>Suno AI 3분 곡 태그·가사 생성기</span>
+        <span style="font-size:0.7rem; color:#c084fc;">Gemini API 연동</span>
+      </div>
+      <div class="tool-sub">드라마·ASMR 주제나 분위기를 적으면 Suno 스타일 태그와 한국어·영문 가사를 뽑아줍니다</div>
+      <div class="tool-grid-2">
+        <div>
+          <label class="tool-label" for="suno-mood">장르·분위기 선택</label>
+          <select class="tool-select" id="suno-mood">
+            <option value="K-Ballad, Emotional Piano, Strings, Cinematic Drama OST">감성 드라마 OST (피아노·스트링)</option>
+            <option value="Lo-fi Chill, Rain Ambience, Warm Rhodes, Cozy Night">비 오는 밤 로파이·힐링</option>
+            <option value="Upbeat K-Pop, Bright Synth, Catchy Hook, TikTok Viral">밝고 경쾌한 숏폼·틱톡 팝</option>
+            <option value="Epic Orchestral, Dramatic Tension, Dark Cinematic">웅장·긴장감 미스터리 드라마</option>
+            <option value="Acoustic Folk, Warm Guitar, Nostalgic Storytelling">잔잔한 통기타·회상 스토리</option>
+          </select>
+        </div>
+        <div>
+          <label class="tool-label" for="suno-vocal">보컬 톤 선택</label>
+          <select class="tool-select" id="suno-vocal">
+            <option value="Emotional Female Vocal">감성 여성 보컬</option>
+            <option value="Warm Male Vocal">따뜻한 남성 보컬</option>
+            <option value="Duet Male and Female Vocal">남녀 듀엣 하모니</option>
+            <option value="Instrumental Only, No Vocals">가사 없는 연주곡(BGM)</option>
+          </select>
+        </div>
+      </div>
+      <div class="cp-one-row" style="margin-bottom:8px;">
+        <input type="text" class="cp-input" id="suno-topic" placeholder="예: 비 오는 새벽 배달 끝내고 집으로 돌아가는 아버지의 마음" />
+        <button class="cp-submit" id="suno-gen-btn" style="background:#7c3aed;" onclick="generateSunoSong()">가사 생성</button>
+      </div>
+      <div id="suno-result-area"></div>
+    </div>
+
+    <div class="tool-box">
+      <div class="tool-title">
+        <span>쇼츠·릴스 대본 예상 시간 & 글자수 계산기</span>
+        <span style="font-size:0.7rem; color:var(--accent);">초당 약 4.5자 기준</span>
+      </div>
+      <textarea class="tool-area" id="script-timer-input" placeholder="여기에 쇼츠·틱톡 대본을 붙여넣으면 몇 초짜리 영상인지 바로 계산됩니다..." oninput="calcScriptTimer()"></textarea>
+      <div class="calc-result-card cols-3" style="margin-top:8px;">
+        <div><div class="calc-cell-lbl">공백 포함</div><div class="calc-cell-val" id="st-total">0자</div></div>
+        <div><div class="calc-cell-lbl">공백 제외</div><div class="calc-cell-val sec" id="st-nospace">0자</div></div>
+        <div><div class="calc-cell-lbl">예상 읽기 시간</div><div class="calc-cell-val real" id="st-sec">0초</div></div>
+      </div>
+    </div>
+
+    <div class="tool-box">
+      <div class="tool-title">
+        <span>자주 쓰는 프롬프트·고정댓글 보관함</span>
+        <span style="font-size:0.7rem; color:var(--text-muted);">기기 자동 저장</span>
+      </div>
+      <div class="tool-grid-2" style="margin-bottom:6px;">
+        <input type="text" class="tool-num" id="memo-title-input" placeholder="제목 (예: 쿠팡 고정댓글 멘트)" />
+        <button class="act-btn" style="background:var(--accent); color:var(--accent-fg); border-color:var(--accent); height:36px;" onclick="addPromptMemo()">+ 보관함에 저장</button>
+      </div>
+      <textarea class="tool-area" id="memo-body-input" style="min-height:60px;" placeholder="복사해서 자주 쓸 프롬프트, 해시태그, 고정댓글 문구를 적어두세요..."></textarea>
+      <div id="memo-list-area"></div>
+    </div>
+  </div>
+
+  <!-- 크레딧계산 탭 (힉스필드 비용/역산 + 9:16 컷 분할기 + 쿠팡 3% 손익분기 계산기) -->
   <div id="credit-calc-box" style="display:none;">
     <div class="tool-box">
       <div class="tool-title">
@@ -475,14 +587,62 @@
         </div>
       </div>
     </div>
+
+    <!-- 9:16 숏폼·에피소드 컷 분할기 -->
+    <div class="tool-box">
+      <div class="tool-title">
+        <span>9:16 영상 컷 분할기 (씬 플래너)</span>
+        <span style="font-size:0.7rem; color:#38bdf8;">위 선택 엔진 단가 연동</span>
+      </div>
+      <div class="tool-grid-3">
+        <div>
+          <label class="tool-label" for="cut-target-sec">1편 목표 초(秒)</label>
+          <input type="number" class="tool-num" id="cut-target-sec" value="60" min="5" step="5" oninput="calcHiggsfield()" />
+        </div>
+        <div>
+          <label class="tool-label" for="cut-per-sec">1컷당 길이(초)</label>
+          <input type="number" class="tool-num" id="cut-per-sec" value="5" min="1" step="1" oninput="calcHiggsfield()" />
+        </div>
+        <div>
+          <label class="tool-label" for="cut-ep-cnt">제작 편수(화)</label>
+          <input type="number" class="tool-num" id="cut-ep-cnt" value="1" min="1" step="1" oninput="calcHiggsfield()" />
+        </div>
+      </div>
+      <div class="calc-result-card" id="cut-calc-out"></div>
+    </div>
+
+    <!-- 쿠팡 파트너스 3% 수익·손익분기 계산기 -->
+    <div class="tool-box">
+      <div class="tool-title">
+        <span>쿠팡 파트너스 3% 수익·손익분기 계산기</span>
+        <span style="font-size:0.7rem; color:#f87171;">월 구독료 56,667원 기준</span>
+      </div>
+      <div class="tool-grid-3">
+        <div>
+          <label class="tool-label" for="cp-price">상품 판매가(원)</label>
+          <input type="number" class="tool-num" id="cp-price" value="29900" min="100" step="100" oninput="calcCoupangProfit()" />
+        </div>
+        <div>
+          <label class="tool-label" for="cp-rate">수수료율(%)</label>
+          <input type="number" class="tool-num" id="cp-rate" value="3" min="0.1" step="0.1" oninput="calcCoupangProfit()" />
+        </div>
+        <div>
+          <label class="tool-label" for="cp-qty">예상 판매수량(개)</label>
+          <input type="number" class="tool-num" id="cp-qty" value="30" min="1" step="1" oninput="calcCoupangProfit()" />
+        </div>
+      </div>
+      <div class="calc-result-card" id="cp-profit-out"></div>
+    </div>
   </div>
 
+  <!-- 환율계산 탭 -->
   <div id="fx-calc-box" style="display:none;">
     <div class="tool-box">
       <div class="tool-title">
         <span>달러·위안·엔화 ↔ 한화 환율 계산기</span>
-        <span style="font-size:0.7rem; color:var(--text-muted);">버튼 눌러 역방향 변환</span>
+        <button class="cal-btn" id="fx-live-btn" onclick="fetchLiveFxRates()">실시간 환율 불러오기</button>
       </div>
+      <div class="tool-sub" id="fx-rate-status">기본 환율 적용 중 (위 버튼을 누르면 오늘자 실제 환율로 자동 갱신됩니다)</div>
       <div class="fx-row">
         <div class="fx-top">
           <span class="fx-pair" id="fx-usd-label">미국 달러(USD) → 한화(KRW)</span>
@@ -569,6 +729,38 @@
         const leftSec = canSec % 60;
         remView.textContent = `${canMin.toLocaleString()}분 ${leftSec}초 (총 ${canSec.toLocaleString()}초)`;
       }
+
+      const cutTarget = Math.max(1, Number(document.getElementById("cut-target-sec").value || 60));
+      const cutPer = Math.max(1, Number(document.getElementById("cut-per-sec").value || 5));
+      const epCnt = Math.max(1, Number(document.getElementById("cut-ep-cnt").value || 1));
+      const totalCuts = Math.ceil(cutTarget / cutPer) * epCnt;
+      const totalPlanSec = totalCuts * cutPer;
+      const planCredits = totalPlanSec * cps;
+      const planWon = Math.round(planCredits * (realYearWon / 36000));
+      document.getElementById("cut-calc-out").innerHTML = `
+        <div><div class="calc-cell-lbl">필요 총 컷 수</div><div class="calc-cell-val sec">${totalCuts.toLocaleString()}컷</div></div>
+        <div><div class="calc-cell-lbl">총 생성 시간</div><div class="calc-cell-val">${totalPlanSec.toLocaleString()}초</div></div>
+        <div><div class="calc-cell-lbl">필요 크레딧</div><div class="calc-cell-val orig">${planCredits.toLocaleString()} cr</div></div>
+        <div><div class="calc-cell-lbl">예상 실비용</div><div class="calc-cell-val real">${planWon.toLocaleString()}원</div></div>
+      `;
+    }
+
+    function calcCoupangProfit() {
+      const price = Math.max(0, Number(document.getElementById("cp-price").value || 0));
+      const rate = Math.max(0, Number(document.getElementById("cp-rate").value || 3)) / 100;
+      const qty = Math.max(0, Number(document.getElementById("cp-qty").value || 0));
+      const realYearWon = Math.max(1, Number(document.getElementById("hf-real-won").value || 680000));
+      const monthlySub = Math.round(realYearWon / 12);
+      const unitProfit = Math.round(price * rate);
+      const totalProfit = unitProfit * qty;
+      const breakEvenQty = unitProfit > 0 ? Math.ceil(monthlySub / unitProfit) : 0;
+      const netProfit = totalProfit - monthlySub;
+      document.getElementById("cp-profit-out").innerHTML = `
+        <div><div class="calc-cell-lbl">1개당 수익</div><div class="calc-cell-val sec">${unitProfit.toLocaleString()}원</div></div>
+        <div><div class="calc-cell-lbl">예상 총수익</div><div class="calc-cell-val real">${totalProfit.toLocaleString()}원</div></div>
+        <div><div class="calc-cell-lbl">구독료 본전</div><div class="calc-cell-val orig">${breakEvenQty.toLocaleString()}개 판매</div></div>
+        <div><div class="calc-cell-lbl">구독료 제외 순익</div><div class="calc-cell-val ${netProfit >= 0 ? 'real' : 'red'}">${netProfit >= 0 ? '+' : ''}${netProfit.toLocaleString()}원</div></div>
+      `;
     }
 
     const fxReverse = { usd: false, cny: false, jpy: false };
@@ -589,10 +781,164 @@
       }
     }
 
+    async function fetchLiveFxRates() {
+      const btn = document.getElementById("fx-live-btn");
+      const status = document.getElementById("fx-rate-status");
+      btn.textContent = "불러오는 중...";
+      try {
+        const res = await fetch("https://open.er-api.com/v6/latest/KRW");
+        const data = await res.json();
+        if (data && data.rates) {
+          const usd = (1 / data.rates.USD).toFixed(2);
+          const cny = (1 / data.rates.CNY).toFixed(2);
+          const jpy = (1 / data.rates.JPY).toFixed(3);
+          document.getElementById("fx-usd-rate").value = usd;
+          document.getElementById("fx-cny-rate").value = cny;
+          document.getElementById("fx-jpy-rate").value = jpy;
+          calcFx("usd");
+          calcFx("cny");
+          calcFx("jpy");
+          status.textContent = `실시간 환율 반영 완료 (1 USD = ${usd}원 / 1 CNY = ${cny}원 / 1 JPY = ${jpy}원)`;
+        }
+      } catch (e) {
+        status.textContent = "실시간 환율 조회 실패 (현재 입력된 환율로 계산됩니다)";
+      }
+      btn.textContent = "실시간 환율 불러오기";
+    }
+
+    function calcScriptTimer() {
+      const txt = document.getElementById("script-timer-input").value || "";
+      const noSpace = txt.replace(/\s+/g, "");
+      const estSec = Math.round(noSpace.length / 4.5);
+      document.getElementById("st-total").textContent = `${txt.length.toLocaleString()}자`;
+      document.getElementById("st-nospace").textContent = `${noSpace.length.toLocaleString()}자`;
+      document.getElementById("st-sec").textContent = `약 ${estSec}초`;
+    }
+
+    const DEFAULT_MEMOS = [
+      { id: 1, title: "쿠팡 고정댓글 링크 유도 멘트", body: "자세한 스펙과 오늘자 할인가 확인은 고정댓글 링크에서 바로 보실 수 있습니다.\n※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
+      { id: 2, title: "9:16 비·천둥 ASMR 기본 프롬프트", body: "Vertical 9:16 ultra-realistic moody rainstorm outside a cozy cave entrance, lightning flashes illuminating wet rocks, gentle water droplets, 4k cinematic atmospheric ASMR loop, no text" }
+    ];
+    let promptMemos = JSON.parse(localStorage.getItem("app_prompt_memos") || "null") || DEFAULT_MEMOS;
+
+    function renderPromptMemos() {
+      const box = document.getElementById("memo-list-area");
+      if (!box) return;
+      box.innerHTML = promptMemos.map(m => `
+        <div class="memo-item">
+          <div class="memo-head">
+            <span class="memo-tag">${m.title}</span>
+            <div style="display:flex; gap:4px;">
+              <button class="mini-icon-btn" onclick="copyMemoById(${m.id}, this)">복사</button>
+              <button class="mini-icon-btn" onclick="deletePromptMemo(${m.id})">삭제</button>
+            </div>
+          </div>
+          <div class="memo-body">${m.body}</div>
+        </div>
+      `).join("");
+    }
+
+    function addPromptMemo() {
+      const title = document.getElementById("memo-title-input").value.trim();
+      const body = document.getElementById("memo-body-input").value.trim();
+      if (!title || !body) { alert("제목과 내용을 모두 입력해 주세요."); return; }
+      promptMemos.unshift({ id: Date.now(), title, body });
+      localStorage.setItem("app_prompt_memos", JSON.stringify(promptMemos));
+      document.getElementById("memo-title-input").value = "";
+      document.getElementById("memo-body-input").value = "";
+      renderPromptMemos();
+    }
+
+    function copyMemoById(id, btn) {
+      const found = promptMemos.find(x => x.id === id);
+      if (found) copyTextDirect(btn, found.body);
+    }
+
+    function deletePromptMemo(id) {
+      promptMemos = promptMemos.filter(x => x.id !== id);
+      localStorage.setItem("app_prompt_memos", JSON.stringify(promptMemos));
+      renderPromptMemos();
+    }
+
+    let lastSunoData = null;
+
+    async function generateSunoSong() {
+      const apiKey = (document.getElementById("cp-api-key").value || localStorage.getItem("cp_gemini_key") || "").trim();
+      const topic = document.getElementById("suno-topic").value.trim();
+      const mood = document.getElementById("suno-mood").value;
+      const vocal = document.getElementById("suno-vocal").value;
+      if (!apiKey) { alert("쿠팡추천 탭 상단 'API키 설정'에 Gemini API 키를 먼저 1회 저장해 주세요."); return; }
+      if (!topic) { alert("곡 주제나 드라마 장면을 입력해 주세요."); return; }
+
+      const btn = document.getElementById("suno-gen-btn");
+      const area = document.getElementById("suno-result-area");
+      btn.disabled = true;
+      btn.textContent = "작곡중...";
+      area.innerHTML = `<div class="empty" style="padding:20px 0;">Suno AI 스타일 태그와 가사를 생성 중입니다...</div>`;
+
+      const prompt = `
+당신은 Suno AI(v4) 전문 작사가 겸 음악 프로듀서입니다.
+[곡 주제]: ${topic}
+[장르/분위기]: ${mood}
+[보컬]: ${vocal}
+
+약 3분 분량의 완성도 높은 곡을 위해 아래 순수 JSON 형식으로만 응답하세요:
+{
+  "song_title": "곡 제목",
+  "style_tags": "Suno Style of Music 칸에 바로 붙여넣을 영문 스타일 프롬프트 (120자 이내)",
+  "lyrics": "[Intro]\\n...\\n\\n[Verse 1]\\n...\\n\\n[Chorus]\\n...\\n\\n[Verse 2]\\n...\\n\\n[Bridge]\\n...\\n\\n[Chorus]\\n...\\n\\n[Outro]"
+}
+      `;
+
+      try {
+        const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+        const listJson = await listRes.json();
+        const allNames = (listJson.models || [])
+          .filter(m => (m.supportedGenerationMethods || []).includes("generateContent"))
+          .map(m => m.name.replace("models/", ""))
+          .filter(n => !n.includes("embedding") && !n.includes("imagen") && !n.includes("veo") && !n.includes("tts") && !n.includes("image"));
+        allNames.sort((a, b) => (b.includes("flash") ? 3 : (b.includes("pro") ? 2 : 1)) - (a.includes("flash") ? 3 : (a.includes("pro") ? 2 : 1)));
+
+        let parsed = null;
+        for (const m of allNames.slice(0, 4)) {
+          const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } })
+          });
+          if (!r.ok) continue;
+          const j = await r.json();
+          parsed = JSON.parse(j.candidates[0].content.parts[0].text);
+          break;
+        }
+        if (!parsed) throw new Error("생성 실패");
+        lastSunoData = parsed;
+        area.innerHTML = `
+          <div class="memo-item" style="border-color:#7c3aed;">
+            <div class="memo-head">
+              <span class="memo-tag" style="color:#c084fc;">${parsed.song_title}</span>
+              <div style="display:flex; gap:4px;">
+                <button class="mini-icon-btn" onclick="copyTextDirect(this, lastSunoData.style_tags)">스타일태그 복사</button>
+                <button class="mini-icon-btn" onclick="copyTextDirect(this, lastSunoData.lyrics)">가사 복사</button>
+              </div>
+            </div>
+            <div style="font-size:0.74rem; color:#38bdf8; margin-bottom:6px; font-weight:700;">Style: ${parsed.style_tags}</div>
+            <div class="memo-body">${parsed.lyrics}</div>
+          </div>
+        `;
+      } catch (e) {
+        area.innerHTML = `<div class="empty" style="padding:16px 0;">생성 중 오류가 발생했습니다. API 키를 확인해 주세요.</div>`;
+      }
+      btn.disabled = false;
+      btn.textContent = "가사 생성";
+    }
+
     calcHiggsfield();
+    calcCoupangProfit();
     calcFx("usd");
     calcFx("cny");
     calcFx("jpy");
+    renderPromptMemos();
 
     function scrollToPos(target) {
       const maxScroll = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight) - window.innerHeight;
@@ -983,7 +1329,7 @@
 
     function renderSubTabs() {
       const box = document.getElementById("sub-tabs");
-      if (mainTab === "saved" || mainTab === "coupang" || mainTab === "credit" || mainTab === "fx") { box.innerHTML = ""; return; }
+      if (["saved", "coupang", "studio", "credit", "fx"].includes(mainTab)) { box.innerHTML = ""; return; }
       const list = mainTab === "news" ? NEWS_CATS : KNOW_CATS;
       box.innerHTML = list.map(cat => `<button class="sub-tab ${subCat === cat ? 'active' : ''}" onclick="selectSubCat('${cat}')">${cat}</button>`).join("");
     }
@@ -996,7 +1342,7 @@
       const statusBar = document.getElementById("status-bar");
       const pagination = document.getElementById("pagination");
       const newsSet = new Set(["급뜨는뉴스", "정치", "연예", "스포츠", "해외뉴스"]);
-      if (mainTab === "credit" || mainTab === "fx") {
+      if (["studio", "credit", "fx"].includes(mainTab)) {
         statusBar.innerHTML = ""; pagination.innerHTML = ""; feed.innerHTML = "";
         setTimeout(updateScrollButtons, 100); return;
       }
@@ -1268,10 +1614,12 @@ ${resolved.url ? `[원본 링크]: ${resolved.url}` : ""}
         subCat = "전체";
         currentPage = 1;
         const isCp = mainTab === "coupang";
+        const isStudio = mainTab === "studio";
         const isCredit = mainTab === "credit";
         const isFx = mainTab === "fx";
-        const hideFeedTools = isCp || isCredit || isFx;
+        const hideFeedTools = isCp || isStudio || isCredit || isFx;
         document.getElementById("coupang-quick-box").style.display = isCp ? "block" : "none";
+        document.getElementById("studio-box").style.display = isStudio ? "block" : "none";
         document.getElementById("credit-calc-box").style.display = isCredit ? "block" : "none";
         document.getElementById("fx-calc-box").style.display = isFx ? "block" : "none";
         document.getElementById("cal-wrapper").style.display = hideFeedTools ? "none" : "block";
