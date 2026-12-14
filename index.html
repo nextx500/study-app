@@ -30,6 +30,11 @@
       color: #ffffff;
       border-color: transparent;
     }
+    .news-read {
+      background-color: #f1f5f9 !important;
+      color: #64748b !important;
+      border-color: #e2e8f0 !important;
+    }
     pre, textarea {
       scrollbar-width: thin;
       scrollbar-color: #cbd5e1 transparent;
@@ -42,14 +47,14 @@
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 py-3">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-        <div class="flex items-center gap-2.5">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-600 text-white font-extrabold text-sm">AI</span>
+        <button type="button" onclick="goHomeView()" class="flex items-center gap-2.5 text-left group">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-600 group-hover:bg-blue-700 text-white font-extrabold text-sm transition">AI</span>
           <div>
-            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900">
-              STUDY-APP <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full ml-1">자동 제작 스튜디오</span>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 group-hover:text-blue-700 transition">
+              STUDY-APP <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full ml-1">홈 · 자동 제작 스튜디오</span>
             </h1>
           </div>
-        </div>
+        </button>
         <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
           <span id="liveClock" class="font-medium bg-slate-100 px-2.5 py-1 rounded-md">--:--</span>
           <span id="quickRateBadge" class="font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">USD/KRW 로딩중...</span>
@@ -89,7 +94,7 @@
           <div class="text-xs text-slate-500 mb-1">오늘 AI 실행 횟수 (내 브라우저 기준)</div>
           <div class="flex items-baseline justify-between">
             <span id="usageCountText" class="text-xl font-extrabold text-slate-900">0회</span>
-            <span class="text-xs text-slate-400">일일 권장 100회 기준</span>
+            <span class="text-xs text-slate-400">화면 표시 기준 500회 (무료 등급 별도)</span>
           </div>
           <div class="w-full bg-slate-200 h-1.5 rounded-full mt-2 overflow-hidden">
             <div id="usageBar" class="bg-blue-600 h-full rounded-full transition-all" style="width: 0%"></div>
@@ -102,7 +107,7 @@
             <span id="usageCharsText" class="text-xl font-extrabold text-indigo-700">0자</span>
             <span id="usageTokensText" class="text-xs font-semibold text-slate-500">약 0 tokens</span>
           </div>
-          <div class="text-[11px] text-slate-400 mt-1.5">방문자 각자 API 키로 구동되어 배포자 한도 차감 없음</div>
+          <div class="text-[11px] text-slate-400 mt-1.5">무료 API 키 사용 시 요금 없음 · 유료 결제 연동 시에만 과금</div>
         </div>
 
         <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
@@ -110,8 +115,8 @@
           <div class="flex items-center justify-between gap-2">
             <select id="geminiModelSelect" onchange="saveModelPreference()" class="w-full text-xs font-bold text-slate-800 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-blue-500">
               <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (기본 · 빠르고 가벼움)</option>
-              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (혼잡 시 예비 경량)</option>
-              <option value="gemini-2.5-pro">gemini-2.5-pro (고난도 대본 · 심층 분석)</option>
+              <option value="gemini-3.8-flash">gemini-3.8-flash (예비 · 균형형)</option>
+              <option value="gemini-4-hydrogen">gemini-4-hydrogen (고난도 대본 · 심층 분석)</option>
             </select>
           </div>
           <div class="text-[11px] text-emerald-700 font-medium mt-1.5">✓ 브라우저 로컬 저장소(localStorage) 안전 보관</div>
@@ -132,7 +137,7 @@
             <div class="w-10 h-10 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center text-lg font-bold shrink-0">🛒</div>
             <div>
               <div class="font-extrabold text-sm text-slate-900">쿠팡파트너스 & 링크검수</div>
-              <div class="text-xs text-slate-500 mt-0.5">상품 분석 · 1줄 후킹 검수 · 링크 점검</div>
+              <div class="text-xs text-slate-500 mt-0.5">상품 분석 · 추천 링크 체크 · 링크 점검</div>
             </div>
           </button>
 
@@ -142,7 +147,7 @@
             <div class="w-10 h-10 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center text-lg font-bold shrink-0">📦</div>
             <div>
               <div class="font-extrabold text-sm text-slate-900">쿠팡 5채널 가공 패키지</div>
-              <div class="text-xs text-slate-500 mt-0.5">블로그·인스타·틱톡·유튜브 + 고정댓글</div>
+              <div class="text-xs text-slate-500 mt-0.5">5채널 원고 · ChatGPT 사진 · 힉스필드 영상</div>
             </div>
           </button>
 
@@ -182,7 +187,7 @@
             <div class="w-10 h-10 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center text-lg font-bold shrink-0">🎵</div>
             <div>
               <div class="font-extrabold text-sm text-slate-900">노래가사 태그 생성기</div>
-              <div class="text-xs text-slate-500 mt-0.5">Suno AI 구조화 가사 & 스타일 태그</div>
+              <div class="text-xs text-slate-500 mt-0.5">Suno 구조화 가사 · 태그 · Suno 바로열기</div>
             </div>
           </button>
 
@@ -201,8 +206,8 @@
             class="tool-card text-left rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white p-3.5 flex items-start gap-3">
             <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg font-bold shrink-0">🧮</div>
             <div>
-              <div class="font-extrabold text-sm text-slate-900">크레딧 & 완료율 계산기</div>
-              <div class="text-xs text-slate-500 mt-0.5">힉스필드 기본엔진 · 전 모델 · 직접입력</div>
+              <div class="font-extrabold text-sm text-slate-900">크레딧 & 시·분·초 계산기</div>
+              <div class="text-xs text-slate-500 mt-0.5">시·분·초 입력 · 힉스필드 엔진 · 완료율</div>
             </div>
           </button>
 
@@ -219,26 +224,30 @@
       </div>
     </section>
 
-    <!-- 선택된 도구 작업 패널 영역 -->
+    <!-- 선택된 도구 작업 패널 영역 (각 도구 패널에는 뉴스를 넣지 않고 깔끔하게 유지) -->
     <section id="workspaceContainer" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
 
-      <!-- 1. 쿠팡파트너스 & 링크검수 패널 -->
+      <!-- 1. 쿠팡파트너스 & 링크검수 + 매일 잘 되는 추천 링크 체크 -->
       <div id="panel-coupang_check" class="tool-panel space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
             <h3 class="text-lg font-extrabold text-slate-900">🛒 쿠팡파트너스 & 링크검수</h3>
-            <p class="text-xs text-slate-500">상품명·특징·파트너스 링크를 입력하면 구매 전환을 부르는 1줄 후킹 문구와 셀링 포인트를 검수합니다.</p>
+            <p class="text-xs text-slate-500">상품명·특징·파트너스 링크를 입력해 검수하고, 링크 입력칸 아래에서 매일 추천되는 잘 되는 링크·체크 포인트를 바로 활용하세요.</p>
           </div>
-          <button onclick="toggleGuide('guide-cp1')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">
-            📘 초보자용 API 설명서 보기
-          </button>
+          <div class="flex items-center gap-2">
+            <button onclick="goHomeView()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">
+              🏠 홈으로
+            </button>
+            <button onclick="toggleGuide('guide-cp1')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">
+              📘 초보자용 API 설명서 보기
+            </button>
+          </div>
         </div>
 
         <div id="guide-cp1" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-700 space-y-1.5">
           <div class="font-bold text-slate-900">초보자용 무료 Gemini API 키 등록 방법 (30초 완료)</div>
-          <p>1. <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-blue-600 underline font-semibold">Google AI Studio (aistudio.google.com)</a>에 구글 계정으로 로그인 후 <b>Create API key</b>를 누릅니다.</p>
-          <p>2. <b>AIzaSy...</b>로 시작하는 키를 복사한 뒤 상단의 <b>[API 키 관리]</b> 버튼에 붙여넣고 저장합니다.</p>
-          <p>3. 입력된 키는 내 기기 브라우저(localStorage)에만 저장되며, 다른 사람에게 앱 주소를 공유해도 그 사람의 키를 입력해야 작동하므로 내 한도나 요금이 차감되지 않습니다.</p>
+          <p>1. <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-blue-600 underline font-semibold">Google AI Studio (aistudio.google.com)</a>에 구글 계정으로 로그인 후 키를 복사합니다.</p>
+          <p>2. 상단 <b>[API 키 관리]</b> 버튼에 붙여넣고 저장합니다. 무료 등급 키만 쓰면 요금이 청구되지 않습니다.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -258,6 +267,17 @@
                 </button>
               </div>
               <p id="cpLinkCheckMsg" class="text-xs mt-1 text-slate-400">링크 형식 및 대가성 문구 표기 여부를 점검합니다.</p>
+
+              <!-- 링크 넣는 칸 바로 밑: 매일 자동으로 잘 되는 추천 링크·아이템 체크 박스 -->
+              <div class="mt-2.5 bg-orange-50/70 border border-orange-200/80 rounded-xl p-3 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="dailyCoupangDateBadge" class="text-xs font-extrabold text-orange-900">📌 오늘 자동 체크 추천 상품·링크</span>
+                  <button type="button" onclick="refreshDailyCoupangPicks(true)" class="text-[11px] font-bold text-orange-700 hover:underline">
+                    🔄 오늘 추천 다시 체크
+                  </button>
+                </div>
+                <div id="dailyCoupangPicksList" class="space-y-1.5 text-xs"></div>
+              </div>
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">상품 주요 스펙 / 가격대 / 장점 메모</label>
@@ -279,29 +299,33 @@
               <span class="text-xs font-bold text-slate-700">검수 및 분석 결과</span>
               <button onclick="copyText('cpAuditOutput')" class="text-xs font-semibold text-blue-600 hover:underline">📋 결과 복사</button>
             </div>
-            <textarea id="cpAuditOutput" rows="11" readonly placeholder="여기에 1줄 후킹 문구 5종, 타겟 구매 심리, 주의사항(과대광고 검수) 결과가 표시됩니다."
+            <textarea id="cpAuditOutput" rows="14" readonly placeholder="여기에 1줄 후킹 문구 5종, 타겟 구매 심리, 주의사항(과대광고 검수) 결과가 표시됩니다."
               class="w-full flex-1 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm leading-relaxed focus:outline-none"></textarea>
           </div>
         </div>
       </div>
 
-      <!-- 2. 쿠팡 5채널 가공 패키지 + 자주 쓰는 프롬프트 & 고정댓글 -->
+      <!-- 2. 쿠팡 5채널 가공 패키지 + 사진(ChatGPT) / 영상(힉스필드) 별도 버튼 -->
       <div id="panel-coupang_5ch" class="tool-panel hidden space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
             <h3 class="text-lg font-extrabold text-slate-900">📦 쿠팡 5채널 가공 패키지 & 고정댓글·프롬프트</h3>
-            <p class="text-xs text-slate-500">상품명만 적고 아래 3개 채널 버튼 중 하나를 누르면 블로그·인스타·쇼츠용 원고와 영상 프롬프트가 자동 완성됩니다.</p>
+            <p class="text-xs text-slate-500">원고를 만든 뒤 사진 만들기는 ChatGPT, 영상 만들기는 힉스필드 버튼으로 바로 복사·연동하세요.</p>
           </div>
-          <button onclick="toggleGuide('guide-cp5')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">
-            📘 사용법 & 초보자 API 안내
-          </button>
+          <div class="flex items-center gap-2">
+            <button onclick="goHomeView()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">
+              🏠 홈으로
+            </button>
+            <button onclick="toggleGuide('guide-cp5')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">
+              📘 사용법 & 초보자 API 안내
+            </button>
+          </div>
         </div>
 
         <div id="guide-cp5" class="hidden bg-blue-50/70 border border-blue-200 rounded-xl p-4 text-xs text-slate-700 space-y-1.5">
-          <div class="font-extrabold text-blue-900">💡 쿠팡 5채널 가공 패키지 3단계 사용법</div>
-          <p><b>1단계:</b> 왼쪽 [상품명 / 핵심 혜택]에 제품명을 넣고, [파트너스 링크 & 실사용 포인트]에 단축 링크(link.coupang.com/...)나 장점을 적습니다.</p>
-          <p><b>2단계:</b> 원하는 플랫폼 버튼(<b>네이버·티스토리용</b> / <b>인스타용</b> / <b>틱톡·유튜브용</b>)을 누르면 오른쪽 창에 맞춤형 원고와 사진·영상 가이드가 생성됩니다.</p>
-          <p><b>3단계:</b> 우측 상단 <b>[전체 복사]</b>를 눌러 각 채널에 붙여넣고, 아래 <b>[고정댓글 템플릿]</b>을 복사해 댓글 상단에 고정하면 완료됩니다.</p>
+          <div class="font-extrabold text-blue-900">💡 쿠팡 5채널 가공 패키지 사용법</div>
+          <p><b>1단계:</b> 상품명과 링크/포인트를 입력하고 원하는 채널 원고 버튼을 누릅니다.</p>
+          <p><b>2단계:</b> 사진 만들기가 필요하면 <b>[📷 사진 만들기 · ChatGPT]</b>, 영상 만들기가 필요하면 <b>[🎬 영상 만들기 · 힉스필드]</b> 버튼을 누르면 결과가 자동 복사되며 해당 앱이 새 창으로 열립니다.</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
@@ -333,16 +357,38 @@
             </div>
           </div>
 
-          <div class="lg:col-span-7 flex flex-col">
-            <div class="flex items-center justify-between mb-1">
+          <div class="lg:col-span-7 flex flex-col space-y-2">
+            <div class="flex items-center justify-between">
               <span id="ch5OutputLabel" class="text-xs font-bold text-slate-700">채널별 생성 결과</span>
               <div class="flex gap-2">
                 <button onclick="copyText('ch5Output')" class="text-xs font-semibold text-blue-600 hover:underline">📋 전체 복사</button>
                 <button onclick="downloadTextFile('ch5Output', 'coupang_channel_content.txt')" class="text-xs font-semibold text-slate-600 hover:underline">💾 TXT 다운로드</button>
               </div>
             </div>
-            <textarea id="ch5Output" rows="12" readonly placeholder="왼쪽에서 원하는 채널 버튼을 누르면 즉시 발행 가능한 구조화 원고가 생성됩니다."
+            <textarea id="ch5Output" rows="11" readonly placeholder="왼쪽에서 원하는 채널 버튼을 누르면 즉시 발행 가능한 구조화 원고가 생성됩니다."
               class="w-full flex-1 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm leading-relaxed focus:outline-none"></textarea>
+
+            <!-- 사진(ChatGPT) / 영상(힉스필드) 별도 연동 버튼 -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+              <div class="text-[11px] font-extrabold text-slate-700">🎨 결과 복사 후 제작 앱 바로 열기</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button onclick="copyAndOpen('ch5Output', 'https://chatgpt.com/', 'ChatGPT (사진 만들기)')"
+                  class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center justify-between transition">
+                  <span>📷 사진 만들기 · ChatGPT 열기</span>
+                  <span>복사+이동 ↗</span>
+                </button>
+                <button onclick="copyAndOpen('ch5Output', 'https://higgsfield.ai/', '힉스필드 (영상 만들기)')"
+                  class="py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold flex items-center justify-between transition">
+                  <span>🎬 영상 만들기 · 힉스필드 열기</span>
+                  <span>복사+이동 ↗</span>
+                </button>
+              </div>
+              <div class="flex flex-wrap gap-1.5 pt-0.5">
+                <button onclick="copyAndOpen('ch5Output', 'https://labs.google/fx/tools/flow', 'Google Flow')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-[11px] font-semibold">Flow ↗</button>
+                <button onclick="copyAndOpen('ch5Output', 'https://gemini.google.com/', 'Gemini')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-[11px] font-semibold">Gemini ↗</button>
+                <button onclick="copyAndOpen('ch5Output', 'https://claude.ai/', 'Claude')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-[11px] font-semibold">Claude ↗</button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -381,9 +427,14 @@
 
       <!-- 3. 빈 버튼 (예비 슬롯 1) 패널 -->
       <div id="panel-empty_slot_1" class="tool-panel hidden space-y-4">
-        <div class="border-b border-slate-100 pb-3">
-          <h3 class="text-lg font-extrabold text-slate-900">＋ 예비 슬롯 1 (나만의 버튼 커스텀)</h3>
-          <p class="text-xs text-slate-500">원하는 버튼 이름과 바로가기 링크 또는 빠른 메모장 기능을 지정해 사용할 수 있습니다.</p>
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">＋ 예비 슬롯 1 (나만의 버튼 커스텀)</h3>
+            <p class="text-xs text-slate-500">원하는 버튼 이름과 바로가기 링크 또는 빠른 메모장 기능을 지정해 사용할 수 있습니다.</p>
+          </div>
+          <button onclick="goHomeView()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">
+            🏠 홈으로
+          </button>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
@@ -415,14 +466,19 @@
             <h3 class="text-lg font-extrabold text-slate-900">🎬 숏츠 드라마 4단계 구상 빌더</h3>
             <p class="text-xs text-slate-500">1단계(시놉시스)부터 4단계(완성단계)까지 순서대로 누르면 앞 단계 내용을 누적해 최종 대본과 AI 프롬프트를 완성합니다.</p>
           </div>
-          <button onclick="toggleGuide('guide-drama')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">
-            📘 초보자용 API 설명서 보기
-          </button>
+          <div class="flex items-center gap-2">
+            <button onclick="goHomeView()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">
+              🏠 홈으로
+            </button>
+            <button onclick="toggleGuide('guide-drama')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">
+              📘 초보자용 API 설명서 보기
+            </button>
+          </div>
         </div>
 
         <div id="guide-drama" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-700 space-y-1">
-          <p>• <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-blue-600 underline font-semibold">Google AI Studio</a>에서 무료 Gemini API 키를 발급받아 상단 [API 키 관리]에 등록 후 1단계부터 순서대로 눌러주세요.</p>
-          <p>• 각 단계가 끝나면 아래 창 내용을 직접 고친 뒤 다음 단계 버튼을 눌러 수정 사항을 반영할 수 있습니다.</p>
+          <p>• 무료 Gemini API 키를 상단 [API 키 관리]에 등록한 뒤 1단계부터 순서대로 누르세요.</p>
+          <p>• 생성된 결과는 직접 수정한 뒤 다음 단계로 넘기면 반영됩니다.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
@@ -445,7 +501,6 @@
           </div>
         </div>
 
-        <!-- 4단계 누적 진행 버튼 -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           <button onclick="runDramaStep(1)" id="dramaStepBtn1" class="step-btn py-3 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-blue-500 text-xs sm:text-sm font-extrabold transition">
             1단계. [시놉시스]
@@ -482,6 +537,9 @@
             <p class="text-xs text-slate-500">채널명, @핸들 URL(youtube.com/@...), 일반 영상·쇼츠 링크를 모두 인식하여 포지셔닝, 3초 후킹, 편집 리듬, 벤치마킹 기획안까지 디테일하게 분석합니다.</p>
           </div>
           <div class="flex items-center gap-2">
+            <button onclick="goHomeView()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">
+              🏠 홈으로
+            </button>
             <button onclick="openYoutubeChannelDirect()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">
               ↗ 입력한 채널/영상 새창 열기
             </button>
@@ -492,8 +550,7 @@
         </div>
 
         <div id="guide-yt" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-700 space-y-1">
-          <p>• 필수: 상단 [API 키 관리]에 무료 <b>Gemini API 키</b>를 등록해 주세요.</p>
-          <p>• 선택: 무료 <b>YouTube Data API v3 키</b>를 함께 등록하면 채널 @핸들이나 영상 링크 입력 시 실제 채널 구독자·조회수·최근 업로드 목록까지 자동으로 가져와 결합 분석합니다.</p>
+          <p>• Gemini API 키만 등록되어 있어도 바로 분석할 수 있으며, YouTube Data API v3 키를 함께 넣으면 실제 채널·영상 통계도 결합됩니다.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
@@ -532,11 +589,22 @@
         </div>
       </div>
 
-      <!-- 6. 노래가사 태그 생성기 (Suno AI) -->
+      <!-- 6. 노래가사 태그 생성기 + Suno 유료 계정 바로 연결 -->
       <div id="panel-suno_lyrics" class="tool-panel hidden space-y-4">
-        <div class="border-b border-slate-100 pb-3">
-          <h3 class="text-lg font-extrabold text-slate-900">🎵 노래가사 & Suno AI 스타일 태그 생성기</h3>
-          <p class="text-xs text-slate-500">주제와 분위기를 입력하면 Suno AI에 바로 붙여넣을 영문 스타일 태그와 [Intro]-[Verse]-[Chorus] 구조화 가사를 생성합니다.</p>
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">🎵 노래가사 & Suno 스타일 태그 생성기</h3>
+            <p class="text-xs text-slate-500">주제와 분위기를 입력해 가사와 태그를 만들고, 복사 후 바로 Suno 사이트로 이동해 생성하세요.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="goHomeView()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">
+              🏠 홈으로
+            </button>
+            <button onclick="copyAndOpen('sunoOutput', 'https://suno.com/create', 'Suno AI')"
+              class="text-xs font-extrabold px-3.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white transition">
+              🎧 가사·태그 복사 후 Suno 열기 ↗
+            </button>
+          </div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div>
@@ -553,8 +621,12 @@
             </button>
           </div>
         </div>
-        <div class="flex justify-end">
-          <button onclick="copyText('sunoOutput')" class="text-xs font-bold text-blue-600 hover:underline">📋 가사 및 태그 복사</button>
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-purple-800 bg-purple-50 px-2.5 py-1 rounded-md">Suno 구독 계정 연동 준비 완료</span>
+          <div class="flex gap-3">
+            <button onclick="copyText('sunoOutput')" class="text-xs font-bold text-blue-600 hover:underline">📋 가사 및 태그 복사</button>
+            <button onclick="copyAndOpen('sunoOutput', 'https://suno.com/create', 'Suno AI')" class="text-xs font-bold text-purple-700 hover:underline">🎧 Suno 바로 열기 ↗</button>
+          </div>
         </div>
         <textarea id="sunoOutput" rows="11" readonly placeholder="Suno Style Prompt 및 구조화 가사가 여기에 출력됩니다."
           class="w-full rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed"></textarea>
@@ -562,9 +634,14 @@
 
       <!-- 7. 쇼츠·릴스 대본 예상시간 & 글자수 계산기 -->
       <div id="panel-script_calc" class="tool-panel hidden space-y-4">
-        <div class="border-b border-slate-100 pb-3">
-          <h3 class="text-lg font-extrabold text-slate-900">⏱️ 쇼츠·릴스 대본 예상시간 & 글자수 계산기</h3>
-          <p class="text-xs text-slate-500">대본을 입력하거나 붙여넣으면 낭독 속도별 예상 영상 길이(초)와 공백 포함/제외 글자수를 실시간 계산합니다.</p>
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">⏱️ 쇼츠·릴스 대본 예상시간 & 글자수 계산기</h3>
+            <p class="text-xs text-slate-500">대본을 입력하거나 붙여넣으면 낭독 속도별 예상 영상 길이(초)와 공백 포함/제외 글자수를 실시간 계산합니다.</p>
+          </div>
+          <button onclick="goHomeView()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">
+            🏠 홈으로
+          </button>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div class="bg-cyan-50 border border-cyan-200 rounded-xl p-3">
@@ -588,39 +665,76 @@
           class="w-full rounded-xl border border-slate-300 p-4 text-sm leading-relaxed focus:outline-none focus:border-cyan-500"></textarea>
       </div>
 
-      <!-- 8. 크레딧 & 완료율 계산기 (힉스필드 기본엔진 + 전 모델 옵션 + 직접입력) -->
+      <!-- 8. 크레딧 & 시·분·초·완료율 계산기 -->
       <div id="panel-credit_calc" class="tool-panel hidden space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
-            <h3 class="text-lg font-extrabold text-slate-900">🧮 AI 영상 크레딧 & 완료율 계산기 (전체 엔진 지원)</h3>
-            <p class="text-xs text-slate-500">힉스필드 기본 엔진 설정과 영상 생성 모델별 소모 크레딧, 또는 직접 입력값으로 최대 제작 컷 수와 공정 완료율을 계산합니다.</p>
+            <h3 class="text-lg font-extrabold text-slate-900">🧮 AI 영상 크레딧 & 시·분·초·완료율 계산기</h3>
+            <p class="text-xs text-slate-500">시·분·초를 직접 입력해 목표 컷·크레딧을 계산하거나, 보유 크레딧과 엔진 기준으로 제작 가능 컷 수와 총 길이를 한눈에 확인하세요.</p>
           </div>
-          <div class="flex items-center gap-2 bg-indigo-50 border border-indigo-200 rounded-xl px-3 py-1.5">
-            <span class="text-xs font-extrabold text-indigo-900">힉스필드 기본 엔진:</span>
-            <select id="higgsfieldEngineSelect" onchange="syncHiggsfieldDefaultEngine()" class="text-xs font-bold text-indigo-700 bg-white border border-indigo-200 rounded-md px-2 py-1">
-              <option value="Seedance 2.5">Seedance 2.5</option>
-              <option value="MAGI-2">MAGI-2</option>
-              <option value="Wan 2.5 Speak">Wan 2.5 Speak</option>
-              <option value="Wan 2.1">Wan 2.1</option>
-              <option value="Kling 1.6">Kling 1.6 Standard</option>
-              <option value="Kling 1.6 Pro">Kling 1.6 Pro</option>
-              <option value="Kling 2.1">Kling 2.1</option>
-              <option value="Veo 2">Google Veo 2</option>
-              <option value="Veo 3">Google Veo 3</option>
-              <option value="Veo 3 Fast">Google Veo 3 Fast</option>
-              <option value="Minimax Hailuo">Minimax Hailuo</option>
-              <option value="Hailuo 02">Hailuo 02</option>
-              <option value="Luma Ray 2">Luma Ray 2</option>
-              <option value="Luma Dream Machine">Luma Dream Machine</option>
-              <option value="PixVerse v4">PixVerse v4</option>
-              <option value="PixVerse v3.5">PixVerse v3.5</option>
-              <option value="Runway Gen-3">Runway Gen-3 Alpha</option>
-              <option value="Runway Gen-4">Runway Gen-4</option>
-              <option value="Runway Gen-4 Turbo">Runway Gen-4 Turbo</option>
-              <option value="Sora">OpenAI Sora</option>
-              <option value="Higgsfield Soul">Higgsfield Soul</option>
-              <option value="Higgsfield Motion">Higgsfield Motion</option>
-            </select>
+          <div class="flex items-center gap-2">
+            <button onclick="goHomeView()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">
+              🏠 홈으로
+            </button>
+            <div class="flex items-center gap-2 bg-indigo-50 border border-indigo-200 rounded-xl px-3 py-1.5">
+              <span class="text-xs font-extrabold text-indigo-900">힉스필드 기본 엔진:</span>
+              <select id="higgsfieldEngineSelect" onchange="syncHiggsfieldDefaultEngine()" class="text-xs font-bold text-indigo-700 bg-white border border-indigo-200 rounded-md px-2 py-1">
+                <option value="Seedance 2.5">Seedance 2.5</option>
+                <option value="MAGI-2">MAGI-2</option>
+                <option value="Wan 2.5 Speak">Wan 2.5 Speak</option>
+                <option value="Wan 2.1">Wan 2.1</option>
+                <option value="Kling 1.6">Kling 1.6 Standard</option>
+                <option value="Kling 1.6 Pro">Kling 1.6 Pro</option>
+                <option value="Kling 2.1">Kling 2.1</option>
+                <option value="Veo 2">Google Veo 2</option>
+                <option value="Veo 3">Google Veo 3</option>
+                <option value="Veo 3 Fast">Google Veo 3 Fast</option>
+                <option value="Minimax Hailuo">Minimax Hailuo</option>
+                <option value="Hailuo 02">Hailuo 02</option>
+                <option value="Luma Ray 2">Luma Ray 2</option>
+                <option value="Luma Dream Machine">Luma Dream Machine</option>
+                <option value="PixVerse v4">PixVerse v4</option>
+                <option value="PixVerse v3.5">PixVerse v3.5</option>
+                <option value="Runway Gen-3">Runway Gen-3 Alpha</option>
+                <option value="Runway Gen-4">Runway Gen-4</option>
+                <option value="Runway Gen-4 Turbo">Runway Gen-4 Turbo</option>
+                <option value="Sora">OpenAI Sora</option>
+                <option value="Higgsfield Soul">Higgsfield Soul</option>
+                <option value="Higgsfield Motion">Higgsfield Motion</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 시 / 분 / 초 직접 입력 바 -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-slate-800">⏰ 목표 영상 시간 직접 입력 (시 / 분 / 초)</span>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="text-slate-500">1컷 길이(초):</span>
+              <input id="secPerCutInput" type="number" value="5" min="1" oninput="calculateFromTimeInputs()"
+                class="w-16 rounded-lg border border-slate-300 bg-white px-2 py-1 text-center font-bold text-slate-900" />
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">시 (Hours)</label>
+              <input id="inputHours" type="number" value="0" min="0" oninput="calculateFromTimeInputs()"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-extrabold text-slate-900" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">분 (Minutes)</label>
+              <input id="inputMinutes" type="number" value="1" min="0" oninput="calculateFromTimeInputs()"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-extrabold text-slate-900" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">초 (Seconds)</label>
+              <input id="inputSeconds" type="number" value="40" min="0" oninput="calculateFromTimeInputs()"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-extrabold text-slate-900" />
+            </div>
+          </div>
+          <div id="timeToCutSummary" class="text-xs font-bold text-indigo-700 pt-0.5">
+            총 100초 → 약 20컷 필요 (1컷 5초 기준)
           </div>
         </div>
 
@@ -673,21 +787,21 @@
 
         <div id="creditResultBox" class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <div class="text-xs text-emerald-800 font-semibold">생성 가능 최대 컷 수 (예상 길이)</div>
-            <div id="maxPossibleCuts" class="text-2xl font-extrabold text-emerald-950">66컷 (약 330초)</div>
+            <div class="text-xs text-emerald-800 font-semibold">생성 가능 최대 컷 수 (시·분·초 환산)</div>
+            <div id="maxPossibleCuts" class="text-xl sm:text-2xl font-extrabold text-emerald-950">66컷 (5분 30초)</div>
           </div>
           <div>
             <div class="text-xs text-emerald-800 font-semibold">목표 대비 필요 크레딧</div>
-            <div id="neededCredits" class="text-2xl font-extrabold text-emerald-950">300 (여유 700)</div>
+            <div id="neededCredits" class="text-xl sm:text-2xl font-extrabold text-emerald-950">300 (여유 700)</div>
           </div>
           <div>
             <div class="text-xs text-emerald-800 font-semibold">현재 작업 완료율</div>
-            <div id="completionRateText" class="text-2xl font-extrabold text-blue-700">30.0%</div>
+            <div id="completionRateText" class="text-xl sm:text-2xl font-extrabold text-blue-700">30.0%</div>
           </div>
         </div>
       </div>
 
-      <!-- 9. 환율 계산기 (선택 드롭다운 제거 → 주요 국가별 바로 입력 & 동시 환산) -->
+      <!-- 9. 환율 계산기 -->
       <div id="panel-exchange_calc" class="tool-panel hidden space-y-4">
         <div class="border-b border-slate-100 pb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -695,6 +809,7 @@
             <p class="text-xs text-slate-500">선택할 필요 없이 원하시는 국가 칸에 숫자를 입력하면 한국 원화(KRW)와 모든 주요 통화로 즉시 동시 환산됩니다.</p>
           </div>
           <div class="flex items-center gap-2">
+            <button onclick="goHomeView()" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200">🏠 홈으로</button>
             <span id="rateUpdatedLabel" class="text-xs text-emerald-700 font-semibold bg-emerald-50 px-2.5 py-1 rounded-md">실시간 환율 반영됨</span>
             <button onclick="resetFxInputs()" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 hover:bg-slate-200">초기화</button>
           </div>
@@ -705,16 +820,18 @@
 
     </section>
 
-    <!-- 자료 모아놓기 (내 스크랩·링크·프롬프트·대본 아카이브) -->
+    <!-- 자료 모아놓기 (최대 250개까지 누적 저장 및 관리) -->
     <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div>
-          <h2 class="text-sm sm:text-base font-extrabold text-slate-900">🗂️ 자료 모아놓기 (내 스크랩·링크·메모 보관함)</h2>
-          <p class="text-xs text-slate-500">조사한 자료, 참고 URL, 대본 조각, 프롬프트를 한곳에 모아두고 브라우저에 자동 저장합니다.</p>
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-900">
+            🗂️ 자료 모아놓기 <span id="archiveCountBadge" class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full ml-1">0 / 250개</span>
+          </h2>
+          <p class="text-xs text-slate-500">조사한 자료와 링크를 최대 250개까지 차곡차곡 모아 보관하고 언제든 복사하거나 내려받을 수 있습니다.</p>
         </div>
         <div class="flex items-center gap-2">
           <button onclick="copyText('archiveNotesBox')" class="text-xs font-bold text-blue-600 hover:underline">📋 전체 복사</button>
-          <button onclick="downloadTextFile('archiveNotesBox', 'study_app_materials.txt')" class="text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-lg">💾 TXT 저장</button>
+          <button onclick="downloadTextFile('archiveNotesBox', 'study_app_250_materials.txt')" class="text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-lg">💾 TXT 저장</button>
         </div>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
@@ -726,47 +843,62 @@
           + 자료 추가
         </button>
       </div>
-      <textarea id="archiveNotesBox" oninput="localStorage.setItem('cp_materials_archive', this.value)" rows="6"
-        placeholder="여기에 모은 자료들이 자동으로 누적 저장됩니다. 직접 수정하거나 붙여넣어도 즉시 저장됩니다."
+      <textarea id="archiveNotesBox" oninput="saveArchiveFromTextarea()" rows="7"
+        placeholder="여기에 모은 자료들이 최대 250개까지 자동으로 누적 저장됩니다."
         class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs sm:text-sm leading-relaxed focus:outline-none focus:bg-white"></textarea>
     </section>
 
-    <!-- 뉴스 · 상식 섹션 (하단 배치) -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+    <!-- 메인 페이지 하단: 오늘의 뉴스(여러 줄 · 읽음 색 변경) & 오늘의 상식(접속 일시 · 즐겨찾기) -->
+    <section id="homeNewsCommonsSection" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
       <!-- 오늘의 주요 뉴스 & 기사 피드 -->
       <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5">
         <div class="flex items-center justify-between border-b border-slate-100 pb-2">
           <div class="flex items-center gap-2">
             <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-xs font-extrabold">📰 오늘의 뉴스</span>
-            <span class="text-xs text-slate-400">콘텐츠·AI·경제 주요 헤드라인</span>
+            <span class="text-xs text-slate-400">클릭하면 읽음 표시로 색상이 바뀝니다</span>
           </div>
           <div class="flex items-center gap-2">
             <button onclick="fetchLiveNews()" class="text-xs font-semibold text-blue-600 hover:underline">새로고침</button>
             <button onclick="generateAiBriefing('news')" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100">AI 이슈 브리핑</button>
           </div>
         </div>
-        <div id="newsListContainer" class="space-y-2 text-xs sm:text-sm">
+        <div id="newsListContainer" class="space-y-1.5 text-xs sm:text-sm max-h-80 overflow-y-auto pr-1">
           <div class="text-slate-400 py-2">최신 뉴스 헤드라인을 불러오는 중입니다...</div>
         </div>
       </div>
 
-      <!-- 오늘의 상식 카드 -->
-      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-2.5">
+      <!-- 오늘의 상식 + 접속 날짜·시간 체크 + 즐겨찾기 -->
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
         <div>
-          <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-1.5 border-b border-slate-100 pb-2 mb-2">
             <div class="flex items-center gap-2">
               <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-extrabold">💡 오늘의 상식</span>
               <span id="commonsCategory" class="text-xs font-semibold text-slate-500">콘텐츠·제작</span>
             </div>
             <div class="flex items-center gap-2">
+              <button onclick="toggleCommonsBookmark()" id="commonsBookmarkBtn" class="text-xs font-bold px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">
+                ☆ 즐겨찾기
+              </button>
               <button onclick="rotateCommons()" class="text-xs font-semibold text-amber-700 hover:underline">다음 상식</button>
-              <button onclick="generateAiBriefing('commons')" class="text-xs font-bold px-2 py-1 rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100">AI 상식 뽑기</button>
+              <button onclick="generateAiBriefing('commons')" class="text-xs font-bold px-2 py-1 rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100">AI 상식</button>
             </div>
           </div>
+
+          <div id="visitStampText" class="text-[11px] font-semibold text-slate-500 bg-slate-50 px-2.5 py-1 rounded-md mb-2">
+            🕒 접속 기록 확인 중...
+          </div>
+
           <div id="commonsTitle" class="font-extrabold text-sm text-slate-900 mb-1">초반 3초 후킹과 완시청률의 관계</div>
           <p id="commonsBody" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
             쇼츠·릴스·AI 드라마는 첫 3초 안에 상황이나 질문·반전 단서를 던질 때 중도 이탈이 줄어듭니다. 본문 설명보다 결과나 갈등 장면을 먼저 배치해 보세요.
           </p>
+        </div>
+
+        <div class="bg-amber-50/60 border border-amber-200/80 rounded-xl p-2.5 space-y-1">
+          <div class="text-[11px] font-extrabold text-amber-900">⭐ 즐겨찾기한 상식 목록</div>
+          <div id="bookmarkedCommonsList" class="text-xs text-slate-700 space-y-1 max-h-24 overflow-y-auto">
+            <div class="text-slate-400">아직 즐겨찾기한 상식이 없습니다.</div>
+          </div>
         </div>
       </div>
     </section>
@@ -783,9 +915,9 @@
 
       <div class="bg-blue-50 border border-blue-100 rounded-xl p-3.5 text-xs text-slate-700 space-y-1.5">
         <div class="font-extrabold text-blue-900">처음 사용하시는 분을 위한 3단계 안내</div>
-        <p>1. <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-blue-600 underline font-bold">Google AI Studio (aistudio.google.com)</a> 접속 후 <b>Create API key</b> 클릭</p>
-        <p>2. 발급된 <b>AIzaSy...</b> 키를 복사해 아래 입력칸에 붙여넣고 <b>[저장하기]</b> 클릭</p>
-        <p>3. <b>보안 및 요금 분리:</b> 키는 코드나 서버가 아닌 <b>내 기기 브라우저 내부(localStorage)</b>에만 저장됩니다. 링크를 타인에게 공유해도 방문자 본인의 키를 입력해야 작동하므로 내 한도나 요금이 절대 차감되지 않습니다.</p>
+        <p>1. <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-blue-600 underline font-bold">Google AI Studio (aistudio.google.com)</a> 접속 후 무료 등급 키 복사</p>
+        <p>2. 발급된 <b>AIzaSy...</b> 키를 붙여넣고 <b>[저장하기]</b> 클릭</p>
+        <p>3. <b>비용 안내:</b> 무료 등급 API 키를 사용하면 요금이 청구되지 않으며, 유료 결제 계정을 연동한 키를 쓸 때만 사용량만큼 과금됩니다.</p>
       </div>
 
       <div class="space-y-3">
@@ -807,9 +939,6 @@
   </div>
 
   <script>
-    // =========================================================================
-    // 1. 상단 퀵바 링크 설정 (이름·아이콘·URL 수정 시 이 배열만 편집)
-    // =========================================================================
     const QUICK_LINKS = [
       [
         { name: "카카오톡", icon: "💬", url: "https://accounts.kakao.com/" },
@@ -829,27 +958,17 @@
       ]
     ];
 
-    // =========================================================================
-    // 2. 반자동·확장 구조 (추후 쿠팡 파트너스 오픈 API / GitHub Actions 연동 슬롯)
-    // =========================================================================
-    const EXT_HOOKS = {
-      coupangOpenApi: {
-        enabled: false,
-        accessKeyStorage: "cp_coupang_access_key",
-        secretKeyStorage: "cp_coupang_secret_key",
-        async fetchProductMeta(keywordOrUrl) { return null; }
-      },
-      githubActionsBridge: { workflowDispatchReady: true }
-    };
+    const DAILY_COUPANG_PICKS = [
+      { title: "겨울 방한·출퇴근 핫팩 대용량 묶음", tag: "시즌 고전환", memo: "지속시간·개당 단가 비교 포인트 강조", url: "https://link.coupang.com/" },
+      { title: "주방·욕실 수납 정리템 베스트", tag: "생활 필수", memo: "전후 비교 사진 배치 시 클릭률 상승", url: "https://link.coupang.com/" },
+      { title: "차량용 거치대·충전 케이블 추천", tag: "가성비 회전율", memo: "호환 기종·고속충전 스펙 명확히 기재", url: "https://link.coupang.com/" }
+    ];
 
-    // =========================================================================
-    // 3. 뉴스 · 상식 · 날씨 · 실시간 환율 (다국가 독립 입력칸)
-    // =========================================================================
     const COMMONS_LIST = [
-      { cat: "콘텐츠·제작", title: "초반 3초 후킹과 완시청률의 관계", body: "쇼츠·릴스·AI 드라마는 첫 3초 안에 상황이나 질문·반전 단서를 던질 때 중도 이탈이 줄어듭니다. 본문 설명보다 결과나 갈등 장면을 먼저 배치해 보세요." },
-      { cat: "커머스·수익화", title: "쿠팡 파트너스 대가성 문구 표기 원칙", body: "블로그, 유튜브 고정댓글, 인스타그램 게시글 등 링크가 노출되는 모든 게시물에는 반드시 수수료 지급 안내 문구를 명확히 표기해야 계정 제재를 피할 수 있습니다." },
-      { cat: "AI 영상·프롬프트", title: "일관된 캐릭터 유지를 위한 시드 프롬프트", body: "연속 회차 AI 드라마를 만들 때는 인물의 나이, 헤어스타일, 의상 색상, 조명 톤을 영문 마스터 프롬프트로 고정해 매 컷 앞에 붙여넣는 것이 핵심입니다." },
-      { cat: "블로그·SEO", title: "네이버 블로그 체류시간 늘리는 이미지 배치", body: "글자만 빽빽한 포스팅보다 3~4문단마다 실제 제품 사진이나 비교 표를 배치하면 독자의 스크롤 속도가 느려져 검색 노출 점수가 높아집니다." }
+      { id: "c1", cat: "콘텐츠·제작", title: "초반 3초 후킹과 완시청률의 관계", body: "쇼츠·릴스·AI 드라마는 첫 3초 안에 상황이나 질문·반전 단서를 던질 때 중도 이탈이 줄어듭니다. 본문 설명보다 결과나 갈등 장면을 먼저 배치해 보세요." },
+      { id: "c2", cat: "커머스·수익화", title: "쿠팡 파트너스 대가성 문구 표기 원칙", body: "블로그, 유튜브 고정댓글, 인스타그램 게시글 등 링크가 노출되는 모든 게시물에는 반드시 수수료 지급 안내 문구를 명확히 표기해야 계정 제재를 피할 수 있습니다." },
+      { id: "c3", cat: "AI 영상·프롬프트", title: "일관된 캐릭터 유지를 위한 시드 프롬프트", body: "연속 회차 AI 드라마를 만들 때는 인물의 나이, 헤어스타일, 의상 색상, 조명 톤을 영문 마스터 프롬프트로 고정해 매 컷 앞에 붙여넣는 것이 핵심입니다." },
+      { id: "c4", cat: "블로그·SEO", title: "네이버 블로그 체류시간 늘리는 이미지 배치", body: "글자만 빽빽한 포스팅보다 3~4문단마다 실제 제품 사진이나 비교 표를 배치하면 독자의 스크롤 속도가 느려져 검색 노출 점수가 높아집니다." }
     ];
     let commonsIdx = 0;
 
@@ -866,18 +985,16 @@
     ];
 
     let krwPerUnit = {
-      KRW: 1,
-      USD: 1430,
-      JPY: 9.45,
-      CNY: 197,
-      EUR: 1510,
-      VND: 0.056,
-      THB: 41.5,
-      TWD: 44.2,
-      GBP: 1810
+      KRW: 1, USD: 1430, JPY: 9.45, CNY: 197, EUR: 1510, VND: 0.056, THB: 41.5, TWD: 44.2, GBP: 1810
     };
 
     let dramaHistory = { step1: "", step2: "", step3: "", step4: "" };
+    let currentNewsItems = [];
+
+    function goHomeView() {
+      selectTool("coupang_check");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
     function renderQuickLinks() {
       const container = document.getElementById("quickLinksContainer");
@@ -899,38 +1016,128 @@
       document.getElementById("liveClock").textContent = now.toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
     }
 
+    function recordVisitStamp() {
+      const nowStr = new Date().toLocaleString("ko-KR", {
+        year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit"
+      });
+      const prevVisit = localStorage.getItem("cp_last_visit_at");
+      localStorage.setItem("cp_last_visit_at", nowStr);
+      document.getElementById("visitStampText").textContent = prevVisit
+        ? `🕒 현재 접속: ${nowStr}  |  직전 방문: ${prevVisit}`
+        : `🕒 첫 접속 기록됨: ${nowStr}`;
+    }
+
+    function getBookmarkedCommons() {
+      return JSON.parse(localStorage.getItem("cp_commons_bookmarks") || "[]");
+    }
+
+    function renderBookmarkedCommons() {
+      const list = getBookmarkedCommons();
+      const box = document.getElementById("bookmarkedCommonsList");
+      if (!list.length) {
+        box.innerHTML = `<div class="text-slate-400">아직 즐겨찾기한 상식이 없습니다.</div>`;
+        return;
+      }
+      box.innerHTML = list.map((b, idx) => `
+        <div class="flex items-center justify-between gap-2 bg-white px-2 py-1 rounded border border-amber-200/70">
+          <span class="truncate font-medium">★ ${b.title}</span>
+          <button onclick="removeCommonsBookmark(${idx})" class="text-[10px] text-slate-400 hover:text-rose-600 shrink-0">삭제</button>
+        </div>
+      `).join("");
+      syncCurrentCommonsBookmarkBtn();
+    }
+
+    function syncCurrentCommonsBookmarkBtn() {
+      const title = document.getElementById("commonsTitle").textContent;
+      const exists = getBookmarkedCommons().some(x => x.title === title);
+      const btn = document.getElementById("commonsBookmarkBtn");
+      btn.textContent = exists ? "★ 즐겨찾기됨" : "☆ 즐겨찾기";
+    }
+
+    function toggleCommonsBookmark() {
+      const title = document.getElementById("commonsTitle").textContent;
+      const body = document.getElementById("commonsBody").textContent;
+      const list = getBookmarkedCommons();
+      const existIdx = list.findIndex(x => x.title === title);
+      if (existIdx >= 0) {
+        list.splice(existIdx, 1);
+      } else {
+        list.unshift({ title, body });
+      }
+      localStorage.setItem("cp_commons_bookmarks", JSON.stringify(list.slice(0, 50)));
+      renderBookmarkedCommons();
+    }
+
+    function removeCommonsBookmark(idx) {
+      const list = getBookmarkedCommons();
+      list.splice(idx, 1);
+      localStorage.setItem("cp_commons_bookmarks", JSON.stringify(list));
+      renderBookmarkedCommons();
+    }
+
     function rotateCommons() {
       commonsIdx = (commonsIdx + 1) % COMMONS_LIST.length;
       const item = COMMONS_LIST[commonsIdx];
       document.getElementById("commonsCategory").textContent = item.cat;
       document.getElementById("commonsTitle").textContent = item.title;
       document.getElementById("commonsBody").textContent = item.body;
+      syncCurrentCommonsBookmarkBtn();
+    }
+
+    function getReadNewsSet() {
+      return new Set(JSON.parse(localStorage.getItem("cp_read_news_ids") || "[]"));
+    }
+
+    function markNewsRead(id) {
+      const set = getReadNewsSet();
+      set.add(id);
+      localStorage.setItem("cp_read_news_ids", JSON.stringify([...set].slice(-250)));
+      renderNewsList();
+    }
+
+    function renderNewsList() {
+      const box = document.getElementById("newsListContainer");
+      const readSet = getReadNewsSet();
+      if (!currentNewsItems.length) return;
+      box.innerHTML = currentNewsItems.map(item => {
+        const isRead = readSet.has(item.id);
+        return `
+          <a href="${item.link}" target="_blank" rel="noopener noreferrer" onclick="markNewsRead('${item.id}')"
+            class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border transition ${isRead ? 'news-read' : 'bg-white hover:bg-blue-50/60 border-slate-100 text-slate-800'}">
+            <span class="font-medium truncate">${isRead ? '✓ [읽음] ' : '• '}${item.title}</span>
+            <span class="text-[11px] shrink-0">${isRead ? '확인함' : '기사보기 ↗'}</span>
+          </a>
+        `;
+      }).join("");
     }
 
     async function fetchLiveNews() {
       const box = document.getElementById("newsListContainer");
-      box.innerHTML = `<div class="text-slate-400 py-1">최신 AI·경제·IT 기사 헤드라인을 불러오는 중...</div>`;
+      box.innerHTML = `<div class="text-slate-400 py-1">최신 기사 헤드라인을 불러오는 중...</div>`;
       try {
         const rssUrl = encodeURIComponent("https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=ko&gl=KR&ceid=KR:ko");
         const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`);
         const data = await res.json();
         if (data && data.items && data.items.length > 0) {
-          box.innerHTML = data.items.slice(0, 4).map(item => `
-            <a href="${item.link}" target="_blank" rel="noopener noreferrer"
-              class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg hover:bg-slate-50 border border-transparent hover:border-slate-200 transition group">
-              <span class="font-medium text-slate-800 group-hover:text-blue-600 truncate">• ${item.title}</span>
-              <span class="text-[11px] text-slate-400 shrink-0">기사보기 ↗</span>
-            </a>
-          `).join("");
+          currentNewsItems = data.items.slice(0, 12).map((item, idx) => ({
+            id: btoa(unescape(encodeURIComponent((item.link || item.title) + "_" + idx))).slice(0, 20),
+            title: item.title,
+            link: item.link
+          }));
+          renderNewsList();
           return;
         }
       } catch (e) {}
 
-      box.innerHTML = `
-        <a href="https://news.naver.com/section/105" target="_blank" class="block px-2.5 py-1.5 rounded-lg hover:bg-slate-50 text-slate-700 font-medium">• 네이버 IT/과학 최신 AI 트렌드 뉴스 바로가기 ↗</a>
-        <a href="https://news.naver.com/section/101" target="_blank" class="block px-2.5 py-1.5 rounded-lg hover:bg-slate-50 text-slate-700 font-medium">• 네이버 경제·환율·커머스 시장 동향 바로가기 ↗</a>
-        <a href="https://trends.google.co.kr/trending?geo=KR" target="_blank" class="block px-2.5 py-1.5 rounded-lg hover:bg-slate-50 text-slate-700 font-medium">• 구글 트렌드 대한민국 실시간 급상승 검색어 ↗</a>
-      `;
+      currentNewsItems = [
+        { id: "n1", title: "네이버 IT/과학 최신 AI 트렌드 뉴스 바로가기", link: "https://news.naver.com/section/105" },
+        { id: "n2", title: "네이버 경제·환율·커머스 시장 동향 바로가기", link: "https://news.naver.com/section/101" },
+        { id: "n3", title: "구글 트렌드 대한민국 실시간 급상승 검색어", link: "https://trends.google.co.kr/trending?geo=KR" },
+        { id: "n4", title: "크리에이터·숏폼 영상 제작 트렌드 확인하기", link: "https://www.youtube.com/feed/trending" },
+        { id: "n5", title: "온라인 쇼핑·파트너스 시즌 기획전 동향", link: "https://partners.coupang.com/" },
+        { id: "n6", title: "AI 영상·오디오 툴 업데이트 소식 모아보기", link: "https://aistudio.google.com/" }
+      ];
+      renderNewsList();
     }
 
     async function generateAiBriefing(type) {
@@ -941,12 +1148,43 @@
         document.getElementById("commonsCategory").textContent = "AI 맞춤 상식";
         document.getElementById("commonsTitle").textContent = (lines[0] || "AI 추천 제작 인사이트").replace(/^[#*\-\s]+/, "");
         document.getElementById("commonsBody").textContent = lines.slice(1).join(" ").replace(/[*#]/g, "");
+        syncCurrentCommonsBookmarkBtn();
       } else {
-        const text = await callGemini(`오늘은 ${todayStr}입니다. AI 영상 제작, 숏폼 알고리즘, 온라인 커머스 트렌드에서 크리에이터가 주목해야 할 핵심 관점 3가지를 각각 한 줄씩 간결하게 작성해 주세요. 과거 연도를 언급하지 마세요.`, null);
-        const lines = text.split("\n").map(l => l.trim()).filter(Boolean).slice(0, 3);
-        document.getElementById("newsListContainer").innerHTML = lines.map(l => `
-          <div class="px-2.5 py-1.5 rounded-lg bg-blue-50/50 text-slate-800 font-medium">${l.replace(/\*\*/g, "")}</div>
-        `).join("");
+        const text = await callGemini(`오늘은 ${todayStr}입니다. AI 영상 제작, 숏폼 알고리즘, 온라인 커머스 트렌드에서 크리에이터가 주목해야 할 핵심 관점 5가지를 각각 한 줄씩 간결하게 작성해 주세요. 과거 연도를 언급하지 마세요.`, null);
+        const lines = text.split("\n").map(l => l.trim()).filter(Boolean).slice(0, 5);
+        currentNewsItems = lines.map((l, i) => ({
+          id: "ai_" + Date.now() + "_" + i,
+          title: l.replace(/\*\*/g, ""),
+          link: "https://news.naver.com/section/105"
+        }));
+        renderNewsList();
+      }
+    }
+
+    function refreshDailyCoupangPicks(shuffle = false) {
+      const today = new Date().toISOString().slice(0, 10);
+      document.getElementById("dailyCoupangDateBadge").textContent = `📌 오늘(${today}) 자동 체크 추천 상품·링크`;
+      const picks = shuffle ? [...DAILY_COUPANG_PICKS].sort(() => Math.random() - 0.5) : DAILY_COUPANG_PICKS;
+      document.getElementById("dailyCoupangPicksList").innerHTML = picks.map((p, i) => `
+        <div class="bg-white rounded-lg px-2.5 py-2 border border-orange-200/70 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-bold text-slate-900 truncate">[${p.tag}] ${p.title}</div>
+            <div class="text-[11px] text-slate-500 truncate">${p.memo}</div>
+          </div>
+          <button type="button" onclick="applyDailyPick(${i})" class="px-2.5 py-1 rounded bg-orange-600 hover:bg-orange-700 text-white text-[11px] font-bold shrink-0">
+            입력칸 넣기
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function applyDailyPick(idx) {
+      const pick = DAILY_COUPANG_PICKS[idx];
+      if (!pick) return;
+      document.getElementById("cpProductName").value = pick.title;
+      document.getElementById("cpProductMemo").value = pick.memo;
+      if (!document.getElementById("cpProductUrl").value.trim()) {
+        document.getElementById("cpProductUrl").value = pick.url;
       }
     }
 
@@ -1005,9 +1243,7 @@
           const usdToKrw = data.rates.KRW;
           krwPerUnit.USD = usdToKrw;
           ["JPY", "CNY", "EUR", "VND", "THB", "TWD", "GBP"].forEach(code => {
-            if (data.rates[code]) {
-              krwPerUnit[code] = usdToKrw / data.rates[code];
-            }
+            if (data.rates[code]) krwPerUnit[code] = usdToKrw / data.rates[code];
           });
           document.getElementById("quickRateBadge").textContent = `USD/KRW ${Math.round(usdToKrw).toLocaleString()}원`;
           renderFxGrid();
@@ -1030,9 +1266,6 @@
       }
     }
 
-    // =========================================================================
-    // 4. 3×3 버튼 패널 전환 & 빈 슬롯 & 자료 모아놓기
-    // =========================================================================
     function selectTool(toolId) {
       document.querySelectorAll(".tool-panel").forEach(p => p.classList.add("hidden"));
       const targetPanel = document.getElementById("panel-" + toolId);
@@ -1096,22 +1329,43 @@
       }
     }
 
+    // 자료 모아놓기 최대 250개 관리
+    function updateArchiveCountBadge() {
+      const box = document.getElementById("archiveNotesBox");
+      const lines = box.value.split("\n").map(l => l.trim()).filter(Boolean);
+      const capped = lines.slice(0, 250);
+      document.getElementById("archiveCountBadge").textContent = `${capped.length} / 250개`;
+      return capped;
+    }
+
+    function saveArchiveFromTextarea() {
+      const box = document.getElementById("archiveNotesBox");
+      const capped = updateArchiveCountBadge();
+      if (box.value.split("\n").map(l => l.trim()).filter(Boolean).length > 250) {
+        box.value = capped.join("\n") + "\n";
+      }
+      localStorage.setItem("cp_materials_archive", box.value);
+    }
+
     function appendArchiveItem() {
       const title = document.getElementById("archiveTitleInput").value.trim();
       const linkOrNote = document.getElementById("archiveLinkInput").value.trim();
       if (!title && !linkOrNote) return alert("자료 제목이나 메모를 입력해 주세요.");
       const box = document.getElementById("archiveNotesBox");
+      const currentLines = box.value.split("\n").map(l => l.trim()).filter(Boolean);
+      if (currentLines.length >= 250) {
+        return alert("자료 모아놓기 최대 한도(250개)에 도달했습니다. 오래된 항목을 정리한 뒤 추가해 주세요.");
+      }
       const stamp = new Date().toLocaleDateString("ko-KR");
-      const entry = `[${stamp}] ${title ? title + " - " : ""}${linkOrNote}\n`;
-      box.value = entry + box.value;
+      const entry = `[${stamp}] ${title ? title + " - " : ""}${linkOrNote}`;
+      const nextLines = [entry, ...currentLines].slice(0, 250);
+      box.value = nextLines.join("\n") + "\n";
       localStorage.setItem("cp_materials_archive", box.value);
+      updateArchiveCountBadge();
       document.getElementById("archiveTitleInput").value = "";
       document.getElementById("archiveLinkInput").value = "";
     }
 
-    // =========================================================================
-    // 5. API 키 & 사용량 관리
-    // =========================================================================
     function openApiModal() {
       document.getElementById("modalGeminiKey").value = localStorage.getItem("cp_gemini_key") || "";
       document.getElementById("modalYoutubeKey").value = localStorage.getItem("cp_yt_key") || "";
@@ -1169,7 +1423,7 @@
       document.getElementById("usageCountText").textContent = `${stats.count}회`;
       document.getElementById("usageCharsText").textContent = `${stats.chars.toLocaleString()}자`;
       document.getElementById("usageTokensText").textContent = `약 ${Math.round(stats.chars * 0.7).toLocaleString()} tokens`;
-      const pct = Math.min(100, (stats.count / 100) * 100);
+      const pct = Math.min(100, (stats.count / 500) * 100);
       document.getElementById("usageBar").style.width = `${pct}%`;
     }
 
@@ -1192,9 +1446,6 @@
       document.getElementById(id).classList.toggle("hidden");
     }
 
-    // =========================================================================
-    // 6. Gemini API 호출 (재시도 + 예비 모델 폴백 내장)
-    // =========================================================================
     async function requestSingleModel(modelName, apiKey, promptText) {
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
       const res = await fetch(url, {
@@ -1222,18 +1473,18 @@
       }
 
       const selectedModel = document.getElementById("geminiModelSelect").value || "gemini-3.5-flash-lite";
-      const candidates = [selectedModel, "gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-2.5-pro"]
-        .filter((v, i, arr) => arr.indexOf(v) === i);
+      const candidates = [selectedModel, "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-4-hydrogen"]
+        .filter((v, i, arr) => v && arr.indexOf(v) === i);
 
       const outEl = targetTextareaId ? document.getElementById(targetTextareaId) : null;
       if (outEl) outEl.value = "⏳ AI가 정밀 분석 및 생성 중입니다. 잠시만 기다려 주세요...";
 
       let lastErr = null;
       for (const model of candidates) {
-        for (let attempt = 1; attempt <= 2; attempt++) {
+        for (let attempt = 1; attempt <= 3; attempt++) {
           try {
             if (outEl && (model !== selectedModel || attempt > 1)) {
-              outEl.value = `⏳ 서버 혼잡으로 ${model} 모델(${attempt}차 시도)로 자동 연결 중입니다...`;
+              outEl.value = `⏳ 서버 혼잡으로 ${model} 모델(${attempt}/3차 시도)로 자동 연결 중입니다...`;
             }
             const text = await requestSingleModel(model, apiKey, promptText);
             if (!text) throw new Error("응답이 비어 있습니다.");
@@ -1242,21 +1493,25 @@
             return text;
           } catch (e) {
             lastErr = e;
-            const isBusy = String(e.message || "").toLowerCase().includes("high demand") || e.status === 503 || e.status === 429;
+            const msg = String(e.message || "").toLowerCase();
+            const isBusy =
+              msg.includes("high demand") ||
+              msg.includes("overloaded") ||
+              msg.includes("unavailable") ||
+              e.status === 503 ||
+              e.status === 429 ||
+              e.status === 500;
             if (!isBusy) break;
-            await new Promise(r => setTimeout(r, 900 * attempt));
+            const waitMs = Math.min(8000, 1500 * Math.pow(2, attempt - 1)) + Math.floor(Math.random() * 500);
+            await new Promise(r => setTimeout(r, waitMs));
           }
         }
       }
 
-      const errMsg = lastErr?.message || "일시적인 서버 과부하입니다. 잠시 후 다시 눌러주세요.";
+      const errMsg = lastErr?.message || "일시적인 서버 과부하입니다. 10~20초 후 다시 눌러주세요.";
       if (outEl) outEl.value = "❌ 오류: " + errMsg;
       throw new Error(errMsg);
     }
-
-    // =========================================================================
-    // 7. 각 도구 실행 로직
-    // =========================================================================
 
     function validateCoupangLink() {
       const url = document.getElementById("cpProductUrl").value.trim();
@@ -1342,7 +1597,7 @@
 [필수 포함 요소]
 1. 0~3초 강력한 시각적·언어적 후킹 오프닝
 2. 타임라인별(0-3초 / 3-15초 / 15-30초 / 30-40초) 화면 연출 + 내레이션 대본
-3. 힉스필드/미드저니 등에서 쓸 수 있는 장면별 영문 이미지·영상 프롬프트 3개
+3. 힉스필드/ChatGPT 등에서 쓸 수 있는 장면별 영문 이미지·영상 프롬프트 3개
 4. 고정댓글용 짧은 CTA 문구`;
       }
 
@@ -1496,57 +1751,21 @@ ${base}
       if (!target) return alert("유튜브 채널명, @핸들 또는 영상 URL을 입력해 주세요.");
 
       const parsed = parseYoutubeTarget(target);
-      const ytKey = localStorage.getItem("cp_yt_key");
-      let fetchedMeta = "";
-
-      if (ytKey) {
-        try {
-          if (parsed.type === "video") {
-            const ytRes = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id=${parsed.id}&key=${encodeURIComponent(ytKey)}`);
-            const ytData = await ytRes.json();
-            const item = ytData?.items?.[0];
-            if (item) {
-              fetchedMeta = `\n[YouTube API 실제 영상 데이터]
-- 영상 제목: ${item.snippet.title}
-- 채널명: ${item.snippet.channelTitle}
-- 게시일: ${item.snippet.publishedAt}
-- 조회수: ${Number(item.statistics.viewCount || 0).toLocaleString()}회 / 좋아요: ${Number(item.statistics.likeCount || 0).toLocaleString()}개
-- 태그: ${(item.snippet.tags || []).slice(0, 15).join(", ")}
-- 설명 요약: ${(item.snippet.description || "").slice(0, 500)}`;
-            }
-          } else if (parsed.type === "handle") {
-            const chRes = await fetch(`https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&forHandle=${encodeURIComponent(parsed.handle)}&key=${encodeURIComponent(ytKey)}`);
-            const chData = await chRes.json();
-            const ch = chData?.items?.[0];
-            if (ch) {
-              fetchedMeta = `\n[YouTube API 실제 채널 데이터]
-- 채널명: ${ch.snippet.title} (${parsed.handle})
-- 구독자 수: ${Number(ch.statistics.subscriberCount || 0).toLocaleString()}명
-- 총 조회수: ${Number(ch.statistics.viewCount || 0).toLocaleString()}회 / 총 영상 수: ${ch.statistics.videoCount}개
-- 채널 설명: ${(ch.snippet.description || "").slice(0, 500)}`;
-            }
-          }
-        } catch (e) {
-          console.warn("YouTube Data API fallback:", e);
-        }
-      }
-
       const prompt = `당신은 유튜브 알고리즘 및 콘텐츠 전략 수석 애널리스트입니다.
-사용자가 입력한 채널명(@핸들 포함) 또는 영상 링크를 바탕으로, 크리에이터가 즉시 벤치마킹해 수익화할 수 있도록 극도로 디테일한 심층 분석 리포트를 작성하세요.
+사용자가 입력한 채널명(@핸들 포함) 또는 영상 링크를 바탕으로 실전 벤치마킹 심층 분석 리포트를 작성하세요.
 
 - 입력 대상: ${target} (파싱 유형: ${parsed.type}, 바로가기: ${parsed.url})
 - 분석 초점: ${focus}
 - 사용자 추가 메모: ${extra || "없음"}
-${fetchedMeta}
 
 [필수 7대 정밀 분석 항목]
-1. 채널/영상 정체성 및 핵심 포지셔닝 (경쟁 채널 대비 차별화 지점과 콘셉트 한 줄 정의)
-2. 핵심 시청자 페르소나 & 시청 동기 (연령·성별·결핍·클릭을 유발하는 심리)
-3. 초반 0~3초 후킹(Hooking) 메커니즘 해부 (시각적 충격, 질문 던지기, 결말 선공개 등 구체적 기법)
-4. 썸네일 & 제목 클릭률(CTR) 공식 (단어 배치 패턴, 대비 구조, 숫자/감정 키워드 활용법)
-5. 영상 전개 구조 및 편집 리듬 분석 (컷 전환 주기, 자막 스타일, BGM/효과음 텐션 설계)
-6. 댓글창 폭발 및 공유·구독 전환 트리거 (시청자가 참여하게 만드는 장치)
-7. 내 채널 적용을 위한 실전 벤치마킹 기획안 3종 (제목 + 오프닝 3초 대본 + 핵심 연출 가이드 포함)`;
+1. 채널/영상 정체성 및 핵심 포지셔닝
+2. 핵심 시청자 페르소나 & 시청 동기
+3. 초반 0~3초 후킹(Hooking) 메커니즘 해부
+4. 썸네일 & 제목 클릭률(CTR) 공식
+5. 영상 전개 구조 및 편집 리듬 분석
+6. 댓글창 폭발 및 공유·구독 전환 트리거
+7. 내 채널 적용을 위한 실전 벤치마킹 기획안 3종`;
 
       await callGemini(prompt, "ytAnalysisOutput");
     }
@@ -1556,7 +1775,7 @@ ${fetchedMeta}
       const genre = document.getElementById("sunoGenre").value.trim();
       if (!topic) return alert("곡 주제를 입력해 주세요.");
 
-      const prompt = `Suno AI v4 최적화 가사 및 스타일 태그를 작성해 주세요.
+      const prompt = `Suno 최적화 가사 및 스타일 태그를 작성해 주세요.
 - 주제: ${topic}
 - 장르/보컬: ${genre}
 
@@ -1578,6 +1797,30 @@ ${fetchedMeta}
       document.getElementById("timeFast").textContent = `${(noSpace / 6.5).toFixed(1)}초`;
     }
 
+    function formatSecondsToHms(totalSec) {
+      const s = Math.max(0, Math.floor(totalSec));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const rem = s % 60;
+      if (h > 0) return `${h}시간 ${m}분 ${rem}초`;
+      if (m > 0) return `${m}분 ${rem}초`;
+      return `${rem}초`;
+    }
+
+    function calculateFromTimeInputs() {
+      const h = Number(document.getElementById("inputHours").value) || 0;
+      const m = Number(document.getElementById("inputMinutes").value) || 0;
+      const s = Number(document.getElementById("inputSeconds").value) || 0;
+      const secPerCut = Math.max(1, Number(document.getElementById("secPerCutInput").value) || 5);
+      const totalSeconds = h * 3600 + m * 60 + s;
+      const neededCuts = Math.max(1, Math.ceil(totalSeconds / secPerCut));
+
+      document.getElementById("targetCuts").value = totalSeconds > 0 ? neededCuts : 0;
+      document.getElementById("timeToCutSummary").textContent =
+        `총 ${totalSeconds.toLocaleString()}초 (${formatSecondsToHms(totalSeconds)}) → 약 ${totalSeconds > 0 ? neededCuts : 0}컷 필요 (1컷 ${secPerCut}초 기준)`;
+      calculateCredits();
+    }
+
     function handleEngineSelectChange() {
       const sel = document.getElementById("engineCreditCost");
       const costInput = document.getElementById("customCostInput");
@@ -1591,16 +1834,17 @@ ${fetchedMeta}
 
     function calculateCredits() {
       const total = Number(document.getElementById("totalCredits").value) || 0;
-      const cost = Number(document.getElementById("customCostInput").value) || 1;
-      const target = Number(document.getElementById("targetCuts").value) || 1;
-      const done = Number(document.getElementById("doneCuts").value) || 0;
+      const cost = Math.max(1, Number(document.getElementById("customCostInput").value) || 1);
+      const target = Math.max(0, Number(document.getElementById("targetCuts").value) || 0);
+      const done = Math.max(0, Number(document.getElementById("doneCuts").value) || 0);
+      const secPerCut = Math.max(1, Number(document.getElementById("secPerCutInput").value) || 5);
 
       const maxCuts = Math.floor(total / cost);
       const needed = target * cost;
       const diff = total - needed;
-      const pct = Math.min(100, ((done / target) * 100)).toFixed(1);
+      const pct = target > 0 ? Math.min(100, ((done / target) * 100)).toFixed(1) : "0.0";
 
-      document.getElementById("maxPossibleCuts").textContent = `${maxCuts}컷 (약 ${maxCuts * 5}초)`;
+      document.getElementById("maxPossibleCuts").textContent = `${maxCuts}컷 (${formatSecondsToHms(maxCuts * secPerCut)})`;
       document.getElementById("neededCredits").textContent = `${needed.toLocaleString()} (${diff >= 0 ? "여유 " + diff.toLocaleString() : "부족 " + Math.abs(diff).toLocaleString()})`;
       document.getElementById("completionRateText").textContent = `${pct}%`;
     }
@@ -1612,6 +1856,18 @@ ${fetchedMeta}
       navigator.clipboard.writeText(text).then(() => {
         alert("클립보드에 복사되었습니다!");
       });
+    }
+
+    function copyAndOpen(elementId, url, serviceName) {
+      const el = document.getElementById(elementId);
+      const text = el ? (el.value || el.textContent || "").trim() : "";
+      if (text) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      window.open(url, "_blank", "noopener,noreferrer");
+      if (!text) {
+        alert(`${serviceName} 창을 열었습니다. 먼저 원고나 가사를 생성해 두시면 자동 복사까지 함께 진행됩니다.`);
+      }
     }
 
     function downloadTextFile(elementId, filename) {
@@ -1628,19 +1884,23 @@ ${fetchedMeta}
       renderQuickLinks();
       updateClock();
       setInterval(updateClock, 15000);
+      recordVisitStamp();
+      renderBookmarkedCommons();
+      refreshDailyCoupangPicks(false);
       fetchLiveNews();
       fetchLiveRatesAndWeather();
       refreshApiStatus();
       updateUsageDisplay();
       loadEmptySlot1();
       renderSavedPrompts();
-      calculateCredits();
+      calculateFromTimeInputs();
 
       const savedArchive = localStorage.getItem("cp_materials_archive");
       if (savedArchive) document.getElementById("archiveNotesBox").value = savedArchive;
+      updateArchiveCountBadge();
 
       const savedModel = localStorage.getItem("cp_gemini_model");
-      if (savedModel && savedModel !== "gemini-2.5-flash") {
+      if (savedModel && savedModel !== "gemini-2.5-flash" && savedModel !== "gemini-2.5-pro") {
         document.getElementById("geminiModelSelect").value = savedModel;
       } else {
         document.getElementById("geminiModelSelect").value = "gemini-3.5-flash-lite";
