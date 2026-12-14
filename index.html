@@ -1849,26 +1849,63 @@ ${base}
       document.getElementById("completionRateText").textContent = `${pct}%`;
     }
 
-    function copyText(elementId) {
-      const el = document.getElementById(elementId);
-      const text = el.value !== undefined ? el.value : el.textContent;
-      if (!text.trim()) return alert("복사할 내용이 없습니다.");
-      navigator.clipboard.writeText(text).then(() => {
-        alert("클립보드에 복사되었습니다!");
-      });
+    async function copyPlainTextReliable(text) {
+  if (!text) return false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
     }
+  } catch (e) {}
 
-    function copyAndOpen(elementId, url, serviceName) {
-      const el = document.getElementById(elementId);
-      const text = el ? (el.value || el.textContent || "").trim() : "";
-      if (text) {
-        navigator.clipboard.writeText(text).catch(() => {});
-      }
-      window.open(url, "_blank", "noopener,noreferrer");
-      if (!text) {
-        alert(`${serviceName} 창을 열었습니다. 먼저 원고나 가사를 생성해 두시면 자동 복사까지 함께 진행됩니다.`);
-      }
-    }
+  try {
+    const helper = document.createElement("textarea");
+    helper.value = text;
+    helper.setAttribute("readonly", "");
+    helper.style.position = "fixed";
+    helper.style.top = "-9999px";
+    helper.style.left = "-9999px";
+    document.body.appendChild(helper);
+    helper.focus();
+    helper.select();
+    helper.setSelectionRange(0, helper.value.length);
+    const ok = document.execCommand("copy");
+    document.body.removeChild(helper);
+    return !!ok;
+  } catch (e) {
+    return false;
+  }
+}
+
+async function copyText(elementId) {
+  const el = document.getElementById(elementId);
+  const text = el ? (el.value !== undefined ? el.value : el.textContent) : "";
+  if (!text || !text.trim()) {
+    alert("복사할 내용이 없습니다.");
+    return;
+  }
+  const ok = await copyPlainTextReliable(text);
+  if (ok) {
+    alert("클립보드에 복사되었습니다!");
+  } else {
+    alert("자동 복사가 차단되었습니다. 결과 창을 길게 누르거나 드래그해서 복사해 주세요.");
+  }
+}
+
+async function copyAndOpen(elementId, url, serviceName) {
+  const el = document.getElementById(elementId);
+  const text = el ? (el.value || el.textContent || "").trim() : "";
+  let copied = false;
+  if (text) {
+    copied = await copyPlainTextReliable(text);
+  }
+  window.open(url, "_blank", "noopener,noreferrer");
+  if (!text) {
+    alert(`${serviceName} 창을 열었습니다. 먼저 원고나 가사를 생성해 두시면 자동 복사까지 함께 진행됩니다.`);
+  } else if (!copied) {
+    alert(`${serviceName} 창을 열었습니다. 브라우저에서 자동 복사가 막힌 경우 원문을 직접 복사해 붙여넣어 주세요.`);
+  }
+}
 
     function downloadTextFile(elementId, filename) {
       const text = document.getElementById(elementId).value;
