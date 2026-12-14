@@ -22,7 +22,6 @@
       box-shadow: 0 10px 20px -6px rgba(15, 23, 42, 0.1);
     }
     .tool-card.active {
-      ring-width: 2px;
       background-color: #ffffff;
       box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.18);
     }
@@ -46,12 +45,15 @@
         <div class="flex items-center gap-2.5">
           <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-600 text-white font-extrabold text-sm">AI</span>
           <div>
-            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900">STUDY-APP <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full ml-1">자동 제작 스튜디오</span></h1>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900">
+              STUDY-APP <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full ml-1">자동 제작 스튜디오</span>
+            </h1>
           </div>
         </div>
-        <div class="flex items-center gap-2 text-xs text-slate-500">
+        <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
           <span id="liveClock" class="font-medium bg-slate-100 px-2.5 py-1 rounded-md">--:--</span>
           <span id="quickRateBadge" class="font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">USD/KRW 로딩중...</span>
+          <span id="weatherBrief" class="font-semibold text-sky-700 bg-sky-50 px-2.5 py-1 rounded-md">서울 날씨 확인중...</span>
           <button onclick="openApiModal()" class="font-semibold text-slate-700 hover:text-blue-600 bg-slate-100 hover:bg-blue-50 px-2.5 py-1 rounded-md border border-slate-200 transition">
             🔑 API 키 관리
           </button>
@@ -65,20 +67,64 @@
 
   <main class="max-w-6xl mx-auto px-4 pt-5 space-y-5">
 
-    <!-- 상단 미니 브리핑 바 (오늘의 제작 팁 & 환율/날씨 요약) -->
-    <section class="bg-white rounded-2xl border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
-      <div class="flex items-center gap-2 text-xs sm:text-sm">
-        <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">오늘의 브리핑</span>
-        <span id="dailyTipText" class="text-slate-700 font-medium">쇼츠·릴스 초반 3초 후킹 문장을 먼저 고정한 뒤 대본을 작성하면 완시청률이 크게 올라갑니다.</span>
+    <!-- 기존 뉴스 · 상식 · 제작 환경 섹션 -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- 오늘의 주요 뉴스 & 기사 피드 -->
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-xs font-extrabold">📰 오늘의 뉴스</span>
+            <span class="text-xs text-slate-400">콘텐츠·AI·경제 주요 헤드라인</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="fetchLiveNews()" class="text-xs font-semibold text-blue-600 hover:underline">새로고침</button>
+            <button onclick="generateAiBriefing('news')" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100">AI 이슈 브리핑</button>
+          </div>
+        </div>
+        <div id="newsListContainer" class="space-y-2 text-xs sm:text-sm">
+          <div class="text-slate-400 py-2">최신 뉴스 헤드라인을 불러오는 중입니다...</div>
+        </div>
       </div>
-      <div class="flex items-center gap-2 text-xs">
-        <button onclick="rotateTip()" class="text-slate-500 hover:text-blue-600 underline">다음 팁</button>
-        <span class="text-slate-300">|</span>
-        <span id="weatherBrief" class="text-slate-600 font-medium">서울 날씨 확인중...</span>
+
+      <!-- 오늘의 상식 & 제작 팁 카드 -->
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-2.5">
+        <div>
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-extrabold">💡 오늘의 상식</span>
+              <span id="commonsCategory" class="text-xs font-semibold text-slate-500">콘텐츠·제작</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="rotateCommons()" class="text-xs font-semibold text-amber-700 hover:underline">다음 상식</button>
+              <button onclick="generateAiBriefing('commons')" class="text-xs font-bold px-2 py-1 rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100">AI 상식 뽑기</button>
+            </div>
+          </div>
+          <div id="commonsTitle" class="font-extrabold text-sm text-slate-900 mb-1">초반 3초 후킹과 완시청률의 관계</div>
+          <p id="commonsBody" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            쇼츠·릴스·AI 드라마는 첫 3초 안에 상황이나 질문·반전 단서를 던질 때 중도 이탈이 줄어듭니다. 본문 설명보다 결과나 갈등 장면을 먼저 배치해 보세요.
+          </p>
+        </div>
+        <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-100 flex items-center justify-between text-xs">
+          <span class="font-bold text-slate-700">힉스필드 기본 엔진:</span>
+          <select id="higgsfieldEngineSelect" onchange="saveHiggsfieldEngine()" class="text-xs font-bold text-indigo-700 bg-white border border-slate-200 rounded-md px-2 py-1">
+            <option value="Seedance 2.5">Seedance 2.5</option>
+            <option value="MAGI-2">MAGI-2</option>
+            <option value="Wan 2.5 Speak">Wan 2.5 Speak</option>
+            <option value="Kling 1.6">Kling 1.6</option>
+            <option value="Kling 2.x">Kling 2.x</option>
+            <option value="Veo 2">Veo 2</option>
+            <option value="Veo 3">Veo 3</option>
+            <option value="Minimax Hailuo">Minimax Hailuo</option>
+            <option value="Luma Ray 2">Luma Ray 2</option>
+            <option value="PixVerse v4">PixVerse v4</option>
+            <option value="Runway Gen-3">Runway Gen-3</option>
+            <option value="Runway Gen-4">Runway Gen-4</option>
+          </select>
+        </div>
       </div>
     </section>
 
-    <!-- AI 사용량 현황 박스 -->
+    <!-- AI 사용량 현황 박스 + 3×3 네모 버튼 그리드 -->
     <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
         <div class="flex items-center gap-2">
@@ -117,11 +163,11 @@
         </div>
 
         <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
-          <div class="text-xs text-slate-500 mb-1">현재 활성 Gemini 모델</div>
+          <div class="text-xs text-slate-500 mb-1">현재 활성 Gemini 모델 (오류 수정 완료)</div>
           <div class="flex items-center justify-between gap-2">
             <select id="geminiModelSelect" onchange="saveModelPreference()" class="w-full text-xs font-bold text-slate-800 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-blue-500">
-              <option value="gemini-2.5-flash">gemini-2.5-flash (빠르고 무료한도 넉넉)</option>
-              <option value="gemini-2.5-pro">gemini-2.5-pro (고난도 대본·심층 분석)</option>
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (기본 · 빠르고 안정적)</option>
+              <option value="gemini-2.5-pro">gemini-2.5-pro (고난도 대본 · 심층 분석)</option>
             </select>
           </div>
           <div class="text-[11px] text-emerald-700 font-medium mt-1.5">✓ 브라우저 로컬 저장소(localStorage) 안전 보관</div>
@@ -138,7 +184,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="toolGrid">
           <!-- 1줄 1번: 쿠팡파트너스 & 링크검수 -->
           <button onclick="selectTool('coupang_check')" id="btn-coupang_check"
-            class="tool-card active text-left rounded-xl border-2 border-orange-400 bg-white p-3.5 flex items-start gap-3">
+            class="tool-card active text-left rounded-xl border-2 border-blue-500 bg-white p-3.5 flex items-start gap-3">
             <div class="w-10 h-10 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center text-lg font-bold shrink-0">🛒</div>
             <div>
               <div class="font-extrabold text-sm text-slate-900">쿠팡파트너스 & 링크검수</div>
@@ -212,7 +258,7 @@
             <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg font-bold shrink-0">🧮</div>
             <div>
               <div class="font-extrabold text-sm text-slate-900">크레딧 & 완료율 계산기</div>
-              <div class="text-xs text-slate-500 mt-0.5">힉스필드·AI 영상 엔진 크레딧 소모 계산</div>
+              <div class="text-xs text-slate-500 mt-0.5">힉스필드 전체 엔진 · 직접입력 · 완료율</div>
             </div>
           </button>
 
@@ -221,8 +267,8 @@
             class="tool-card text-left rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white p-3.5 flex items-start gap-3">
             <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-lg font-bold shrink-0">💱</div>
             <div>
-              <div class="font-extrabold text-sm text-slate-900">환율 계산기</div>
-              <div class="text-xs text-slate-500 mt-0.5">달러·엔화·유로 실시간 환산 및 결제 계산</div>
+              <div class="font-extrabold text-sm text-slate-900">환율 계산기 (주요 8개국)</div>
+              <div class="text-xs text-slate-500 mt-0.5">선택 없이 국가별 칸에 바로 입력해 동시 환산</div>
             </div>
           </button>
         </div>
@@ -255,11 +301,11 @@
           <div class="space-y-3">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">상품명 또는 핵심 키워드</label>
-              <input id="cpProductName" type="text" placeholder="예: 무선 차량용 핸드청소기 초강력 흡입 15000Pa"
+              <input id="cpProductName" type="text" placeholder="예: 하루온 팩 손난로 핫팩 80g, 50개"
                 class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-orange-500" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">쿠팡 파트너스 단축 URL (link.coupang.com/...)</label>
+              <label class="block text-xs font-bold text-slate-700 mb-1">쿠팡 파트너스 링크 (link.coupang.com/... 또는 상품 URL)</label>
               <div class="flex gap-2">
                 <input id="cpProductUrl" type="url" placeholder="https://link.coupang.com/a/..."
                   class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-orange-500" />
@@ -267,11 +313,11 @@
                   링크 형식 검수
                 </button>
               </div>
-              <p id="cpLinkCheckMsg" class="text-xs mt-1 text-slate-400">단축 링크 형식 및 파트너스 문구 포함 여부를 점검합니다.</p>
+              <p id="cpLinkCheckMsg" class="text-xs mt-1 text-slate-400">링크 형식 및 대가성 문구 표기 여부를 점검합니다.</p>
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">상품 주요 스펙 / 가격대 / 장점 메모</label>
-              <textarea id="cpProductMemo" rows="3" placeholder="예: 3만원대 가성비, C타입 충전, 무게 380g, 차량 틈새 먼지 제거 탁월"
+              <textarea id="cpProductMemo" rows="3" placeholder="예: 15시간 지속, KC인증 안전, 1개당 200원대 극가성비, 겨울 캠핑·출퇴근 필수템"
                 class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:border-orange-500"></textarea>
             </div>
             <div class="flex flex-wrap gap-2">
@@ -300,29 +346,30 @@
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
             <h3 class="text-lg font-extrabold text-slate-900">📦 쿠팡 5채널 가공 패키지 & 고정댓글·프롬프트</h3>
-            <p class="text-xs text-slate-500">네이버 블로그·티스토리·인스타그램·틱톡·유튜브 쇼츠용 원고를 원클릭 생성하고 고정댓글/프롬프트를 바로 복사합니다.</p>
+            <p class="text-xs text-slate-500">상품명만 적고 아래 3개 채널 버튼 중 하나를 누르면 블로그·인스타·쇼츠용 원고와 영상 프롬프트가 자동 완성됩니다.</p>
           </div>
           <button onclick="toggleGuide('guide-cp5')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">
-            📘 초보자용 API 설명서 보기
+            📘 사용법 & 초보자 API 안내
           </button>
         </div>
 
-        <div id="guide-cp5" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-700 space-y-1.5">
-          <div class="font-bold text-slate-900">초보자용 API 키 안내 & 안전한 반자동 발행 팁</div>
-          <p>• <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-blue-600 underline font-semibold">aistudio.google.com</a>에서 발급받은 <b>AIzaSy...</b> 키를 상단 [API 키 관리]에 등록하세요.</p>
-          <p>• 생성된 원고를 복사하여 각 플랫폼(네이버 블로그, 티스토리, 인스타, 틱톡, 유튜브)에 직접 붙여넣어 발행하면 계정 저품질 위험 없이 안전하게 운영할 수 있습니다.</p>
+        <div id="guide-cp5" class="hidden bg-blue-50/70 border border-blue-200 rounded-xl p-4 text-xs text-slate-700 space-y-1.5">
+          <div class="font-extrabold text-blue-900">💡 쿠팡 5채널 가공 패키지 3단계 사용법</div>
+          <p><b>1단계:</b> 왼쪽 [상품명 / 핵심 혜택]에 제품명을 넣고, [파트너스 링크 & 실사용 포인트]에 단축 링크(link.coupang.com/...)나 장점을 적습니다. (긴 쿠팡 주소도 그대로 넣어도 됩니다)</p>
+          <p><b>2단계:</b> 원하는 플랫폼 버튼(<b>네이버·티스토리용</b> / <b>인스타용</b> / <b>틱톡·유튜브용</b>)을 누르면 오른쪽 창에 맞춤형 원고와 사진·영상 가이드가 생성됩니다.</p>
+          <p><b>3단계:</b> 우측 상단 <b>[전체 복사]</b>를 눌러 각 채널에 붙여넣고, 아래 <b>[고정댓글 템플릿]</b>을 복사해 댓글 상단에 고정하면 완료됩니다.</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
           <div class="lg:col-span-5 space-y-3">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">상품명 / 핵심 혜택</label>
-              <input id="ch5Product" type="text" placeholder="예: 접이식 캠핑 경량 테이블 (초경량 900g)"
+              <input id="ch5Product" type="text" placeholder="예: 하루온 팩 손난로 핫팩 80g, 50개"
                 class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:border-indigo-500" />
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">파트너스 링크 & 실사용 포인트</label>
-              <textarea id="ch5Details" rows="3" placeholder="링크: https://link.coupang.com/a/...&#10;포인트: 5초 설치, 수납가방 포함, 감성 우드 패턴"
+              <textarea id="ch5Details" rows="3" placeholder="링크: https://link.coupang.com/a/...&#10;포인트: 15시간 발열 지속, 대용량 50개입 가성비"
                 class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:border-indigo-500"></textarea>
             </div>
 
@@ -355,7 +402,7 @@
           </div>
         </div>
 
-        <!-- 쿠팡 5채널 패키지 내부에 배치된 자주 쓰는 프롬프트 & 고정댓글 관리 -->
+        <!-- 자주 쓰는 프롬프트 & 고정댓글 관리 -->
         <div class="pt-4 border-t border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2.5">
             <div class="flex items-center justify-between">
@@ -422,7 +469,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
             <h3 class="text-lg font-extrabold text-slate-900">🎬 숏츠 드라마 4단계 구상 빌더</h3>
-            <p class="text-xs text-slate-500">시놉시스 → 초안 → 더 깊이 들어가기 → 완성단계 순으로 앞 단계 결과를 누적·심화하여 제작용 대본과 프롬프트를 완성합니다.</p>
+            <p class="text-xs text-slate-500">1단계(시놉시스)부터 4단계(완성단계)까지 순서대로 누르면 앞 단계 내용을 누적해 최종 대본과 AI 프롬프트를 완성합니다.</p>
           </div>
           <button onclick="toggleGuide('guide-drama')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">
             📘 초보자용 API 설명서 보기
@@ -431,7 +478,7 @@
 
         <div id="guide-drama" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-700 space-y-1">
           <p>• <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-blue-600 underline font-semibold">Google AI Studio</a>에서 무료 Gemini API 키를 발급받아 상단 [API 키 관리]에 등록 후 1단계부터 순서대로 눌러주세요.</p>
-          <p>• 24부작 이상 장편 구성 시 <b>gemini-2.5-pro</b> 모델을 선택하면 복선 회수와 인물 관계 설계가 더욱 정교해집니다.</p>
+          <p>• 각 단계가 끝나면 아래 창 내용을 직접 고친 뒤 다음 단계 버튼을 눌러 수정 사항을 반영할 수 있습니다.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
@@ -449,7 +496,7 @@
           </div>
           <div class="sm:col-span-3">
             <label class="block text-xs font-bold text-slate-700 mb-1">원하는 스토리 방향 & 핵심 설정</label>
-            <textarea id="dramaConcept" rows="2" placeholder="예: 기억을 거래하는 전당포에서 주인공이 자신의 잃어버린 하루를 담보로 맡긴 의뢰인을 만나며 거대한 음모에 휘말리는 이야기"
+            <textarea id="dramaConcept" rows="2" placeholder="예: 10년 전 묻어둔 타임캡슐을 열자 미래의 내가 보낸 경고 녹음기가 들어있고, 그날부터 주변 인물들의 비밀이 하나씩 드러나는 미스터리"
               class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white"></textarea>
           </div>
         </div>
@@ -478,32 +525,37 @@
               <button onclick="copyText('dramaOutput')" class="text-xs font-bold text-blue-600 hover:underline">📋 현재 결과 복사</button>
             </div>
           </div>
-          <textarea id="dramaOutput" rows="13" placeholder="단계별 버튼을 누르면 이곳에 누적 기획안과 최종 장면별 프롬프트가 생성됩니다. 직접 내용을 수정한 뒤 다음 단계 버튼을 눌러도 수정된 내용이 그대로 반영됩니다!"
+          <textarea id="dramaOutput" rows="13" placeholder="단계별 버튼을 누르면 이곳에 누적 기획안과 최종 장면별 프롬프트가 생성됩니다."
             class="w-full rounded-xl border border-slate-300 bg-slate-50 p-4 text-sm leading-relaxed focus:outline-none focus:bg-white"></textarea>
         </div>
       </div>
 
-      <!-- 5. 유튜브 채널·링크 분석기 (디테일 분석 버전) -->
+      <!-- 5. 유튜브 채널·링크 분석기 (채널명/@핸들/영상 URL 모두 지원) -->
       <div id="panel-youtube_analyzer" class="tool-panel hidden space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
             <h3 class="text-lg font-extrabold text-slate-900">📺 유튜브 채널·영상 링크 정밀 분석기</h3>
-            <p class="text-xs text-slate-500">채널명(@핸들) 또는 영상 URL을 입력하면 포지셔닝, 3초 후킹 공식, 타겟 심리, 편집 리듬, 바로 실행할 벤치마킹 기획안까지 디테일하게 분석합니다.</p>
+            <p class="text-xs text-slate-500">채널명, @핸들 URL(youtube.com/@...), 일반 영상·쇼츠 링크를 모두 인식하여 포지셔닝, 3초 후킹, 편집 리듬, 벤치마킹 기획안까지 디테일하게 분석합니다.</p>
           </div>
-          <button onclick="toggleGuide('guide-yt')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">
-            📘 초보자용 API 설명서 보기
-          </button>
+          <div class="flex items-center gap-2">
+            <button onclick="openYoutubeChannelDirect()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">
+              ↗ 입력한 채널/영상 새창 열기
+            </button>
+            <button onclick="toggleGuide('guide-yt')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">
+              📘 초보자용 API 설명서 보기
+            </button>
+          </div>
         </div>
 
         <div id="guide-yt" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-700 space-y-1">
           <p>• 필수: 상단 [API 키 관리]에 무료 <b>Gemini API 키</b>를 등록해 주세요.</p>
-          <p>• 선택: 무료 <b>YouTube Data API v3 키</b>를 [API 키 관리]에 함께 등록하면 영상 링크/채널 입력 시 실제 제목·설명·조회수·태그 메타데이터를 실시간으로 가져와 훨씬 정밀하게 분석합니다.</p>
+          <p>• 선택: 무료 <b>YouTube Data API v3 키</b>를 함께 등록하면 채널 @핸들이나 영상 링크 입력 시 실제 채널 구독자·조회수·최근 업로드 목록까지 자동으로 가져와 결합 분석합니다.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
           <div class="md:col-span-6">
-            <label class="block text-xs font-bold text-slate-700 mb-1">유튜브 채널명 / @핸들 / 영상 URL</label>
-            <input id="ytTargetInput" type="text" placeholder="예: 씨네트릭스 또는 https://www.youtube.com/watch?v=..."
+            <label class="block text-xs font-bold text-slate-700 mb-1">유튜브 채널명 / @핸들 / 채널·영상 URL</label>
+            <input id="ytTargetInput" type="text" placeholder="예: https://www.youtube.com/@titaniumknight 또는 씨네트릭스"
               class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-red-500" />
           </div>
           <div class="md:col-span-4">
@@ -545,7 +597,7 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">곡 주제 / 스토리</label>
-            <input id="sunoTopic" type="text" placeholder="예: 비 오는 새벽 편의점 앞에서 전 연인을 떠올리는 감성" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <input id="sunoTopic" type="text" placeholder="예: 비 오는 그날, 창밖을 보며 떠올리는 첫사랑" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">장르 / 보컬 스타일</label>
@@ -556,6 +608,9 @@
               🎶 가사 & 태그 생성
             </button>
           </div>
+        </div>
+        <div class="flex justify-end">
+          <button onclick="copyText('sunoOutput')" class="text-xs font-bold text-blue-600 hover:underline">📋 가사 및 태그 복사</button>
         </div>
         <textarea id="sunoOutput" rows="11" readonly placeholder="Suno Style Prompt 및 구조화 가사가 여기에 출력됩니다."
           class="w-full rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed"></textarea>
@@ -589,43 +644,57 @@
           class="w-full rounded-xl border border-slate-300 p-4 text-sm leading-relaxed focus:outline-none focus:border-cyan-500"></textarea>
       </div>
 
-      <!-- 8. 크레딧 & 완료율 계산기 -->
+      <!-- 8. 크레딧 & 완료율 계산기 (전체 힉스필드 영상 엔진 + 직접입력 복원) -->
       <div id="panel-credit_calc" class="tool-panel hidden space-y-4">
         <div class="border-b border-slate-100 pb-3">
-          <h3 class="text-lg font-extrabold text-slate-900">🧮 AI 영상 크레딧 & 완료율 계산기</h3>
-          <p class="text-xs text-slate-500">보유 크레딧과 컷당 소모 크레딧을 입력해 제작 가능한 총 컷 수, 예상 영상 길이, 공정 완료율을 계산합니다.</p>
+          <h3 class="text-lg font-extrabold text-slate-900">🧮 AI 영상 크레딧 & 완료율 계산기 (전체 엔진 지원)</h3>
+          <p class="text-xs text-slate-500">힉스필드(Higgsfield) 전체 영상 엔진별 크레딧 또는 직접 입력값으로 제작 가능한 최대 컷 수와 공정 완료율을 계산합니다.</p>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">보유 총 크레딧</label>
-            <input id="totalCredits" type="number" value="1000" oninput="calculateCredits()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <input id="totalCredits" type="number" value="1000" oninput="calculateCredits()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold" />
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">엔진 1회(5초 컷) 소모 크레딧</label>
-            <select id="engineCreditCost" onchange="calculateCredits()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
-              <option value="15">Seedance 2.5 / Kling Standard (15)</option>
-              <option value="25">Kling Pro / Hailuo (25)</option>
-              <option value="35">Veo 3 / Runway Gen-4 (35)</option>
-              <option value="10">PixVerse v4 / 경량 모드 (10)</option>
+          <div class="lg:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1">영상 생성 엔진 선택 (전체 목록)</label>
+            <select id="engineCreditCost" onchange="handleEngineSelectChange()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold bg-white">
+              <option value="15" data-name="Seedance 2.5">Seedance 2.5 (15 크레딧 / 5초)</option>
+              <option value="20" data-name="MAGI-2">MAGI-2 (20 크레딧 / 5초)</option>
+              <option value="25" data-name="Wan 2.5 Speak">Wan 2.5 Speak (25 크레딧 / 립싱크·대화)</option>
+              <option value="15" data-name="Kling 1.6">Kling 1.6 Standard (15 크레딧)</option>
+              <option value="30" data-name="Kling 2.x">Kling 2.x Pro / Master (30 크레딧)</option>
+              <option value="30" data-name="Veo 2">Google Veo 2 (30 크레딧)</option>
+              <option value="40" data-name="Veo 3">Google Veo 3 (40 크레딧 / 오디오 포함)</option>
+              <option value="20" data-name="Minimax Hailuo">Minimax Hailuo (20 크레딧)</option>
+              <option value="25" data-name="Luma Ray 2">Luma Ray 2 (25 크레딧)</option>
+              <option value="10" data-name="PixVerse v4">PixVerse v4 (10 크레딧)</option>
+              <option value="25" data-name="Runway Gen-3">Runway Gen-3 Alpha (25 크레딧)</option>
+              <option value="35" data-name="Runway Gen-4">Runway Gen-4 (35 크레딧)</option>
+              <option value="custom" data-name="직접 입력">✏️ 직접 크레딧 입력 (Custom)</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">목표 총 컷 수</label>
-            <input id="targetCuts" type="number" value="20" oninput="calculateCredits()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <label class="block text-xs font-bold text-slate-700 mb-1">1회 소모 크레딧 (직접 수정 가능)</label>
+            <input id="customCostInput" type="number" value="15" oninput="calculateCredits()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-indigo-700" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">현재 완성된 컷 수</label>
-            <input id="doneCuts" type="number" value="6" oninput="calculateCredits()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <label class="block text-xs font-bold text-slate-700 mb-1">목표 컷 / 완료 컷</label>
+            <div class="flex items-center gap-1.5">
+              <input id="targetCuts" type="number" value="20" oninput="calculateCredits()" title="목표 총 컷 수" class="w-1/2 rounded-xl border border-slate-300 px-2.5 py-2 text-sm text-center font-bold" />
+              <span class="text-slate-400 font-bold">/</span>
+              <input id="doneCuts" type="number" value="6" oninput="calculateCredits()" title="현재 완료된 컷 수" class="w-1/2 rounded-xl border border-slate-300 px-2.5 py-2 text-sm text-center font-bold text-blue-600" />
+            </div>
           </div>
         </div>
+
         <div id="creditResultBox" class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <div class="text-xs text-emerald-800 font-semibold">생성 가능 최대 컷 수</div>
+            <div class="text-xs text-emerald-800 font-semibold">생성 가능 최대 컷 수 (예상 길이)</div>
             <div id="maxPossibleCuts" class="text-2xl font-extrabold text-emerald-950">66컷 (약 330초)</div>
           </div>
           <div>
             <div class="text-xs text-emerald-800 font-semibold">목표 대비 필요 크레딧</div>
-            <div id="neededCredits" class="text-2xl font-extrabold text-emerald-950">300 크레딧 (여유 700)</div>
+            <div id="neededCredits" class="text-2xl font-extrabold text-emerald-950">300 (여유 700)</div>
           </div>
           <div>
             <div class="text-xs text-emerald-800 font-semibold">현재 작업 완료율</div>
@@ -634,33 +703,21 @@
         </div>
       </div>
 
-      <!-- 9. 환율 계산기 -->
+      <!-- 9. 환율 계산기 (선택 드롭다운 제거 → 주요 국가별 바로 입력 & 동시 환산) -->
       <div id="panel-exchange_calc" class="tool-panel hidden space-y-4">
-        <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
+        <div class="border-b border-slate-100 pb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-lg font-extrabold text-slate-900">💱 실시간 환율 계산기</h3>
-            <p class="text-xs text-slate-500">AI 구독료(달러) 및 해외 직구·소싱 원가를 즉시 원화(KRW)로 환산합니다.</p>
+            <h3 class="text-lg font-extrabold text-slate-900">💱 실시간 다국가 환율 계산기 (칸에 바로 입력)</h3>
+            <p class="text-xs text-slate-500">선택할 필요 없이 원하시는 국가 칸에 숫자를 입력하면 한국 원화(KRW)와 모든 주요 통화로 즉시 동시 환산됩니다.</p>
           </div>
-          <span id="rateUpdatedLabel" class="text-xs text-slate-400">기준 환율 반영됨</span>
+          <div class="flex items-center gap-2">
+            <span id="rateUpdatedLabel" class="text-xs text-emerald-700 font-semibold bg-emerald-50 px-2.5 py-1 rounded-md">실시간 환율 반영됨</span>
+            <button onclick="resetFxInputs()" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 hover:bg-slate-200">초기화</button>
+          </div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">외화 금액 입력</label>
-            <input id="fxAmount" type="number" value="20" oninput="calculateExchange()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-bold" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">통화 선택</label>
-            <select id="fxCurrency" onchange="calculateExchange()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold bg-white">
-              <option value="USD">USD (미국 달러 $)</option>
-              <option value="JPY">JPY (일본 엔화 ¥)</option>
-              <option value="EUR">EUR (유럽 유로 €)</option>
-              <option value="CNY">CNY (중국 위안 ¥)</option>
-            </select>
-          </div>
-          <div class="bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5">
-            <div class="text-xs text-amber-800 font-semibold">원화 환산 금액</div>
-            <div id="fxResultKrw" class="text-2xl font-extrabold text-amber-950">약 28,600원</div>
-          </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="fxGridContainer">
+          <!-- 자바스크립트로 KRW + 많이 쓰는 8개국 입력 카드 자동 생성 -->
         </div>
       </div>
 
@@ -705,7 +762,6 @@
     // 1. 상단 퀵바 링크 설정 (이름·아이콘·URL 수정 시 이 배열만 편집)
     // =========================================================================
     const QUICK_LINKS = [
-      // 1줄 (6개)
       [
         { name: "카카오톡", icon: "💬", url: "https://accounts.kakao.com/" },
         { name: "네이버", icon: "🟢", url: "https://www.naver.com/" },
@@ -714,7 +770,6 @@
         { name: "네이버지도", icon: "🗺️", url: "https://map.naver.com/" },
         { name: "일정보기", icon: "📅", url: "https://calendar.google.com/" }
       ],
-      // 2줄 (6개)
       [
         { name: "힉스필드", icon: "🎞️", url: "https://higgsfield.ai/" },
         { name: "Suno AI", icon: "🎧", url: "https://suno.com/" },
@@ -726,35 +781,54 @@
     ];
 
     // =========================================================================
-    // 2. 반자동·확장 구조 (추후 쿠팡 파트너스 API / GitHub Actions 연동 슬롯)
+    // 2. 반자동·확장 구조 (추후 쿠팡 파트너스 오픈 API / GitHub Actions 연동 슬롯)
     // =========================================================================
     const EXT_HOOKS = {
       coupangOpenApi: {
         enabled: false,
         accessKeyStorage: "cp_coupang_access_key",
         secretKeyStorage: "cp_coupang_secret_key",
-        async fetchProductMeta(keywordOrUrl) {
-          // 추후 서버리스 프록시 또는 확장 모듈 연결 시 활성화
-          return null;
-        }
+        async fetchProductMeta(keywordOrUrl) { return null; }
       },
-      githubActionsBridge: {
-        workflowDispatchReady: true
-      }
+      githubActionsBridge: { workflowDispatchReady: true }
     };
 
     // =========================================================================
-    // 3. 초기화 및 UI 렌더링
+    // 3. 뉴스 · 상식 · 날씨 · 실시간 환율 (다국가 독립 입력칸)
     // =========================================================================
-    const TIPS = [
-      "쇼츠·릴스 초반 3초 후킹 문장을 먼저 고정한 뒤 대본을 작성하면 완시청률이 크게 올라갑니다.",
-      "네이버 블로그 발행 시 AI가 제안한 [사진 위치]마다 실제 제품 실사나 캡처를 1장씩 배치하면 체류시간이 늘어납니다.",
-      "숏츠 드라마는 매 화 마지막 5초를 '반전 직전 클리프행어'로 끝내야 다음 화 정주행 전환율이 높아집니다.",
-      "유튜브 채널 분석기에서 벤치마킹 포인트를 뽑은 뒤 숏츠 드라마 빌더에 장르로 넣어보세요."
+    const COMMONS_LIST = [
+      { cat: "콘텐츠·제작", title: "초반 3초 후킹과 완시청률의 관계", body: "쇼츠·릴스·AI 드라마는 첫 3초 안에 상황이나 질문·반전 단서를 던질 때 중도 이탈이 줄어듭니다. 본문 설명보다 결과나 갈등 장면을 먼저 배치해 보세요." },
+      { cat: "커머스·수익화", title: "쿠팡 파트너스 대가성 문구 표기 원칙", body: "블로그, 유튜브 고정댓글, 인스타그램 게시글 등 링크가 노출되는 모든 게시물에는 반드시 수수료 지급 안내 문구를 명확히 표기해야 계정 제재를 피할 수 있습니다." },
+      { cat: "AI 영상·프롬프트", title: "일관된 캐릭터 유지를 위한 시드 프롬프트", body: "연속 회차 AI 드라마를 만들 때는 인물의 나이, 헤어스타일, 의상 색상, 조명 톤을 영문 마스터 프롬프트로 고정해 매 컷 앞에 붙여넣는 것이 핵심입니다." },
+      { cat: "블로그·SEO", title: "네이버 블로그 체류시간 늘리는 이미지 배치", body: "글자만 빽빽한 포스팅보다 3~4문단마다 실제 제품 사진이나 비교 표를 배치하면 독자의 스크롤 속도가 느려져 검색 노출 점수가 높아집니다." }
     ];
-    let tipIdx = 0;
+    let commonsIdx = 0;
 
-    let fxRates = { USD: 1430, JPY: 9.45, EUR: 1510, CNY: 197 };
+    const CURRENCY_LIST = [
+      { code: "KRW", flag: "🇰🇷", name: "대한민국 원", unit: "₩", step: "100" },
+      { code: "USD", flag: "🇺🇸", name: "미국 달러", unit: "$", step: "1" },
+      { code: "JPY", flag: "🇯🇵", name: "일본 엔 (100엔 기준 환산)", unit: "¥", step: "100" },
+      { code: "CNY", flag: "🇨🇳", name: "중국 위안", unit: "¥", step: "10" },
+      { code: "EUR", flag: "🇪🇺", name: "유럽 유로", unit: "€", step: "1" },
+      { code: "VND", flag: "🇻🇳", name: "베트남 동", unit: "₫", step: "10000" },
+      { code: "THB", flag: "🇹🇭", name: "태국 바트", unit: "฿", step: "10" },
+      { code: "TWD", flag: "🇹🇼", name: "대만 달러", unit: "NT$", step: "10" },
+      { code: "GBP", flag: "🇬🇧", name: "영국 파운드", unit: "£", step: "1" }
+    ];
+
+    // KRW 기준 1단위당 원화 가치 (실시간 API 로드 시 자동 업데이트)
+    let krwPerUnit = {
+      KRW: 1,
+      USD: 1430,
+      JPY: 9.45,
+      CNY: 197,
+      EUR: 1510,
+      VND: 0.056,
+      THB: 41.5,
+      TWD: 44.2,
+      GBP: 1810
+    };
+
     let dramaHistory = { step1: "", step2: "", step3: "", step4: "" };
 
     function renderQuickLinks() {
@@ -774,13 +848,105 @@
 
     function updateClock() {
       const now = new Date();
-      const str = now.toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
-      document.getElementById("liveClock").textContent = str;
+      document.getElementById("liveClock").textContent = now.toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
     }
 
-    function rotateTip() {
-      tipIdx = (tipIdx + 1) % TIPS.length;
-      document.getElementById("dailyTipText").textContent = TIPS[tipIdx];
+    function rotateCommons() {
+      commonsIdx = (commonsIdx + 1) % COMMONS_LIST.length;
+      const item = COMMONS_LIST[commonsIdx];
+      document.getElementById("commonsCategory").textContent = item.cat;
+      document.getElementById("commonsTitle").textContent = item.title;
+      document.getElementById("commonsBody").textContent = item.body;
+    }
+
+    async function fetchLiveNews() {
+      const box = document.getElementById("newsListContainer");
+      box.innerHTML = `<div class="text-slate-400 py-1">최신 AI·경제·IT 기사 헤드라인을 불러오는 중...</div>`;
+      try {
+        const rssUrl = encodeURIComponent("https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=ko&gl=KR&ceid=KR:ko");
+        const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`);
+        const data = await res.json();
+        if (data && data.items && data.items.length > 0) {
+          box.innerHTML = data.items.slice(0, 4).map(item => `
+            <a href="${item.link}" target="_blank" rel="noopener noreferrer"
+              class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg hover:bg-slate-50 border border-transparent hover:border-slate-200 transition group">
+              <span class="font-medium text-slate-800 group-hover:text-blue-600 truncate">• ${item.title}</span>
+              <span class="text-[11px] text-slate-400 shrink-0">기사보기 ↗</span>
+            </a>
+          `).join("");
+          return;
+        }
+      } catch (e) {}
+
+      // 네트워크 제한 시 기본 큐레이션 링크 제공
+      box.innerHTML = `
+        <a href="https://news.naver.com/section/105" target="_blank" class="block px-2.5 py-1.5 rounded-lg hover:bg-slate-50 text-slate-700 font-medium">• 네이버 IT/과학 최신 AI 트렌드 뉴스 바로가기 ↗</a>
+        <a href="https://news.naver.com/section/101" target="_blank" class="block px-2.5 py-1.5 rounded-lg hover:bg-slate-50 text-slate-700 font-medium">• 네이버 경제·환율·커머스 시장 동향 바로가기 ↗</a>
+        <a href="https://trends.google.co.kr/trending?geo=KR" target="_blank" class="block px-2.5 py-1.5 rounded-lg hover:bg-slate-50 text-slate-700 font-medium">• 구글 트렌드 대한민국 실시간 급상승 검색어 ↗</a>
+      `;
+    }
+
+    async function generateAiBriefing(type) {
+      if (type === "commons") {
+        const text = await callGemini("콘텐츠 크리에이터와 1인 온라인 사업자에게 실질적인 도움이 되는 오늘의 짧은 상식 1가지를 제목과 3줄 설명으로 작성해 주세요.", null);
+        const lines = text.split("\n").filter(Boolean);
+        document.getElementById("commonsCategory").textContent = "AI 맞춤 상식";
+        document.getElementById("commonsTitle").textContent = (lines[0] || "AI 추천 제작 인사이트").replace(/^[#*\-\s]+/, "");
+        document.getElementById("commonsBody").textContent = lines.slice(1).join(" ").replace(/[*#]/g, "");
+      } else {
+        const text = await callGemini("오늘 날짜 기준 AI 영상 제작, 쇼츠 알고리즘, 온라인 커머스 트렌드에서 크리에이터가 주목해야 할 핵심 이슈 3가지를 각각 한 줄씩 요약해 주세요.", null);
+        const lines = text.split("\n").filter(l => l.trim()).slice(0, 4);
+        document.getElementById("newsListContainer").innerHTML = lines.map(l => `
+          <div class="px-2.5 py-1.5 rounded-lg bg-blue-50/50 text-slate-800 font-medium">${l.replace(/\*\*/g, "")}</div>
+        `).join("");
+      }
+    }
+
+    function renderFxGrid() {
+      const container = document.getElementById("fxGridContainer");
+      container.innerHTML = CURRENCY_LIST.map(c => `
+        <div class="${c.code === 'KRW' ? 'bg-amber-50/80 border-amber-300' : 'bg-slate-50 border-slate-200'} rounded-xl p-3 border">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-extrabold text-slate-800">${c.flag} ${c.code} · ${c.name}</span>
+            <span class="text-[11px] text-slate-400">${c.code === 'KRW' ? '기준 통화' : '1 ' + c.code + ' ≈ ' + (c.code === 'JPY' || c.code === 'VND' ? krwPerUnit[c.code].toFixed(2) : Math.round(krwPerUnit[c.code]).toLocaleString()) + '원'}</span>
+          </div>
+          <div class="relative flex items-center">
+            <span class="absolute left-3 text-xs font-bold text-slate-400">${c.unit}</span>
+            <input id="fx-input-${c.code}" type="number" step="any" placeholder="0"
+              oninput="handleMultiFxInput('${c.code}', this.value)"
+              class="w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3 py-2 text-sm font-extrabold text-slate-900 focus:outline-none focus:border-blue-500" />
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function handleMultiFxInput(sourceCode, rawVal) {
+      if (rawVal === "" || isNaN(Number(rawVal))) {
+        CURRENCY_LIST.forEach(c => {
+          if (c.code !== sourceCode) document.getElementById("fx-input-" + c.code).value = "";
+        });
+        return;
+      }
+      const amount = Number(rawVal);
+      const totalKrw = amount * (krwPerUnit[sourceCode] || 1);
+
+      CURRENCY_LIST.forEach(c => {
+        if (c.code === sourceCode) return;
+        const targetEl = document.getElementById("fx-input-" + c.code);
+        const converted = totalKrw / (krwPerUnit[c.code] || 1);
+        if (c.code === "KRW" || c.code === "JPY" || c.code === "VND") {
+          targetEl.value = Math.round(converted);
+        } else {
+          targetEl.value = Number(converted.toFixed(2));
+        }
+      });
+    }
+
+    function resetFxInputs() {
+      CURRENCY_LIST.forEach(c => {
+        const el = document.getElementById("fx-input-" + c.code);
+        if (el) el.value = "";
+      });
     }
 
     async function fetchLiveRatesAndWeather() {
@@ -788,16 +954,22 @@
         const res = await fetch("https://open.er-api.com/v6/latest/USD");
         const data = await res.json();
         if (data && data.rates && data.rates.KRW) {
-          const krw = data.rates.KRW;
-          fxRates.USD = krw;
-          fxRates.JPY = krw / data.rates.JPY;
-          fxRates.EUR = krw / data.rates.EUR;
-          fxRates.CNY = krw / data.rates.CNY;
-          document.getElementById("quickRateBadge").textContent = `USD/KRW ${Math.round(krw).toLocaleString()}원`;
-          calculateExchange();
+          const usdToKrw = data.rates.KRW;
+          krwPerUnit.USD = usdToKrw;
+          ["JPY", "CNY", "EUR", "VND", "THB", "TWD", "GBP"].forEach(code => {
+            if (data.rates[code]) {
+              krwPerUnit[code] = usdToKrw / data.rates[code];
+            }
+          });
+          document.getElementById("quickRateBadge").textContent = `USD/KRW ${Math.round(usdToKrw).toLocaleString()}원`;
+          renderFxGrid();
+          // 기본 20달러 기준 예시 환산 표시
+          document.getElementById("fx-input-USD").value = 20;
+          handleMultiFxInput("USD", 20);
         }
       } catch (e) {
-        document.getElementById("quickRateBadge").textContent = `USD/KRW ${fxRates.USD.toLocaleString()}원`;
+        document.getElementById("quickRateBadge").textContent = `USD/KRW ${krwPerUnit.USD.toLocaleString()}원`;
+        renderFxGrid();
       }
 
       try {
@@ -820,7 +992,7 @@
       if (targetPanel) targetPanel.classList.remove("hidden");
 
       document.querySelectorAll(".tool-card").forEach(btn => {
-        btn.classList.remove("active", "border-2", "border-orange-400", "border-blue-500", "bg-white");
+        btn.classList.remove("active", "border-2", "border-blue-500", "bg-white");
         btn.classList.add("border", "border-slate-200", "bg-slate-50/70");
       });
 
@@ -861,6 +1033,10 @@
       const url = document.getElementById("slot1UrlInput").value.trim();
       if (!url) return alert("연결할 URL을 먼저 입력해 주세요.");
       window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function saveHiggsfieldEngine() {
+      localStorage.setItem("cp_hf_engine", document.getElementById("higgsfieldEngineSelect").value);
     }
 
     // =========================================================================
@@ -947,7 +1123,7 @@
     }
 
     // =========================================================================
-    // 6. Gemini API 공통 호출 함수
+    // 6. Gemini API 공통 호출 함수 (gemini-3.5-flash-lite 기본 적용)
     // =========================================================================
     async function callGemini(promptText, targetTextareaId) {
       const apiKey = localStorage.getItem("cp_gemini_key");
@@ -955,8 +1131,14 @@
         openApiModal();
         throw new Error("API 키가 등록되지 않았습니다.");
       }
-      const model = document.getElementById("geminiModelSelect").value || "gemini-2.5-flash";
-      const outEl = document.getElementById(targetTextareaId);
+      let model = document.getElementById("geminiModelSelect").value || "gemini-3.5-flash-lite";
+      if (model === "gemini-2.5-flash") {
+        model = "gemini-3.5-flash-lite";
+        document.getElementById("geminiModelSelect").value = model;
+        saveModelPreference();
+      }
+
+      const outEl = targetTextareaId ? document.getElementById(targetTextareaId) : null;
       if (outEl) outEl.value = "⏳ AI가 정밀 분석 및 생성 중입니다. 잠시만 기다려 주세요...";
 
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
@@ -995,11 +1177,14 @@
         msgEl.className = "text-xs mt-1 text-rose-600 font-semibold";
         return;
       }
-      if (url.includes("link.coupang.com") || url.includes("coupang.com")) {
-        msgEl.textContent = "✅ 유효한 쿠팡 링크 형식입니다. 게시 시 대가성 문구(수수료 안내)를 반드시 함께 표기하세요.";
+      if (url.includes("link.coupang.com")) {
+        msgEl.textContent = "✅ 정식 쿠팡 파트너스 단축 링크(link.coupang.com)입니다. 게시 시 대가성 문구를 함께 표기하세요.";
         msgEl.className = "text-xs mt-1 text-emerald-700 font-semibold";
+      } else if (url.includes("coupang.com")) {
+        msgEl.textContent = "ℹ️ 일반 쿠팡 상품 페이지 URL입니다. 수익 정산을 위해 쿠팡 파트너스 사이트에서 단축 링크(link.coupang.com)로 변환해 사용하세요.";
+        msgEl.className = "text-xs mt-1 text-blue-700 font-semibold";
       } else {
-        msgEl.textContent = "⚠️ 쿠팡 파트너스 단축 링크(link.coupang.com)가 아닌 것 같습니다. 주소를 다시 확인하세요.";
+        msgEl.textContent = "⚠️ 쿠팡 도메인이 아닙니다. 주소를 다시 확인하세요.";
         msgEl.className = "text-xs mt-1 text-amber-700 font-semibold";
       }
     }
@@ -1193,52 +1378,83 @@ ${base}
       document.getElementById("dramaStageStatus").textContent = `✅ ${step}단계 완료! 내용을 확인·수정한 뒤 다음 단계 버튼을 누르세요.`;
     }
 
-    // [5] 유튜브 채널·링크 정밀 분석기
-    function extractYoutubeId(input) {
-      const reg = /(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
-      const match = input.match(reg);
-      return match ? match[1] : null;
+    // [5] 유튜브 채널·링크 정밀 분석기 (채널 @핸들 및 영상 URL 파싱 강화)
+    function parseYoutubeTarget(input) {
+      const trimmed = input.trim();
+      const videoReg = /(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+      const vMatch = trimmed.match(videoReg);
+      if (vMatch) return { type: "video", id: vMatch[1], url: `https://www.youtube.com/watch?v=${vMatch[1]}` };
+
+      const handleReg = /youtube\.com\/@([a-zA-Z0-9_.-]+)/;
+      const hMatch = trimmed.match(handleReg);
+      if (hMatch) return { type: "handle", handle: "@" + hMatch[1], url: `https://www.youtube.com/@${hMatch[1]}` };
+
+      if (trimmed.startsWith("@")) {
+        return { type: "handle", handle: trimmed, url: `https://www.youtube.com/${trimmed}` };
+      }
+
+      return { type: "query", query: trimmed, url: `https://www.youtube.com/results?search_query=${encodeURIComponent(trimmed)}` };
+    }
+
+    function openYoutubeChannelDirect() {
+      const target = document.getElementById("ytTargetInput").value.trim();
+      if (!target) return alert("채널명 또는 유튜브 링크를 먼저 입력해 주세요.");
+      const parsed = parseYoutubeTarget(target);
+      window.open(parsed.url, "_blank", "noopener,noreferrer");
     }
 
     async function runYoutubeAnalysis() {
       const target = document.getElementById("ytTargetInput").value.trim();
       const focus = document.getElementById("ytFocusSelect").value;
       const extra = document.getElementById("ytExtraContext").value.trim();
-      if (!target) return alert("유튜브 채널명 또는 영상 URL을 입력해 주세요.");
+      if (!target) return alert("유튜브 채널명, @핸들 또는 영상 URL을 입력해 주세요.");
 
+      const parsed = parseYoutubeTarget(target);
       const ytKey = localStorage.getItem("cp_yt_key");
-      const videoId = extractYoutubeId(target);
       let fetchedMeta = "";
 
-      if (ytKey && videoId) {
+      if (ytKey) {
         try {
-          const ytRes = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id=${videoId}&key=${encodeURIComponent(ytKey)}`);
-          const ytData = await ytRes.json();
-          const item = ytData?.items?.[0];
-          if (item) {
-            fetchedMeta = `\n[YouTube API 실제 조회 데이터]
+          if (parsed.type === "video") {
+            const ytRes = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id=${parsed.id}&key=${encodeURIComponent(ytKey)}`);
+            const ytData = await ytRes.json();
+            const item = ytData?.items?.[0];
+            if (item) {
+              fetchedMeta = `\n[YouTube API 실제 영상 데이터]
 - 영상 제목: ${item.snippet.title}
 - 채널명: ${item.snippet.channelTitle}
 - 게시일: ${item.snippet.publishedAt}
 - 조회수: ${Number(item.statistics.viewCount || 0).toLocaleString()}회 / 좋아요: ${Number(item.statistics.likeCount || 0).toLocaleString()}개
 - 태그: ${(item.snippet.tags || []).slice(0, 15).join(", ")}
 - 설명 요약: ${(item.snippet.description || "").slice(0, 500)}`;
+            }
+          } else if (parsed.type === "handle") {
+            const chRes = await fetch(`https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&forHandle=${encodeURIComponent(parsed.handle)}&key=${encodeURIComponent(ytKey)}`);
+            const chData = await chRes.json();
+            const ch = chData?.items?.[0];
+            if (ch) {
+              fetchedMeta = `\n[YouTube API 실제 채널 데이터]
+- 채널명: ${ch.snippet.title} (${parsed.handle})
+- 구독자 수: ${Number(ch.statistics.subscriberCount || 0).toLocaleString()}명
+- 총 조회수: ${Number(ch.statistics.viewCount || 0).toLocaleString()}회 / 총 영상 수: ${ch.statistics.videoCount}개
+- 채널 설명: ${(ch.snippet.description || "").slice(0, 500)}`;
+            }
           }
         } catch (e) {
-          console.warn("YouTube API fallback to Gemini:", e);
+          console.warn("YouTube Data API fallback:", e);
         }
       }
 
       const prompt = `당신은 유튜브 알고리즘 및 콘텐츠 전략 수석 애널리스트입니다.
-사용자가 입력한 채널명 또는 영상 링크를 바탕으로, 크리에이터가 즉시 벤치마킹해 수익화할 수 있도록 극도로 디테일한 심층 분석 리포트를 작성하세요.
+사용자가 입력한 채널명(@핸들 포함) 또는 영상 링크를 바탕으로, 크리에이터가 즉시 벤치마킹해 수익화할 수 있도록 극도로 디테일한 심층 분석 리포트를 작성하세요.
 
-- 분석 대상(채널명/URL): ${target}
+- 입력 대상: ${target} (파싱 유형: ${parsed.type}, 바로가기: ${parsed.url})
 - 분석 초점: ${focus}
 - 사용자 추가 메모: ${extra || "없음"}
 ${fetchedMeta}
 
 [필수 7대 정밀 분석 항목]
-1. 채널/영상 정체성 및 핵심 포지셔닝 (경쟁 채널 대비 차별화 지점)
+1. 채널/영상 정체성 및 핵심 포지셔닝 (경쟁 채널 대비 차별화 지점과 콘셉트 한 줄 정의)
 2. 핵심 시청자 페르소나 & 시청 동기 (연령·성별·결핍·클릭을 유발하는 심리)
 3. 초반 0~3초 후킹(Hooking) 메커니즘 해부 (시각적 충격, 질문 던지기, 결말 선공개 등 구체적 기법)
 4. 썸네일 & 제목 클릭률(CTR) 공식 (단어 배치 패턴, 대비 구조, 숫자/감정 키워드 활용법)
@@ -1278,10 +1494,21 @@ ${fetchedMeta}
       document.getElementById("timeFast").textContent = `${(noSpace / 6.5).toFixed(1)}초`;
     }
 
-    // [8] 크레딧 & 완료율 계산기
+    // [8] 크레딧 & 완료율 계산기 (전체 엔진 + 직접입력 연동)
+    function handleEngineSelectChange() {
+      const sel = document.getElementById("engineCreditCost");
+      const costInput = document.getElementById("customCostInput");
+      if (sel.value !== "custom") {
+        costInput.value = sel.value;
+      } else {
+        costInput.focus();
+      }
+      calculateCredits();
+    }
+
     function calculateCredits() {
       const total = Number(document.getElementById("totalCredits").value) || 0;
-      const cost = Number(document.getElementById("engineCreditCost").value) || 15;
+      const cost = Number(document.getElementById("customCostInput").value) || 1;
       const target = Number(document.getElementById("targetCuts").value) || 1;
       const done = Number(document.getElementById("doneCuts").value) || 0;
 
@@ -1293,15 +1520,6 @@ ${fetchedMeta}
       document.getElementById("maxPossibleCuts").textContent = `${maxCuts}컷 (약 ${maxCuts * 5}초)`;
       document.getElementById("neededCredits").textContent = `${needed.toLocaleString()} (${diff >= 0 ? "여유 " + diff.toLocaleString() : "부족 " + Math.abs(diff).toLocaleString()})`;
       document.getElementById("completionRateText").textContent = `${pct}%`;
-    }
-
-    // [9] 환율 계산기
-    function calculateExchange() {
-      const amt = Number(document.getElementById("fxAmount").value) || 0;
-      const cur = document.getElementById("fxCurrency").value;
-      const rate = fxRates[cur] || 1430;
-      const krw = Math.round(amt * rate);
-      document.getElementById("fxResultKrw").textContent = `약 ${krw.toLocaleString()}원`;
     }
 
     // =========================================================================
@@ -1331,15 +1549,24 @@ ${fetchedMeta}
       renderQuickLinks();
       updateClock();
       setInterval(updateClock, 15000);
+      fetchLiveNews();
       fetchLiveRatesAndWeather();
       refreshApiStatus();
       updateUsageDisplay();
       loadEmptySlot1();
       renderSavedPrompts();
       calculateCredits();
-      calculateExchange();
+
       const savedModel = localStorage.getItem("cp_gemini_model");
-      if (savedModel) document.getElementById("geminiModelSelect").value = savedModel;
+      if (savedModel && savedModel !== "gemini-2.5-flash") {
+        document.getElementById("geminiModelSelect").value = savedModel;
+      } else {
+        document.getElementById("geminiModelSelect").value = "gemini-3.5-flash-lite";
+        saveModelPreference();
+      }
+
+      const savedHf = localStorage.getItem("cp_hf_engine");
+      if (savedHf) document.getElementById("higgsfieldEngineSelect").value = savedHf;
     });
   </script>
 </body>
