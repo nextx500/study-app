@@ -1,72 +1,377 @@
-<script>
-    const QUICK_LINKS = [
-      [
-        { name: "카카오톡", icon: "💬", url: "https://accounts.kakao.com/" },
-        { name: "네이버", icon: "🟢", url: "https://www.naver.com/" },
-        { name: "유튜브", icon: "▶️", url: "https://www.youtube.com/" },
-        { name: "틱톡", icon: "🎵", url: "https://www.tiktok.com/" },
-        { name: "네이버지도", icon: "🗺️", url: "https://map.naver.com/" },
-        { name: "일정보기", icon: "📅", url: "https://calendar.google.com/" }
-      ],
-      [
-        { name: "힉스필드", icon: "🎞️", url: "https://higgsfield.ai/" },
-        { name: "Suno AI", icon: "🎧", url: "https://suno.com/" },
-        { name: "파트너스", icon: "🛒", url: "https://partners.coupang.com/" },
-        { name: "인스타", icon: "📸", url: "https://www.instagram.com/" },
-        { name: "드라이브", icon: "☁️", url: "https://drive.google.com/" },
-        { name: "캡컷", icon: "✂️", url: "https://www.capcut.com/" }
-      ]
-    ];
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>쿠팡 파트너스 & 숏츠 드라마 올인원 작업실</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; background: #f1f5f9; color: #0f172a; }
+    .tool-card.active { border-color: #2563eb; background: #eff6ff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.14); }
+    .step-btn.active-step { background: #1e293b; color: #ffffff; border-color: #1e293b; }
+    .cat-pill.active-pill { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+    .news-read-item { background: #f8fafc; color: #94a3b8; border-color: #e2e8f0; }
+    textarea { resize: vertical; }
+  </style>
+</head>
+<body class="min-h-screen pb-20">
 
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button onclick="goHomeView()" class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 hover:text-blue-600 transition text-left">
+          🚀 AI 크리에이터 · 커머스 통합 작업실
+        </button>
+        <span id="apiStatusBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700">Gemini API 미등록</span>
+        <button onclick="openApiModal()" class="text-xs font-semibold text-blue-600 hover:underline">API 키 설정 & 초보자 설명서</button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="https://chatgpt.com/#settings/Billing" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-emerald-200 bg-emerald-50/80 hover:bg-emerald-100 text-xs font-extrabold text-emerald-950 transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zm3.6 13.9a2.4 2.4 0 0 1-3.3.9l-2.1-1.2-2.1 1.2a2.4 2.4 0 0 1-3.3-.9 2.39 2.39 0 0 1 .9-3.3l2.1-1.2V9a2.4 2.4 0 0 1 4.8 0v2.4l2.1 1.2a2.39 2.39 0 0 1 .9 3.3z"/></svg>
+          <span>ChatGPT 한도 ↗</span>
+        </a>
+        <a href="https://aistudio.google.com/app/plan_information" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-blue-200 bg-blue-50/80 hover:bg-blue-100 text-xs font-extrabold text-blue-950 transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+          <span>Gemini 한도 ↗</span>
+        </a>
+        <a href="https://claude.ai/settings/billing" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-200 bg-amber-50/80 hover:bg-amber-100 text-xs font-extrabold text-amber-950 transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 6.5v11M6.5 12h11M8.1 8.1l7.8 7.8M15.9 8.1l-7.8 7.8"/></svg>
+          <span>Claude 한도 ↗</span>
+        </a>
+        <label for="geminiModelSelect" class="text-xs font-bold text-slate-600 ml-1">모델:</label>
+        <select id="geminiModelSelect" onchange="saveModelPreference()" class="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-800">
+          <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite</option>
+          <option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
+          <option value="gemini-4-hydrogen">Gemini 4 Hydrogen</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="bg-slate-50/90 border-t border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="font-bold text-slate-700">📊 오늘 API 사용량:</span>
+          <span>호출 <strong id="usageCountText" class="text-blue-700">0회</strong></span>
+          <span>출력 <strong id="usageCharsText" class="text-slate-800">0자</strong></span>
+          <span>추정 <strong id="usageTokensText" class="text-slate-600">약 0 tokens</strong></span>
+          <div class="w-28 h-2 bg-slate-200 rounded-full overflow-hidden"><div id="usageBar" class="h-full bg-blue-600 transition-all" style="width:0%"></div></div>
+        </div>
+        <button onclick="resetUsageStats()" class="text-[11px] text-slate-500 hover:text-rose-600 underline">오늘 카운트 초기화</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 pt-4 space-y-4">
+    <section class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="liveClock" class="font-extrabold text-slate-900 bg-slate-100 px-2.5 py-1 rounded-lg">한국 00:00</span>
+          <span id="quickRateBadge" class="font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">USD/KRW 1,430원</span>
+          <span id="weatherBrief" class="font-semibold text-sky-800 bg-sky-50 px-2.5 py-1 rounded-lg">서울 날씨 확인중</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <input id="memoLimitGpt" oninput="saveAiLimitMemos()" placeholder="GPT 잔여량 메모" class="w-28 rounded-lg border border-slate-200 px-2 py-1 text-[11px]" />
+          <input id="memoLimitGemini" oninput="saveAiLimitMemos()" placeholder="Gemini 잔여량 메모" class="w-28 rounded-lg border border-slate-200 px-2 py-1 text-[11px]" />
+          <input id="memoLimitClaude" oninput="saveAiLimitMemos()" placeholder="Claude 잔여량 메모" class="w-28 rounded-lg border border-slate-200 px-2 py-1 text-[11px]" />
+        </div>
+      </div>
+      <div id="quickLinksContainer" class="space-y-1.5"></div>
+    </section>
+
+    <section class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2">
+      <button id="btn-coupang_check" onclick="selectTool('coupang_check')" class="tool-card active p-2.5 rounded-xl border-2 border-blue-500 bg-white text-left transition"><div class="text-base">🛒</div><div class="text-xs font-extrabold text-slate-900 mt-0.5">쿠팡 링크검수</div></button>
+      <button id="btn-coupang_5ch" onclick="selectTool('coupang_5ch')" class="tool-card p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-left transition"><div class="text-base">📣</div><div class="text-xs font-extrabold text-slate-900 mt-0.5">5채널 자동원고</div></button>
+      <button id="btn-shorts_drama" onclick="selectTool('shorts_drama')" class="tool-card p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-left transition"><div class="text-base">🎬</div><div class="text-xs font-extrabold text-slate-900 mt-0.5">숏츠 드라마</div></button>
+      <button id="btn-yt_analyzer" onclick="selectTool('yt_analyzer')" class="tool-card p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-left transition"><div class="text-base">📊</div><div class="text-xs font-extrabold text-slate-900 mt-0.5">유튜브 분석</div></button>
+      <button id="btn-suno_lyrics" onclick="selectTool('suno_lyrics')" class="tool-card p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-left transition"><div class="text-base">🎵</div><div class="text-xs font-extrabold text-slate-900 mt-0.5">Suno 가사·태그</div></button>
+      <button id="btn-script_calc" onclick="selectTool('script_calc')" class="tool-card p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-left transition"><div class="text-base">⏱️</div><div class="text-xs font-extrabold text-slate-900 mt-0.5">대본시간 계산</div></button>
+      <button id="btn-credit_calc" onclick="selectTool('credit_calc')" class="tool-card p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-left transition"><div class="text-base">🧮</div><div class="text-xs font-extrabold text-slate-900 mt-0.5">크레딧·완료율</div></button>
+      <button id="btn-exchange_calc" onclick="selectTool('exchange_calc')" class="tool-card p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-left transition"><div class="text-base">💱</div><div class="text-xs font-extrabold text-slate-900 mt-0.5">환율 계산기</div></button>
+      <button id="btn-custom_slot" onclick="selectTool('custom_slot')" class="tool-card p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-left transition"><div class="text-base">⚙️</div><div id="emptySlot1Title" class="text-xs font-extrabold text-slate-500 mt-0.5 truncate">예비 링크버튼</div></button>
+    </section>
+
+    <section id="workspaceContainer" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
+      <div id="panel-coupang_check" class="tool-panel space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div><h3 class="text-lg font-extrabold text-slate-900">🛒 쿠팡 파트너스 링크 검수 & AI 후킹 카피 생성</h3><p class="text-xs text-slate-500">링크 점검 및 구매 전환 카피 생성</p></div>
+          <div class="flex gap-2">
+            <button onclick="refreshDailyCoupangPicks(true)" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-orange-50 text-orange-800 border border-orange-200">🔄 오늘 추천 갱신</button>
+            <button onclick="sendTo5Channels()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-blue-600 text-white">📣 5채널 원고로 보내기 →</button>
+          </div>
+        </div>
+        <div class="bg-orange-50/70 border border-orange-200 rounded-xl p-3 space-y-2">
+          <div id="dailyCoupangDateBadge" class="text-xs font-extrabold text-orange-900">📌 오늘의 추천 아이템</div>
+          <div id="dailyCoupangPicksList" class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-5">
+            <label class="block text-xs font-bold text-slate-700 mb-1">쿠팡 상품 링크 (link.coupang.com)</label>
+            <div class="flex gap-1.5">
+              <input id="cpProductUrl" type="text" placeholder="https://link.coupang.com/..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              <button onclick="validateCoupangLink()" class="px-3 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold shrink-0">검수</button>
+            </div>
+            <p id="cpLinkCheckMsg" class="text-xs mt-1 text-slate-500">링크를 입력하고 검수를 누르세요.</p>
+          </div>
+          <div class="md:col-span-4"><label class="block text-xs font-bold text-slate-700 mb-1">상품명 / 키워드</label><input id="cpProductName" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+          <div class="md:col-span-3 flex items-end"><button onclick="runCoupangAudit()" class="w-full py-2.5 px-4 rounded-xl bg-orange-600 text-white font-bold text-sm">✨ 후킹 카피 생성</button></div>
+          <div class="md:col-span-12"><input id="cpProductMemo" type="text" placeholder="추가 메모 (선택)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+        </div>
+        <div><div class="flex justify-between mb-1"><span class="text-xs font-bold">결과</span><button onclick="copyText('cpAuditOutput')" class="text-xs font-bold text-blue-600">📋 복사</button></div><textarea id="cpAuditOutput" rows="9" readonly class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm"></textarea></div>
+      </div>
+
+      <div id="panel-coupang_5ch" class="tool-panel hidden space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3"><h3 class="text-lg font-extrabold">📣 5채널 자동 원고 변환</h3><button onclick="goHomeView()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100">🏠 홈으로</button></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <input id="ch5Product" type="text" placeholder="상품명" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="generateChannelContent('blog')" class="py-2 px-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">🟢 블로그·티스토리</button>
+            <button onclick="generateChannelContent('insta')" class="py-2 px-2 rounded-xl bg-purple-600 text-white text-xs font-bold">🟣 인스타 카드뉴스</button>
+            <button onclick="generateChannelContent('shorts')" class="py-2 px-2 rounded-xl bg-rose-600 text-white text-xs font-bold">🔴 틱톡·쇼츠 대본</button>
+          </div>
+          <textarea id="ch5Details" rows="2" placeholder="링크 및 특징" class="md:col-span-2 rounded-xl border border-slate-300 p-2.5 text-sm"></textarea>
+        </div>
+        <div><div class="flex justify-between mb-1"><span class="text-xs font-bold">원고 결과</span><button onclick="copyText('ch5Output')" class="text-xs font-bold text-blue-600">📋 복사</button></div><textarea id="ch5Output" rows="10" readonly class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm"></textarea></div>
+      </div>
+
+      <div id="panel-shorts_drama" class="tool-panel hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div><h3 class="text-lg font-extrabold">🎬 AI 숏츠 드라마 단계별 기획 & 1회차 디테일 콘티</h3><p class="text-xs text-slate-500">1단계 시놉시스 → 2단계 초안 → 3단계 심화 → 4단계 회차별 콘티(1회차씩 디테일 컷) → 5단계 완성단계</p></div>
+          <div class="flex items-center gap-2">
+            <span id="selectedDramaSpecBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800">총 24부작 · 1분 15초</span>
+            <button onclick="resetDramaPipeline()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200">초기화</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div><label class="block text-[11px] font-bold text-slate-600 mb-1">1~50부작</label><select id="dramaEpisodes1to50" onchange="handleEpisodeRangeSelect('1to50')" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-bold bg-white"></select></div>
+          <div><label class="block text-[11px] font-bold text-slate-600 mb-1">51~100부작</label><select id="dramaEpisodes51to100" onchange="handleEpisodeRangeSelect('51to100')" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-bold bg-white"><option value="">51~100부작 선택</option></select></div>
+          <div><label class="block text-[11px] font-bold text-slate-600 mb-1">회당 길이</label><select id="dramaDurationSelect" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-bold bg-white"><option value="1분">1분</option><option value="1분 15초" selected>1분 15초</option><option value="1분 30초">1분 30초</option></select></div>
+          <div><label class="block text-[11px] font-bold text-slate-600 mb-1">장르</label><select id="dramaGenreSelect" onchange="syncGenreInput()" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-bold bg-white"><option value="미스터리 스릴러 반전극">미스터리 스릴러 반전극</option><option value="재벌가 복수 치정극">재벌가 복수 치정극</option><option value="타임루프 SF 서스펜스">타임루프 SF 서스펜스</option><option value="역사 실화 감동 시대극">역사 실화 감동 시대극</option></select></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          <input id="dramaGenreCustom" type="text" value="미스터리 스릴러 반전극" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+          <input id="dramaConcept" type="text" placeholder="핵심 스토리 아이디어 입력" class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          <button id="dramaStepBtn1" onclick="runDramaStep(1)" class="step-btn py-2.5 px-3 rounded-xl border border-slate-300 bg-white text-xs font-extrabold">1단계. 시놉시스</button>
+          <button id="dramaStepBtn2" onclick="runDramaStep(2)" class="step-btn py-2.5 px-3 rounded-xl border border-slate-300 bg-white text-xs font-extrabold">2단계. 초안</button>
+          <button id="dramaStepBtn3" onclick="runDramaStep(3)" class="step-btn py-2.5 px-3 rounded-xl border border-slate-300 bg-white text-xs font-extrabold">3단계. 더 깊이 들어가기</button>
+          <button id="dramaStepBtn4" onclick="unlockAndScrollConti()" class="step-btn py-2.5 px-3 rounded-xl border-2 border-indigo-400 bg-indigo-50 text-indigo-900 text-xs font-extrabold">4단계. 회차별 콘티</button>
+          <button id="dramaStepBtn5" onclick="runDramaStep(5)" class="step-btn py-2.5 px-3 rounded-xl border border-slate-300 bg-white text-xs font-extrabold">5단계. 완성단계</button>
+        </div>
+
+        <div id="dramaStageStatus" class="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1.5 rounded-lg">1단계 [시놉시스]부터 차례로 진행하세요.</div>
+        <div><div class="flex justify-between mb-1"><span class="text-xs font-bold">누적 기획안 · 대본</span><button onclick="copyText('dramaOutput')" class="text-xs font-bold text-blue-600">📋 복사</button></div><textarea id="dramaOutput" rows="9" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm"></textarea></div>
+
+        <div id="episodeContiSection" class="bg-indigo-50/60 border-2 border-indigo-200 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-sm font-extrabold text-indigo-950">◆ 4단계. 회차별 디테일 장면 콘티 & 움직임 (1회차씩 생성)</span>
+            <span id="contiLockBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">🔒 3단계 후 활성화</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="contiSingleEpSelect" class="rounded-xl border border-indigo-300 bg-white px-3 py-2 text-xs font-extrabold"></select>
+            <button onclick="generateSingleEpisodeConti()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">🎬 선택한 1회차 디테일 콘티 생성</button>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-indigo-100 rounded-xl px-3 py-2">
+            <div class="flex items-center gap-1.5">
+              <select id="episodeSelector" onchange="renderSelectedEpisodeConti()" class="rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-bold"><option value="">생성된 회차 없음</option></select>
+              <button onclick="stepEpisodeSelector(-1)" class="px-2 py-1 rounded bg-slate-100 text-xs font-bold">◀ 이전화</button>
+              <button onclick="stepEpisodeSelector(1)" class="px-2 py-1 rounded bg-slate-100 text-xs font-bold">다음화 ▶</button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="copyText('episodeContiViewer')" class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-bold">📋 복사</button>
+              <a href="https://higgsfield.ai/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-indigo-900 text-white text-xs font-bold">힉스필드 ↗</a>
+              <a href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold">Flow ↗</a>
+            </div>
+          </div>
+          <textarea id="episodeContiViewer" rows="12" readonly class="w-full rounded-xl border border-indigo-200 bg-white p-3.5 text-sm"></textarea>
+        </div>
+      </div>
+
+      <div id="panel-yt_analyzer" class="tool-panel hidden space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3"><h3 class="text-lg font-extrabold">📊 유튜브 분석</h3><button onclick="openYoutubeChannelDirect()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-red-50 text-red-700 border border-red-200">▶️ 열기 ↗</button></div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <input id="ytTargetInput" type="text" placeholder="채널명 또는 URL" class="md:col-span-6 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          <select id="ytFocusSelect" class="md:col-span-4 rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"><option value="all">종합 정밀 분석</option><option value="shorts">숏폼 연출 분석</option><option value="commerce">리뷰 전환 분석</option></select>
+          <button onclick="runYoutubeAnalysis()" class="md:col-span-2 py-2 px-4 rounded-xl bg-red-600 text-white font-bold text-sm">🔍 분석</button>
+          <textarea id="ytExtraContext" rows="2" placeholder="메모 (선택)" class="md:col-span-12 rounded-xl border border-slate-300 p-2.5 text-sm"></textarea>
+        </div>
+        <textarea id="ytAnalysisOutput" rows="10" readonly class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm"></textarea>
+      </div>
+
+      <div id="panel-suno_lyrics" class="tool-panel hidden space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3"><h3 class="text-lg font-extrabold">🎵 Suno 가사 & 태그</h3><button onclick="copyAndOpen('sunoOutput', 'https://suno.com/create')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-purple-600 text-white">🎧 복사 후 Suno 열기 ↗</button></div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <input id="sunoTopic" type="text" placeholder="주제" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          <input id="sunoGenre" type="text" value="K-Ballad, Emotional Female Vocal, Piano & Strings" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          <button onclick="runSunoGenerator()" class="py-2 px-4 rounded-xl bg-purple-600 text-white font-bold text-sm">🎶 생성</button>
+        </div>
+        <textarea id="sunoOutput" rows="10" readonly class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm"></textarea>
+      </div>
+
+      <div id="panel-script_calc" class="tool-panel hidden space-y-4">
+        <h3 class="text-lg font-extrabold border-b border-slate-100 pb-3">⏱️ 대본 예상시간 & 글자수 계산기</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-cyan-50 border border-cyan-200 rounded-xl p-3"><div class="text-xs font-bold text-cyan-800">표준 (5.5자/초)</div><div id="timeNormal" class="text-2xl font-extrabold mt-0.5">0.0초</div></div>
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-3"><div class="text-xs font-bold text-blue-800">빠름 (6.5자/초)</div><div id="timeFast" class="text-2xl font-extrabold mt-0.5">0.0초</div></div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><div class="text-xs font-bold text-slate-600">공백 포함</div><div id="charWithSpace" class="text-2xl font-extrabold mt-0.5">0자</div></div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><div class="text-xs font-bold text-slate-600">공백 제외</div><div id="charNoSpace" class="text-2xl font-extrabold mt-0.5">0자</div></div>
+        </div>
+        <textarea id="scriptCalcInput" oninput="calculateScriptMetrics()" rows="8" class="w-full rounded-xl border border-slate-300 p-3.5 text-sm"></textarea>
+      </div>
+
+      <div id="panel-credit_calc" class="tool-panel hidden space-y-4">
+        <h3 class="text-lg font-extrabold border-b border-slate-100 pb-3">🧮 크레딧 & 시·분·초·완료율 계산기</h3>
+        <div class="grid grid-cols-4 gap-2 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+          <div><label class="text-[11px] font-bold">시</label><input id="inputHours" type="number" value="0" min="0" oninput="calculateFromTimeInputs()" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-sm font-bold" /></div>
+          <div><label class="text-[11px] font-bold">분</label><input id="inputMinutes" type="number" value="1" min="0" oninput="calculateFromTimeInputs()" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-sm font-bold" /></div>
+          <div><label class="text-[11px] font-bold">초</label><input id="inputSeconds" type="number" value="40" min="0" oninput="calculateFromTimeInputs()" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-sm font-bold" /></div>
+          <div><label class="text-[11px] font-bold">1컷(초)</label><input id="secPerCutInput" type="number" value="5" min="1" oninput="calculateFromTimeInputs()" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-sm font-bold" /></div>
+          <div id="timeToCutSummary" class="col-span-4 text-xs font-bold text-indigo-700 pt-1">총 100초 → 약 20컷 필요</div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div><label class="text-xs font-bold">보유 크레딧</label><input id="totalCredits" type="number" value="1000" oninput="calculateCredits()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold" /></div>
+          <div><label class="text-xs font-bold">엔진</label><select id="engineCreditCost" onchange="handleEngineSelectChange()" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-bold bg-white"><option value="15">Seedance 2.5 (15)</option><option value="20">MAGI-2 (20)</option><option value="25">Wan 2.5 Speak (25)</option><option value="25">Kling 1.6 Pro (25)</option><option value="30">Kling 2.1 (30)</option><option value="40">Veo 3 (40)</option><option value="custom">직접 입력</option></select></div>
+          <div><label class="text-xs font-bold">1회 크레딧</label><input id="customCostInput" type="number" value="15" oninput="calculateCredits()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold" /></div>
+          <div><label class="text-xs font-bold">목표 / 완료 컷</label><div class="flex gap-1"><input id="targetCuts" type="number" value="20" oninput="calculateCredits()" class="w-1/2 rounded-xl border border-slate-300 px-2 py-2 text-sm text-center font-bold" /><input id="doneCuts" type="number" value="6" oninput="calculateCredits()" class="w-1/2 rounded-xl border border-slate-300 px-2 py-2 text-sm text-center font-bold text-blue-600" /></div></div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div><div class="text-xs text-emerald-800 font-bold">최대 제작</div><div id="maxPossibleCuts" class="text-xl font-extrabold">66컷 (5분 30초)</div></div>
+          <div><div class="text-xs text-emerald-800 font-bold">필요 크레딧</div><div id="neededCredits" class="text-xl font-extrabold">300 (여유 700)</div></div>
+          <div><div class="text-xs text-emerald-800 font-bold">완료율</div><div id="completionRateText" class="text-xl font-extrabold text-blue-700">30.0%</div></div>
+        </div>
+      </div>
+
+      <div id="panel-exchange_calc" class="tool-panel hidden space-y-4">
+        <div class="border-b border-slate-100 pb-3 flex flex-wrap items-center justify-between gap-2">
+          <div><h3 class="text-lg font-extrabold">💱 실시간 다국가 환율 계산기 & 세계 표준시간·시차</h3><p class="text-xs text-slate-500">국가 칸 입력 시 동시 환산 및 현지 시각·표준시(UTC)·한국 시차 표시</p></div>
+          <div class="flex items-center gap-2">
+            <span id="rateUpdatedLabel" class="text-xs text-emerald-700 font-bold bg-emerald-50 px-2.5 py-1 rounded-lg">실시간 환율 반영됨</span>
+            <button onclick="resetFxInputs()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">초기화</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="fxGridContainer"></div>
+        <div class="bg-slate-900 text-white rounded-2xl p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-2">
+            <span class="text-xs font-extrabold text-amber-300">🌐 세계 표준시간 (UTC / GMT) 및 한국(KST, UTC+9) 기준 시차 요약</span>
+            <span id="utcLiveClockText" class="text-xs font-mono font-bold text-emerald-300">UTC 00:00:00</span>
+          </div>
+          <div id="worldTimeSummaryGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs"></div>
+        </div>
+      </div>
+
+      <div id="panel-custom_slot" class="tool-panel hidden space-y-3">
+        <h3 class="text-lg font-extrabold">⚙️ 예비 바로가기 버튼 설정</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <input id="slot1NameInput" type="text" placeholder="버튼 이름" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          <input id="slot1UrlInput" type="text" placeholder="https://..." class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          <div class="flex gap-2"><button onclick="saveEmptySlot1()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">저장</button><button onclick="openEmptySlot1Url()" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">열기 ↗</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+        <h2 class="text-sm sm:text-base font-extrabold">🗂️ 자료 모아놓기 <span id="archiveCountBadge" class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full ml-1">0 / 250개</span></h2>
+        <div class="flex items-center gap-2">
+          <button onclick="copyText('archiveNotesBox')" class="text-xs font-bold text-blue-600">📋 전체 복사</button>
+          <button onclick="downloadTextFile('archiveNotesBox', 'study_app_250_materials.txt')" class="text-xs font-bold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">💾 TXT 저장</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+        <input id="archiveTitleInput" type="text" placeholder="제목 / 태그" class="sm:col-span-4 rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
+        <input id="archiveLinkInput" type="text" placeholder="링크 또는 메모" class="sm:col-span-6 rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
+        <button onclick="appendArchiveItem()" class="sm:col-span-2 py-2 px-3 rounded-xl bg-slate-900 text-white text-xs font-bold">+ 자료 추가</button>
+      </div>
+      <textarea id="archiveNotesBox" oninput="saveArchiveFromTextarea()" rows="5" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs sm:text-sm"></textarea>
+    </section>
+
+    <section id="bottomZone" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-xs font-extrabold">📰 오늘의 뉴스</span><span id="newsTotalCountBadge" class="text-xs font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-full">보유 0개</span></div>
+            <div class="flex items-center gap-2"><button onclick="fetchLiveNews()" class="text-xs font-semibold text-blue-600">새로고침</button><button onclick="generateAiBriefing('news')" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700">AI 기사 추가</button></div>
+          </div>
+          <div id="newsCategoryBar" class="flex flex-wrap gap-1.5"></div>
+          <div id="newsListContainer" class="space-y-1.5 text-xs sm:text-sm min-h-[280px]"></div>
+        </div>
+        <div class="flex items-center justify-between pt-2.5 border-t border-slate-100 text-xs">
+          <button type="button" onclick="changeNewsPage(-1)" class="px-3 py-1.5 rounded-lg bg-slate-100 font-bold">◀ 이전 페이지</button>
+          <span id="newsPageInfo" class="font-extrabold">1 / 1 페이지</span>
+          <button type="button" onclick="changeNewsPage(1)" class="px-3 py-1.5 rounded-lg bg-slate-100 font-bold">다음 페이지 ▶</button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-extrabold">💡 오늘의 상식</span><span id="commonsCountBadge" class="text-xs font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-full">보유 0개</span></div>
+            <button onclick="generateAiBriefing('commons')" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800">AI 상식 3개 추가</button>
+          </div>
+          <div id="visitStampText" class="text-[11px] font-semibold text-slate-500 bg-slate-50 px-2.5 py-1 rounded-md">🕒 접속 기록 확인 중...</div>
+          <div id="commonsCategoryBar" class="flex flex-wrap gap-1.5"></div>
+          <div id="commonsListContainer" class="space-y-2 min-h-[240px]"></div>
+        </div>
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
+            <button type="button" onclick="changeCommonsPage(-1)" class="px-3 py-1.5 rounded-lg bg-amber-50 font-bold text-amber-900">◀ 이전 상식</button>
+            <span id="commonsPageInfo" class="font-extrabold">1 / 1 페이지</span>
+            <button type="button" onclick="changeCommonsPage(1)" class="px-3 py-1.5 rounded-lg bg-amber-50 font-bold text-amber-900">다음 상식 ▶</button>
+          </div>
+          <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-2.5 space-y-1">
+            <div class="text-[11px] font-extrabold text-amber-900">⭐ 즐겨찾기한 상식 목록</div>
+            <div id="bookmarkedCommonsList" class="text-xs text-slate-700 space-y-1 max-h-24 overflow-y-auto"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="fixed right-3 bottom-5 z-40 flex flex-col gap-1.5">
+    <button type="button" onclick="scrollToZone('top')" class="w-10 h-10 rounded-full bg-slate-900/90 text-white text-xs font-extrabold shadow-lg">▲</button>
+    <button type="button" onclick="scrollToZone('middle')" class="w-10 h-10 rounded-full bg-white/95 text-slate-800 border border-slate-300 text-xs font-extrabold shadow-lg">◆</button>
+    <button type="button" onclick="scrollToZone('bottom')" class="w-10 h-10 rounded-full bg-slate-900/90 text-white text-xs font-extrabold shadow-lg">▼</button>
+  </div>
+
+  <div id="apiModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b pb-3"><h3 class="text-base font-extrabold">🔑 API 키 설정</h3><button onclick="closeApiModal()" class="text-slate-400 font-bold">✕</button></div>
+      <p class="text-xs text-slate-600"><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline font-bold">Google AI Studio</a> 키(AIzaSy...)를 저장합니다.</p>
+      <input id="modalGeminiKey" type="password" placeholder="AIzaSy..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+      <div class="flex justify-end gap-2">
+        <button onclick="clearAllKeys()" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold">삭제</button>
+        <button onclick="saveApiKeys()" class="px-5 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">저장하기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUICK_LINKS = [
+      [{ name: "카카오톡", icon: "💬", url: "https://accounts.kakao.com/" }, { name: "네이버", icon: "🟢", url: "https://www.naver.com/" }, { name: "유튜브", icon: "▶️", url: "https://www.youtube.com/" }, { name: "틱톡", icon: "🎵", url: "https://www.tiktok.com/" }, { name: "네이버지도", icon: "🗺️", url: "https://map.naver.com/" }, { name: "일정보기", icon: "📅", url: "https://calendar.google.com/" }],
+      [{ name: "힉스필드", icon: "🎞️", url: "https://higgsfield.ai/" }, { name: "Suno AI", icon: "🎧", url: "https://suno.com/" }, { name: "파트너스", icon: "🛒", url: "https://partners.coupang.com/" }, { name: "인스타", icon: "📸", url: "https://www.instagram.com/" }, { name: "드라이브", icon: "☁️", url: "https://drive.google.com/" }, { name: "캡컷", icon: "✂️", url: "https://www.capcut.com/" }]
+    ];
     const DAILY_COUPANG_PICKS = [
       { title: "겨울 방한·출퇴근 핫팩 대용량 묶음", tag: "시즌 고전환", memo: "지속시간·개당 단가 비교 강조", url: "https://link.coupang.com/" },
       { title: "주방·욕실 수납 정리템 베스트", tag: "생활 필수", memo: "전후 비교 배치 시 클릭률 상승", url: "https://link.coupang.com/" },
       { title: "차량용 고속충전 거치대 추천", tag: "가성비 회전율", memo: "호환 기종·충전 스펙 명확히 기재", url: "https://link.coupang.com/" }
     ];
-
-    const NEWS_CATEGORIES = [
-      "전체", "뜨는뉴스", "경제", "IT·AI", "사회", "정치", "스포츠", "연예", "해외뉴스", "생활·문화", "건강·의학", "과학·우주", "부동산·산업"
-    ];
-
-    const COMMONS_CATEGORIES = [
-      "전체", "영상·연출", "수익·커머스", "AI·프롬프트", "심리·설득", "역사·인문", "건강·생활", "경제·재테크", "과학·자연", "창작·글쓰기"
-    ];
-
+    const NEWS_CATEGORIES = ["전체", "뜨는뉴스", "경제", "IT·AI", "사회", "정치", "스포츠", "연예", "해외뉴스", "생활·문화", "건강·의학", "과학·우주", "부동산·산업"];
+    const COMMONS_CATEGORIES = ["전체", "영상·연출", "수익·커머스", "AI·프롬프트", "심리·설득", "역사·인문", "건강·생활", "경제·재테크", "과학·자연", "창작·글쓰기"];
     let COMMONS_ITEMS = [
-      { id: "c1", cat: "영상·연출", title: "초반 3초 후킹과 완시청률의 관계", body: "첫 3초 안에 상황이나 질문·반전 단서를 던질 때 중도 이탈이 줄어듭니다." },
-      { id: "c2", cat: "영상·연출", title: "회차 끝 5초 클리프행어 설계", body: "각 화 마지막에 새로운 단서나 인물 갈등이 터지도록 구성해야 다음 화 클릭률이 높아집니다." },
-      { id: "c3", cat: "영상·연출", title: "시선 이동을 살리는 컷 전환 리듬", body: "3~5초마다 클로즈업, 바스트샷, 와이드샷을 교차하면 1분 이상 숏폼도 지루하지 않습니다." },
-      { id: "c4", cat: "영상·연출", title: "효과음(SFX)과 정적의 대비 활용법", body: "반전 직전 0.5초간 배경음악을 끄고 짧은 효과음을 넣으면 시청자 몰입도가 급상승합니다." },
-      { id: "c5", cat: "수익·커머스", title: "쿠팡 파트너스 대가성 문구 표기 원칙", body: "링크가 노출되는 모든 게시물에는 수수료 지급 안내 문구를 명확히 표기해야 안전합니다." },
-      { id: "c6", cat: "수익·커머스", title: "구매 전환을 높이는 문제-해결 카피 구조", body: "제품 스펙 나열보다 불편한 상황 공감 → 해결 결과 → 가성비 근거 순으로 적으면 클릭률이 오릅니다." },
-      { id: "c7", cat: "수익·커머스", title: "블로그 체류시간 늘리는 이미지 배치", body: "3~4문단마다 사진이나 비교 요약을 배치하면 스크롤 체류시간이 늘어나 검색 노출에 유리합니다." },
-      { id: "c8", cat: "수익·커머스", title: "고정댓글 클릭 유도 문장 공식", body: "단순 링크만 두기보다 행동 이유를 한 줄 덧붙여 클릭 전환을 높이세요." },
-      { id: "c9", cat: "AI·프롬프트", title: "일관된 캐릭터 유지를 위한 마스터 프롬프트", body: "연령, 헤어스타일, 의상, 조명 톤을 영문 고정 문구로 만들어 매 컷 앞에 붙여넣으세요." },
-      { id: "c10", cat: "AI·프롬프트", title: "카메라 무빙 지시어 핵심 4종", body: "Slow push in, Tracking shot, Handheld close-up, Crane pull back을 정확히 써 보세요." },
-      { id: "c11", cat: "AI·프롬프트", title: "대본·콘티·프롬프트 단계 분리의 장점", body: "시놉시스, 심화 대본, 회차별 콘티를 단계별로 나누면 재생성 비용이 줄어듭니다." },
-      { id: "c12", cat: "AI·프롬프트", title: "Suno AI 곡 구조 메타태그 활용", body: "[Intro], [Verse], [Pre-Chorus], [Chorus], [Bridge], [Outro]로 기승전결을 살리세요." },
-      { id: "c13", cat: "심리·설득", title: "손실 회피 심리와 후킹 제목", body: "이득보다 지금 놓치면 손해 본다는 메시지에 더 강하게 반응하는 심리를 활용하세요." },
-      { id: "c14", cat: "심리·설득", title: "구체적 숫자가 주는 신뢰 효과", body: "15시간 지속, 개당 210원처럼 구체적인 숫자를 쓰면 의심이 줄어듭니다." },
-      { id: "c15", cat: "심리·설득", title: "자이가르닉 효과(미완성 긴장감)", body: "단서나 미스터리를 남기면 다음 화를 끝까지 확인하려는 심리가 작동합니다." },
-      { id: "c16", cat: "심리·설득", title: "사회적 증거와 후기 인용", body: "실제 사용자들이 자주 언급하는 장단점을 함께 정리하면 거부감이 낮아집니다." },
-      { id: "c17", cat: "역사·인문", title: "서대문 형무소 타벽통보법의 원리", body: "독방에 갇힌 독립운동가들이 벽을 두드리는 횟수와 간격으로 소통하던 비밀 암호법입니다." },
-      { id: "c18", cat: "역사·인문", title: "영웅의 여정 스토리 구조", body: "일상 → 사건의 부름 → 시련과 조력자 → 결정적 위기 → 변화의 흐름은 드라마 몰입에 유리합니다." },
-      { id: "c19", cat: "역사·인문", title: "인물 간 충돌과 갈등 설계", body: "장면마다 목표와 방해 요소가 충돌해야 시청자가 화면을 떠나지 않습니다." },
-      { id: "c20", cat: "역사·인문", title: "복선과 회수의 타이밍", body: "초반에 둔 단서나 소품은 중·후반부 반전 지점에서 회수해야 쾌감이 생깁니다." },
-      { id: "c21", cat: "건강·생활", title: "장시간 모니터 작업 20-20-20 규칙", body: "20분마다 20초간 약 6미터 먼 곳을 바라보면 눈의 피로를 줄일 수 있습니다." },
-      { id: "c22", cat: "건강·생활", title: "겨울철 실내 적정 습도 유지", body: "습도를 45~55%로 유지하면 호흡기 보호와 장시간 작업 피로 완화에 좋습니다." },
-      { id: "c23", cat: "건강·생활", title: "취침 전 화면 밝기 조절", body: "잠들기 1시간 전 화면 노출과 밝기를 줄이면 다음 날 집중력이 높아집니다." },
-      { id: "c24", cat: "건강·생활", title: "작업 전 수분 보충 습관", body: "가벼운 탈수만으로도 집중력이 떨어지므로 작업 시작 전 물 한 컵을 마시세요." },
-      { id: "c25", cat: "경제·재테크", title: "원-달러 환율과 해외 AI 구독료", body: "달러 결제 구독 서비스는 환율 변동에 따라 실제 원화 청구액이 달라집니다." },
-      { id: "c26", cat: "경제·재테크", title: "고정비와 크레딧 변동비 분리", body: "월 구독 고정비와 컷 생성 변동비를 구분해 계산해야 수익률이 정확합니다." },
-      { id: "c27", cat: "경제·재테크", title: "디지털 콘텐츠 자산 누적 원리", body: "대본·콘티·원고는 검색과 추천을 통해 반복 유입을 만드는 자산이 됩니다." },
-      { id: "c28", cat: "경제·재테크", title: "해외 결제 현지 통화(USD) 선택", body: "해외 결제 시 원화 결제 대신 현지 통화를 선택하면 이중 수수료를 줄일 수 있습니다." },
-      { id: "c29", cat: "과학·자연", title: "테라포밍 핵심 환경 조건", body: "적정 온도, 대기 조성, 액체 상태의 물 확보가 행성 변화 연출의 핵심 모티브입니다." },
-      { id: "c30", cat: "과학·자연", title: "식물 엽록소와 초록빛 반사", body: "엽록소는 붉은빛·파란빛을 흡수하고 초록빛 파장을 반사해 녹색으로 보입니다." },
-      { id: "c31", cat: "창작·글쓰기", title: "장면 전환 시 공간과 시간 명시", body: "새 장면 시작 시 장소와 시간대를 먼저 제시하면 시청자가 혼란 없이 진입합니다." },
-      { id: "c32", cat: "창작·글쓰기", title: "감정 설명 대신 행동·표정 묘사", body: "감정 단어 대신 주먹을 쥔 손이나 시선 흔들림 같은 행동으로 장면을 보여주세요." }
+      { id: "c1", cat: "영상·연출", title: "초반 3초 후킹과 완시청률", body: "첫 3초 안에 상황·질문·반전 단서를 던질 때 중도 이탈이 줄어듭니다." },
+      { id: "c2", cat: "영상·연출", title: "회차 끝 클리프행어 설계", body: "회차 마지막에 새로운 단서나 인물 갈등이 터져야 다음 화 클릭률이 오릅니다." },
+      { id: "c3", cat: "수익·커머스", title: "쿠팡 파트너스 대가성 문구", body: "링크가 노출되는 게시물에는 수수료 지급 안내 문구를 명확히 표기하세요." },
+      { id: "c4", cat: "AI·프롬프트", title: "고정 캐릭터 마스터 프롬프트", body: "연령·헤어·의상·조명 영문 키워드를 고정해 매 컷 앞에 붙여넣으세요." },
+      { id: "c5", cat: "역사·인문", title: "서대문 형무소 타벽통보법", body: "벽을 두드리는 횟수와 간격으로 자음과 모음을 조합해 소통하던 암호법입니다." },
+      { id: "c6", cat: "경제·재테크", title: "원-달러 환율과 구독료", body: "달러 결제 구독 서비스는 환율 변동에 따라 실제 원화 청구액이 달라집니다." }
     ];
-
     const CURRENCY_LIST = [
       { code: "KRW", flag: "🇰🇷", name: "대한민국 원", city: "서울", unit: "₩", tz: "Asia/Seoul", utcLabel: "UTC+9" },
       { code: "USD", flag: "🇺🇸", name: "미국 달러", city: "뉴욕", unit: "$", tz: "America/New_York", utcLabel: "UTC-5/-4" },
@@ -87,132 +392,50 @@
       { code: "CHF", flag: "🇨🇭", name: "스위스 프랑", city: "취리히", unit: "CHF", tz: "Europe/Zurich", utcLabel: "UTC+1/+2" },
       { code: "INR", flag: "🇮🇳", name: "인도 루피", city: "뉴델리", unit: "₹", tz: "Asia/Kolkata", utcLabel: "UTC+5:30" }
     ];
-
-    let krwPerUnit = {
-      KRW: 1, USD: 1430, JPY: 9.45, CNY: 197, EUR: 1510, GBP: 1810,
-      VND: 0.056, THB: 41.5, TWD: 44.2, HKD: 183, SGD: 1060, PHP: 24.5,
-      IDR: 0.089, MYR: 320, CAD: 1015, AUD: 925, CHF: 1610, INR: 16.9
-    };
-
-    let selectedTotalEpisodes = 24;
-    let dramaHistory = { step1: "", step2: "", step3: "", step5: "" };
-    let isContiUnlocked = false;
-    let episodeContiMap = {};
-
-    let allNewsItems = [];
-    let activeNewsCat = "전체";
-    let newsPage = 1;
-    const NEWS_PER_PAGE = 7;
-
-    let activeCommonsCat = "전체";
-    let commonsPage = 1;
-    const COMMONS_PER_PAGE = 4;
-
+    let krwPerUnit = { KRW: 1, USD: 1430, JPY: 9.45, CNY: 197, EUR: 1510, GBP: 1810, VND: 0.056, THB: 41.5, TWD: 44.2, HKD: 183, SGD: 1060, PHP: 24.5, IDR: 0.089, MYR: 320, CAD: 1015, AUD: 925, CHF: 1610, INR: 16.9 };
     const BASE_CURATED_NEWS = [
-      { id: "cur_1", cat: "뜨는뉴스", title: "네이버 실시간 급상승 주요 뉴스 모아보기", link: "https://news.naver.com/main/ranking/popularDay.naver" },
-      { id: "cur_2", cat: "뜨는뉴스", title: "구글 트렌드 대한민국 오늘의 실시간 검색 이슈", link: "https://trends.google.co.kr/trending?geo=KR" },
-      { id: "cur_3", cat: "뜨는뉴스", title: "유튜브 대한민국 인기 급상승 동영상·트렌드", link: "https://www.youtube.com/feed/trending" },
-      { id: "cur_4", cat: "경제", title: "네이버 경제·금융·환율·증시 주요 속보", link: "https://news.naver.com/section/101" },
-      { id: "cur_5", cat: "경제", title: "한국은행 기준금리·환율 및 거시경제 동향", link: "https://search.naver.com/search.naver?where=news&query=%ED%99%98%EC%9C%A8+%EA%B8%B0%EC%A4%80%EA%B8%88%EB%A6%AC" },
-      { id: "cur_6", cat: "경제", title: "이커머스·쿠팡·온라인 유통 시장 최신 동향", link: "https://search.naver.com/search.naver?where=news&query=%EC%9D%B4%EC%BB%A4%EB%A8%B8%EC%8A%A4+%EC%BF%A0%ED%8C%A1" },
-      { id: "cur_7", cat: "IT·AI", title: "네이버 IT/과학 생성형 AI·테크 최신 뉴스", link: "https://news.naver.com/section/105" },
-      { id: "cur_8", cat: "IT·AI", title: "AI 영상·음성 생성 모델 및 크리에이터 툴 소식", link: "https://search.naver.com/search.naver?where=news&query=AI+%EC%98%81%EC%83%81+%EC%83%9D%EC%84%B1" },
-      { id: "cur_9", cat: "사회", title: "네이버 사회 분야 주요 사건·정책 뉴스", link: "https://news.naver.com/section/102" },
-      { id: "cur_10", cat: "사회", title: "날씨·교통·생활 안전 실시간 주요 소식", link: "https://search.naver.com/search.naver?where=news&query=%EC%98%A4%EB%8A%98+%EB%82%A0%EC%94%A8+%EC%A3%BC%EC%9A%94+%EB%89%B4%EC%8A%A4" },
-      { id: "cur_11", cat: "정치", title: "네이버 정치·국회·정부 주요 정책 브리핑", link: "https://news.naver.com/section/100" },
-      { id: "cur_12", cat: "스포츠", title: "네이버 스포츠 야구·축구·해외스포츠 주요 뉴스", link: "https://sports.news.naver.com/index" },
-      { id: "cur_13", cat: "스포츠", title: "국내외 프로스포츠 하이라이트 및 경기 결과", link: "https://search.naver.com/search.naver?where=news&query=%EC%8A%A4%ED%8F%AC%EC%B8%A0+%EC%A3%BC%EC%9A%94+%EB%89%B4%EC%8A%A4" },
-      { id: "cur_14", cat: "연예", title: "네이버 엔터·드라마·영화·K-POP 최신 소식", link: "https://entertain.naver.com/home" },
-      { id: "cur_15", cat: "연예", title: "OTT·숏폼 드라마·웹콘텐츠 흥행 트렌드", link: "https://search.naver.com/search.naver?where=news&query=%EC%88%8F%ED%8F%BC+%EB%93%9C%EB%9D%BC%EB%A7%88+%ED%9D%A5%ED%96%89" },
-      { id: "cur_16", cat: "해외뉴스", title: "네이버 세계·글로벌 빅테크·국제 정세 뉴스", link: "https://news.naver.com/section/104" },
-      { id: "cur_17", cat: "해외뉴스", title: "미국 증시·실리콘밸리 AI 기업 주요 동향", link: "https://search.naver.com/search.naver?where=news&query=%EC%8B%A4%EB%A6%AC%EC%BD%98%EB%B0%B8%EB%A6%AC+AI+%EB%89%B4%EC%8A%A4" },
-      { id: "cur_18", cat: "생활·문화", title: "네이버 생활/문화·건강·여행·트렌드 뉴스", link: "https://news.naver.com/section/103" },
-      { id: "cur_19", cat: "건강·의학", title: "건강·수면·영양·면역 관리 주요 기사", link: "https://search.naver.com/search.naver?where=news&query=%EA%B1%B4%EA%B0%95+%EC%88%98%EB%A9%B4+%EB%A9%B4%EC%97%AD+%EB%89%B4%EC%8A%A4" },
-      { id: "cur_20", cat: "과학·우주", title: "우주 탐사·물리·기후 과학 최신 소식", link: "https://search.naver.com/search.naver?where=news&query=%EC%9A%B0%EC%A3%BC+%EA%B3%BC%ED%95%99+%EC%B5%9C%EC%8B%A0+%EB%89%B4%EC%8A%A4" },
-      { id: "cur_21", cat: "부동산·산업", title: "부동산 정책·건설·제조 산업 동향", link: "https://search.naver.com/search.naver?where=news&query=%EB%B6%80%EB%8F%99%EC%82%B0+%EC%82%B0%EC%97%85+%EB%89%B4%EC%8A%A4" }
+      { id: "n1", cat: "뜨는뉴스", title: "네이버 실시간 급상승 주요 뉴스", link: "https://news.naver.com/main/ranking/popularDay.naver" },
+      { id: "n2", cat: "경제", title: "네이버 경제·금융·환율·증시 속보", link: "https://news.naver.com/section/101" },
+      { id: "n3", cat: "IT·AI", title: "네이버 IT/과학 생성형 AI 최신 뉴스", link: "https://news.naver.com/section/105" },
+      { id: "n4", cat: "스포츠", title: "네이버 스포츠 주요 뉴스", link: "https://sports.news.naver.com/index" },
+      { id: "n5", cat: "연예", title: "네이버 엔터·드라마 트렌드", link: "https://entertain.naver.com/home" },
+      { id: "n6", cat: "해외뉴스", title: "네이버 세계·글로벌 동향", link: "https://news.naver.com/section/104" },
+      { id: "n7", cat: "사회", title: "네이버 사회 주요 뉴스", link: "https://news.naver.com/section/102" },
+      { id: "n8", cat: "정치", title: "네이버 정치 브리핑", link: "https://news.naver.com/section/100" }
     ];
 
-    function prettifyOutputText(rawText) {
-      if (!rawText) return "";
-      const cleaned = rawText
-        .replace(/^#{1,6}\s*/gm, "◆ ")
-        .replace(/\*\*(.*?)\*\*/g, "[$1]")
-        .replace(/^\s*[-*]\s+/gm, "★ ")
-        .replace(/^---+$/gm, "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
-        .replace(/\n{3,}/g, "\n\n")
-        .trim();
-      return "★ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ★\n" + cleaned + "\n★ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ★";
-    }
+    let selectedTotalEpisodes = 24, dramaHistory = { step1: "", step2: "", step3: "", step5: "" }, isContiUnlocked = false, episodeContiMap = {};
+    let allNewsItems = [], activeNewsCat = "전체", newsPage = 1; const NEWS_PER_PAGE = 7;
+    let activeCommonsCat = "전체", commonsPage = 1; const COMMONS_PER_PAGE = 4;
 
+    function prettifyOutputText(t) { return !t ? "" : "★ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ★\n" + t.replace(/^#{1,6}\s*/gm, "◆ ").replace(/\*\*(.*?)\*\*/g, "[$1]").replace(/^\s*[-*]\s+/gm, "★ ").trim() + "\n★ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ★"; }
     function goHomeView() { selectTool("coupang_check"); window.scrollTo({ top: 0, behavior: "smooth" }); }
-    function scrollToZone(zone) {
-      if (zone === "top") window.scrollTo({ top: 0, behavior: "smooth" });
-      else if (zone === "middle") document.getElementById("workspaceContainer")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      else if (zone === "bottom") document.getElementById("bottomZone")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    function scrollToZone(z) { if (z === "top") window.scrollTo({ top: 0, behavior: "smooth" }); else if (z === "middle") document.getElementById("workspaceContainer")?.scrollIntoView({ behavior: "smooth" }); else document.getElementById("bottomZone")?.scrollIntoView({ behavior: "smooth" }); }
 
-    function selectTool(toolId) {
+    function selectTool(id) {
       document.querySelectorAll(".tool-panel").forEach(p => p.classList.add("hidden"));
-      document.getElementById("panel-" + toolId)?.classList.remove("hidden");
-      document.querySelectorAll(".tool-card").forEach(btn => {
-        btn.classList.remove("active", "border-2", "border-blue-500", "bg-white");
-        btn.classList.add("border", "border-slate-200", "bg-slate-50/70");
-      });
-      const activeBtn = document.getElementById("btn-" + toolId);
-      if (activeBtn) {
-        activeBtn.classList.remove("border", "border-slate-200", "bg-slate-50/70");
-        activeBtn.classList.add("active", "border-2", "border-blue-500", "bg-white");
-      }
+      document.getElementById("panel-" + id)?.classList.remove("hidden");
+      document.querySelectorAll(".tool-card").forEach(b => { b.classList.remove("active", "border-2", "border-blue-500", "bg-white"); b.classList.add("border", "border-slate-200", "bg-slate-50/70"); });
+      const ab = document.getElementById("btn-" + id);
+      if (ab) { ab.classList.remove("border", "border-slate-200", "bg-slate-50/70"); ab.classList.add("active", "border-2", "border-blue-500", "bg-white"); }
     }
 
     function renderQuickLinks() {
-      document.getElementById("quickLinksContainer").innerHTML = QUICK_LINKS.map(row => `
-        <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
-          ${row.map(item => `
-            <a href="${item.url}" target="_blank" rel="noopener noreferrer"
-              class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-xs font-bold text-slate-700 hover:text-blue-700 transition truncate">
-              <span>${item.icon}</span><span class="truncate">${item.name}</span>
-            </a>
-          `).join("")}
-        </div>
-      `).join("");
+      document.getElementById("quickLinksContainer").innerHTML = QUICK_LINKS.map(r => `<div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">${r.map(i => `<a href="${i.url}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 text-xs font-bold text-slate-700 truncate"><span>${i.icon}</span><span class="truncate">${i.name}</span></a>`).join("")}</div>`).join("");
     }
 
     function getDiffFromKoreaHours(tz) {
       const now = new Date();
-      const krStr = now.toLocaleString("en-US", { timeZone: "Asia/Seoul" });
-      const targetStr = now.toLocaleString("en-US", { timeZone: tz });
-      const diffHours = (new Date(targetStr) - new Date(krStr)) / 3600000;
-      const rounded = Math.round(diffHours * 10) / 10;
-      if (rounded === 0) return "한국과 동일 (0시간)";
-      return rounded > 0 ? `한국보다 +${rounded}시간 빠름` : `한국보다 ${rounded}시간 느림`;
+      const diff = (new Date(now.toLocaleString("en-US", { timeZone: tz })) - new Date(now.toLocaleString("en-US", { timeZone: "Asia/Seoul" }))) / 3600000;
+      const r = Math.round(diff * 10) / 10;
+      return r === 0 ? "한국과 동일 (0시간)" : (r > 0 ? `한국보다 +${r}시간 빠름` : `한국보다 ${r}시간 느림`);
     }
-
-    function getFormattedLocalTime(tz) {
-      return new Date().toLocaleTimeString("ko-KR", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
-    }
+    function getFormattedLocalTime(tz) { return new Date().toLocaleTimeString("ko-KR", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }); }
 
     function renderFxGrid() {
-      const container = document.getElementById("fxGridContainer");
-      container.innerHTML = CURRENCY_LIST.map(c => {
+      document.getElementById("fxGridContainer").innerHTML = CURRENCY_LIST.map(c => {
         const rateTxt = c.code === "KRW" ? "기준 통화" : `1 ${c.code} ≈ ${krwPerUnit[c.code] < 10 ? krwPerUnit[c.code].toFixed(2) : Math.round(krwPerUnit[c.code]).toLocaleString()}원`;
-        return `
-          <div class="${c.code === 'KRW' ? 'bg-amber-50/90 border-amber-300' : 'bg-slate-50 border-slate-200'} rounded-xl p-3 border space-y-1.5">
-            <div class="flex items-center justify-between gap-1">
-              <span class="text-xs font-extrabold text-slate-900">${c.flag} ${c.code} · ${c.name}</span>
-              <span class="text-[10px] font-bold text-slate-500">${rateTxt}</span>
-            </div>
-            <div class="relative flex items-center">
-              <span class="absolute left-3 text-xs font-bold text-slate-400">${c.unit}</span>
-              <input id="fx-input-${c.code}" type="number" step="any" placeholder="0" oninput="handleMultiFxInput('${c.code}', this.value)"
-                class="w-full rounded-lg border border-slate-300 bg-white pl-10 pr-3 py-1.5 text-sm font-extrabold text-slate-900 focus:outline-none focus:border-blue-500" />
-            </div>
-            <div class="flex items-center justify-between text-[11px] bg-white/80 rounded-md px-2 py-1 border border-slate-200/70">
-              <span class="font-bold text-indigo-900">🕒 ${c.city} <b id="fx-time-${c.code}" class="font-mono">--:--:--</b> <span class="text-slate-400">(${c.utcLabel})</span></span>
-              <span id="fx-diff-${c.code}" class="font-extrabold text-blue-700">${getDiffFromKoreaHours(c.tz)}</span>
-            </div>
-          </div>
-        `;
+        return `<div class="${c.code === 'KRW' ? 'bg-amber-50/90 border-amber-300' : 'bg-slate-50 border-slate-200'} rounded-xl p-3 border space-y-1.5"><div class="flex items-center justify-between gap-1"><span class="text-xs font-extrabold">${c.flag} ${c.code} · ${c.name}</span><span class="text-[10px] font-bold text-slate-500">${rateTxt}</span></div><div class="relative flex items-center"><span class="absolute left-3 text-xs font-bold text-slate-400">${c.unit}</span><input id="fx-input-${c.code}" type="number" step="any" placeholder="0" oninput="handleMultiFxInput('${c.code}', this.value)" class="w-full rounded-lg border border-slate-300 bg-white pl-10 pr-3 py-1.5 text-sm font-extrabold" /></div><div class="flex items-center justify-between text-[11px] bg-white/80 rounded-md px-2 py-1 border border-slate-200/70"><span class="font-bold text-indigo-900">🕒 ${c.city} <b id="fx-time-${c.code}" class="font-mono">--:--:--</b> <span class="text-slate-400">(${c.utcLabel})</span></span><span id="fx-diff-${c.code}" class="font-extrabold text-blue-700">${getDiffFromKoreaHours(c.tz)}</span></div></div>`;
       }).join("");
       updateAllWorldClocks();
     }
@@ -221,563 +444,233 @@
       const now = new Date();
       document.getElementById("liveClock").textContent = "한국 " + now.toLocaleTimeString("ko-KR", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit" });
       const utcEl = document.getElementById("utcLiveClockText");
-      if (utcEl) utcEl.textContent = "세계 표준시(UTC): " + now.toLocaleTimeString("ko-KR", { timeZone: "UTC", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+      if (utcEl) utcEl.textContent = "세계 표준시(UTC): " + getFormattedLocalTime("UTC");
       CURRENCY_LIST.forEach(c => {
-        const tEl = document.getElementById("fx-time-" + c.code);
-        const dEl = document.getElementById("fx-diff-" + c.code);
-        if (tEl) tEl.textContent = getFormattedLocalTime(c.tz);
-        if (dEl) dEl.textContent = getDiffFromKoreaHours(c.tz);
+        const t = document.getElementById("fx-time-" + c.code), d = document.getElementById("fx-diff-" + c.code);
+        if (t) t.textContent = getFormattedLocalTime(c.tz);
+        if (d) d.textContent = getDiffFromKoreaHours(c.tz);
       });
-      const summaryEl = document.getElementById("worldTimeSummaryGrid");
-      if (summaryEl) {
-        const keyZones = [
-          { label: "🌐 표준시(UTC)", tz: "UTC" },
-          { label: "🇰🇷 서울(KST)", tz: "Asia/Seoul" },
-          { label: "🇺🇸 뉴욕(EST)", tz: "America/New_York" },
-          { label: "🇺🇸 LA(PST)", tz: "America/Los_Angeles" },
-          { label: "🇬🇧 런던(GMT)", tz: "Europe/London" },
-          { label: "🇫🇷 파리(CET)", tz: "Europe/Paris" }
-        ];
-        summaryEl.innerHTML = keyZones.map(z => `
-          <div class="bg-slate-800 rounded-lg p-2 border border-slate-700">
-            <div class="text-[11px] font-bold text-slate-300">${z.label}</div>
-            <div class="text-xs font-mono font-extrabold text-white mt-0.5">${getFormattedLocalTime(z.tz)}</div>
-            <div class="text-[10px] text-amber-300 mt-0.5">${getDiffFromKoreaHours(z.tz)}</div>
-          </div>
-        `).join("");
+      const sum = document.getElementById("worldTimeSummaryGrid");
+      if (sum) {
+        sum.innerHTML = [
+          { label: "🌐 표준시(UTC)", tz: "UTC" }, { label: "🇰🇷 서울(KST)", tz: "Asia/Seoul" }, { label: "🇺🇸 뉴욕(EST)", tz: "America/New_York" },
+          { label: "🇺🇸 LA(PST)", tz: "America/Los_Angeles" }, { label: "🇬🇧 런던(GMT)", tz: "Europe/London" }, { label: "🇫🇷 파리(CET)", tz: "Europe/Paris" }
+        ].map(z => `<div class="bg-slate-800 rounded-lg p-2 border border-slate-700"><div class="text-[11px] font-bold text-slate-300">${z.label}</div><div class="text-xs font-mono font-extrabold text-white mt-0.5">${getFormattedLocalTime(z.tz)}</div><div class="text-[10px] text-amber-300 mt-0.5">${getDiffFromKoreaHours(z.tz)}</div></div>`).join("");
       }
     }
 
-    function handleMultiFxInput(sourceCode, rawVal) {
-      if (rawVal === "" || isNaN(Number(rawVal))) {
-        CURRENCY_LIST.forEach(c => { if (c.code !== sourceCode) document.getElementById("fx-input-" + c.code).value = ""; });
-        return;
-      }
-      const amount = Number(rawVal);
-      const totalKrw = amount * (krwPerUnit[sourceCode] || 1);
+    function handleMultiFxInput(src, val) {
+      if (val === "" || isNaN(Number(val))) { CURRENCY_LIST.forEach(c => { if (c.code !== src) document.getElementById("fx-input-" + c.code).value = ""; }); return; }
+      const totalKrw = Number(val) * (krwPerUnit[src] || 1);
       CURRENCY_LIST.forEach(c => {
-        if (c.code === sourceCode) return;
-        const targetEl = document.getElementById("fx-input-" + c.code);
-        const converted = totalKrw / (krwPerUnit[c.code] || 1);
-        targetEl.value = (c.code === "KRW" || c.code === "JPY" || c.code === "VND" || c.code === "IDR") ? Math.round(converted) : Number(converted.toFixed(2));
+        if (c.code === src) return;
+        const conv = totalKrw / (krwPerUnit[c.code] || 1);
+        document.getElementById("fx-input-" + c.code).value = ["KRW", "JPY", "VND", "IDR"].includes(c.code) ? Math.round(conv) : Number(conv.toFixed(2));
       });
     }
-
-    function resetFxInputs() {
-      CURRENCY_LIST.forEach(c => { const el = document.getElementById("fx-input-" + c.code); if (el) el.value = ""; });
-    }
+    function resetFxInputs() { CURRENCY_LIST.forEach(c => { const el = document.getElementById("fx-input-" + c.code); if (el) el.value = ""; }); }
 
     async function fetchLiveRatesAndWeather() {
       try {
-        const res = await fetch("https://open.er-api.com/v6/latest/USD");
-        const data = await res.json();
-        if (data && data.rates && data.rates.KRW) {
-          const usdToKrw = data.rates.KRW;
-          krwPerUnit.USD = usdToKrw;
-          CURRENCY_LIST.forEach(c => { if (c.code !== "KRW" && c.code !== "USD" && data.rates[c.code]) krwPerUnit[c.code] = usdToKrw / data.rates[c.code]; });
-          document.getElementById("quickRateBadge").textContent = `USD/KRW ${Math.round(usdToKrw).toLocaleString()}원`;
-          renderFxGrid();
-          document.getElementById("fx-input-USD").value = 20;
-          handleMultiFxInput("USD", 20);
+        const d = await (await fetch("https://open.er-api.com/v6/latest/USD")).json();
+        if (d?.rates?.KRW) {
+          krwPerUnit.USD = d.rates.KRW;
+          CURRENCY_LIST.forEach(c => { if (!["KRW", "USD"].includes(c.code) && d.rates[c.code]) krwPerUnit[c.code] = d.rates.KRW / d.rates[c.code]; });
+          document.getElementById("quickRateBadge").textContent = `USD/KRW ${Math.round(d.rates.KRW).toLocaleString()}원`;
+          renderFxGrid(); document.getElementById("fx-input-USD").value = 20; handleMultiFxInput("USD", 20);
         }
       } catch (e) { renderFxGrid(); }
       try {
-        const wRes = await fetch("https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&current_weather=true");
-        const wData = await wRes.json();
-        if (wData?.current_weather) document.getElementById("weatherBrief").textContent = `서울 현재 ${wData.current_weather.temperature}°C`;
-      } catch (e) { document.getElementById("weatherBrief").textContent = "서울 맑음"; }
+        const w = await (await fetch("https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&current_weather=true")).json();
+        if (w?.current_weather) document.getElementById("weatherBrief").textContent = `서울 현재 ${w.current_weather.temperature}°C`;
+      } catch (e) {}
     }
 
     function initDramaSelectors() {
-      const sel1 = document.getElementById("dramaEpisodes1to50");
-      const sel2 = document.getElementById("dramaEpisodes51to100");
-      for (let i = 1; i <= 50; i++) { const o = document.createElement("option"); o.value = String(i); o.textContent = `${i}부작`; if (i === 24) o.selected = true; sel1.appendChild(o); }
-      for (let i = 51; i <= 100; i++) { const o = document.createElement("option"); o.value = String(i); o.textContent = `${i}부작`; sel2.appendChild(o); }
-      updateDramaSpecBadge();
-      rebuildSingleEpOptions();
+      const s1 = document.getElementById("dramaEpisodes1to50"), s2 = document.getElementById("dramaEpisodes51to100");
+      for (let i = 1; i <= 50; i++) { const o = document.createElement("option"); o.value = String(i); o.textContent = `${i}부작`; if (i === 24) o.selected = true; s1.appendChild(o); }
+      for (let i = 51; i <= 100; i++) { const o = document.createElement("option"); o.value = String(i); o.textContent = `${i}부작`; s2.appendChild(o); }
+      updateDramaSpecBadge(); rebuildSingleEpOptions();
     }
-
-    function handleEpisodeRangeSelect(which) {
-      const sel1 = document.getElementById("dramaEpisodes1to50");
-      const sel2 = document.getElementById("dramaEpisodes51to100");
-      if (which === "1to50" && sel1.value) { selectedTotalEpisodes = Number(sel1.value); sel2.value = ""; }
-      else if (which === "51to100" && sel2.value) { selectedTotalEpisodes = Number(sel2.value); sel1.value = ""; }
-      updateDramaSpecBadge();
-      rebuildSingleEpOptions();
+    function handleEpisodeRangeSelect(w) {
+      const s1 = document.getElementById("dramaEpisodes1to50"), s2 = document.getElementById("dramaEpisodes51to100");
+      if (w === "1to50" && s1.value) { selectedTotalEpisodes = Number(s1.value); s2.value = ""; }
+      else if (w === "51to100" && s2.value) { selectedTotalEpisodes = Number(s2.value); s1.value = ""; }
+      updateDramaSpecBadge(); rebuildSingleEpOptions();
     }
-
     function syncGenreInput() { document.getElementById("dramaGenreCustom").value = document.getElementById("dramaGenreSelect").value; updateDramaSpecBadge(); }
-    function updateDramaSpecBadge() {
-      const dur = document.getElementById("dramaDurationSelect").value;
-      const genre = document.getElementById("dramaGenreCustom").value.trim() || document.getElementById("dramaGenreSelect").value;
-      document.getElementById("selectedDramaSpecBadge").textContent = `현재 선택: 총 ${selectedTotalEpisodes}부작 · 회당 ${dur} · ${genre}`;
-    }
-
+    function updateDramaSpecBadge() { document.getElementById("selectedDramaSpecBadge").textContent = `총 ${selectedTotalEpisodes}부작 · ${document.getElementById("dramaDurationSelect").value} · ${document.getElementById("dramaGenreCustom").value}`; }
     function rebuildSingleEpOptions() {
-      const epSel = document.getElementById("contiSingleEpSelect");
-      epSel.innerHTML = "";
-      for (let ep = 1; ep <= selectedTotalEpisodes; ep++) {
-        const o = document.createElement("option");
-        o.value = String(ep);
-        o.textContent = `${ep}회차 선택`;
-        epSel.appendChild(o);
-      }
+      const epSel = document.getElementById("contiSingleEpSelect"); epSel.innerHTML = "";
+      for (let ep = 1; ep <= selectedTotalEpisodes; ep++) { const o = document.createElement("option"); o.value = String(ep); o.textContent = `${ep}회차 선택`; epSel.appendChild(o); }
     }
-
-    function unlockContiSection() {
-      isContiUnlocked = true;
-      const b = document.getElementById("contiLockBadge");
-      b.textContent = "✓ 활성화됨 (1회차씩 디테일 콘티 생성 가능)";
-      b.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
-    }
-
+    function unlockContiSection() { isContiUnlocked = true; const b = document.getElementById("contiLockBadge"); b.textContent = "✓ 활성화됨 (1회차씩 디테일 콘티)"; b.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800"; }
     function unlockAndScrollConti() {
-      if (!isContiUnlocked && !dramaHistory.step3 && !dramaHistory.step5 && !document.getElementById("dramaOutput").value.trim()) {
-        return alert("먼저 3단계 [더 깊이 들어가기]까지 완료해 주세요!");
-      }
-      document.querySelectorAll(".step-btn").forEach(b => b.classList.remove("active-step"));
-      document.getElementById("dramaStepBtn4").classList.add("active-step");
-      unlockContiSection();
-      document.getElementById("episodeContiSection").scrollIntoView({ behavior: "smooth", block: "center" });
+      if (!isContiUnlocked && !dramaHistory.step3 && !dramaHistory.step5 && !document.getElementById("dramaOutput").value.trim()) return alert("먼저 3단계 [더 깊이 들어가기]까지 완료해 주세요!");
+      document.querySelectorAll(".step-btn").forEach(b => b.classList.remove("active-step")); document.getElementById("dramaStepBtn4").classList.add("active-step");
+      unlockContiSection(); document.getElementById("episodeContiSection").scrollIntoView({ behavior: "smooth", block: "center" });
     }
-
     function resetDramaPipeline() {
-      dramaHistory = { step1: "", step2: "", step3: "", step5: "" };
-      episodeContiMap = {};
-      isContiUnlocked = false;
-      const b = document.getElementById("contiLockBadge");
-      b.textContent = "🔒 3단계 [더 깊이 들어가기] 후 활성화";
-      b.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800";
-      document.getElementById("dramaOutput").value = "";
-      document.getElementById("episodeContiViewer").value = "";
-      document.getElementById("episodeSelector").innerHTML = `<option value="">생성된 회차가 아직 없습니다</option>`;
-      document.getElementById("dramaStageStatus").textContent = "초기화되었습니다. 1단계 [시놉시스]부터 시작하세요.";
-      document.querySelectorAll(".step-btn").forEach(b => b.classList.remove("active-step"));
+      dramaHistory = { step1: "", step2: "", step3: "", step5: "" }; episodeContiMap = {}; isContiUnlocked = false;
+      document.getElementById("dramaOutput").value = ""; document.getElementById("episodeContiViewer").value = "";
+      document.getElementById("episodeSelector").innerHTML = `<option value="">생성된 회차 없음</option>`;
     }
 
     async function runDramaStep(step) {
-      const episodes = `${selectedTotalEpisodes}부작`;
-      const duration = document.getElementById("dramaDurationSelect").value;
-      const genre = document.getElementById("dramaGenreCustom").value.trim() || document.getElementById("dramaGenreSelect").value;
-      const concept = document.getElementById("dramaConcept").value.trim();
-      const currentBoxText = document.getElementById("dramaOutput").value.trim();
-      if (!concept && step === 1) return alert("원하는 스토리 방향을 입력해 주세요.");
-      document.querySelectorAll(".step-btn").forEach(b => b.classList.remove("active-step"));
-      document.getElementById("dramaStepBtn" + step).classList.add("active-step");
-
-      let prompt = "";
-      if (step === 1) {
-        prompt = `마크다운 기호(#, **, ---) 없이 제목 앞에는 '◆', 항목 앞에는 '★'를 사용해 시놉시스를 작성하세요.\n- 총 회차: ${episodes} / 회당 길이: ${duration} / 장르: ${genre}\n- 스토리 방향: ${concept}\n\n◆ 작품 제목 후보 3개 & 한 줄 로그라인\n◆ 핵심 세계관 규칙\n◆ 주요 등장인물 및 숨겨진 관계·비밀\n◆ 전체 기승전결 흐름 (${episodes} 전체 아크)`;
-      } else if (step === 2) {
-        const base = currentBoxText || dramaHistory.step1;
-        if (!base) return alert("먼저 1단계 [시놉시스]를 생성해 주세요.");
-        dramaHistory.step1 = base;
-        prompt = `마크다운 기호(#, **, ---) 없이 '◆'와 '★'를 사용해 ${episodes}(회당 ${duration}) 초안과 핵심 대사를 작성하세요.\n[1단계 시놉시스]\n${base}`;
-      } else if (step === 3) {
-        const base = currentBoxText || dramaHistory.step2;
-        if (!base) return alert("먼저 2단계 [초안]을 진행해 주세요.");
-        dramaHistory.step2 = base;
-        prompt = `마크다운 기호(#, **, ---) 없이 '◆'와 '★'를 사용해 복선 5가지와 회수 지점, 관계 역전, 텐션 강화 장치를 심화 설계하세요.\n[2단계 초안]\n${base}`;
-      } else if (step === 5) {
-        const base = currentBoxText || dramaHistory.step3;
-        if (!base) return alert("먼저 3단계 [더 깊이 들어가기]까지 진행해 주세요.");
-        dramaHistory.step3 = base;
-        prompt = `마크다운 기호(#, **, ---) 없이 '◆'와 '★'를 사용해 완성 대본과 고정 캐릭터 영문 프롬프트를 작성하세요.\n[누적 심화 기획안]\n${base}`;
-      }
-
-      const result = await callGemini(prompt, "dramaOutput");
-      dramaHistory["step" + step] = result;
-      if (step >= 3) { unlockContiSection(); document.getElementById("dramaStageStatus").textContent = `★ ${step}단계 완료! [4단계. 회차별 콘티]에서 1회차씩 디테일 콘티를 생성할 수 있습니다.`; }
-      else { document.getElementById("dramaStageStatus").textContent = `★ ${step}단계 완료! 다음 단계 버튼을 눌러 이어가세요.`; }
+      const concept = document.getElementById("dramaConcept").value.trim(), cur = document.getElementById("dramaOutput").value.trim();
+      if (!concept && step === 1) return alert("스토리 아이디어를 입력하세요.");
+      document.querySelectorAll(".step-btn").forEach(b => b.classList.remove("active-step")); document.getElementById("dramaStepBtn" + step).classList.add("active-step");
+      const spec = `${selectedTotalEpisodes}부작 / ${document.getElementById("dramaDurationSelect").value} / ${document.getElementById("dramaGenreCustom").value}`;
+      let p = "";
+      if (step === 1) p = `마크다운 기호(#, **, ---) 없이 '◆'와 '★'로 시놉시스를 작성하세요 (${spec}). 아이디어: ${concept}`;
+      else if (step === 2) { const base = cur || dramaHistory.step1; if (!base) return alert("1단계 먼저 진행하세요."); dramaHistory.step1 = base; p = `마크다운 기호 없이 '◆'와 '★'로 초안과 대사를 작성하세요 (${spec}).\n${base}`; }
+      else if (step === 3) { const base = cur || dramaHistory.step2; if (!base) return alert("2단계 먼저 진행하세요."); dramaHistory.step2 = base; p = `마크다운 기호 없이 '◆'와 '★'로 복선 5개, 관계 역전, 텐션을 심화하세요.\n${base}`; }
+      else if (step === 5) { const base = cur || dramaHistory.step3; if (!base) return alert("3단계 먼저 진행하세요."); dramaHistory.step3 = base; p = `마크다운 기호 없이 '◆'와 '★'로 완성 대본과 고정 캐릭터 영문 프롬프트를 작성하세요.\n${base}`; }
+      const res = await callGemini(p, "dramaOutput"); dramaHistory["step" + step] = res;
+      if (step >= 3) { unlockContiSection(); document.getElementById("dramaStageStatus").textContent = `★ ${step}단계 완료! [4단계. 회차별 콘티]에서 1회차씩 디테일 콘티를 생성하세요.`; }
     }
 
     async function generateSingleEpisodeConti() {
-      const basePlan = document.getElementById("dramaOutput").value.trim();
-      if (!isContiUnlocked && !basePlan) return alert("먼저 3단계 [더 깊이 들어가기]까지 완료해 주세요!");
+      const base = document.getElementById("dramaOutput").value.trim();
+      if (!isContiUnlocked && !base) return alert("먼저 3단계 [더 깊이 들어가기]까지 완료해 주세요!");
       unlockContiSection();
-
-      const duration = document.getElementById("dramaDurationSelect").value;
-      const genre = document.getElementById("dramaGenreCustom").value.trim() || document.getElementById("dramaGenreSelect").value;
       const targetEp = Number(document.getElementById("contiSingleEpSelect").value) || 1;
-
-      const prompt = `당신은 숏폼 드라마 촬영 감독이자 AI 영상 연출가입니다.
-아래 기획안을 바탕으로 오직 [${targetEp}회차] 한 편만 아주 촘촘하고 세밀하게 디테일 컷 콘티를 작성하세요.
-마크다운 기호(#, **, ---) 없이 큰 섹션은 '◆', 세부 컷·항목은 '★'로 구분하세요.
-
-- 대상 회차: ${targetEp}화 (총 ${selectedTotalEpisodes}부작 중 ${targetEp}화)
-- 회당 목표 길이: ${duration} / 장르·분위기: ${genre}
-
-◆ ${targetEp}화 시퀀스 요약 & 감정선·인물 동선
-★ 공간 배치, 이동 동선, 시선 변화, 손동작·소품 미세 움직임
-
-◆ ${targetEp}화 디테일 컷 콘티 (${duration} 끝까지 5초 단위로 촘촘히 분할)
-★ 각 컷마다 [시간대 / 샷 사이즈(ECU·CU·MCU·MS·WS) / 카메라 무빙·렌즈 / 인물 미세 움직임·표정 변화 / 대사·숨소리 큐 / 조명 톤·효과음(SFX)]를 구체적으로 묘사하세요.
-
-◆ ${targetEp}화 핵심 클라이맥스 & 엔딩 훅 디테일
-★ 정적·효과음·암전 타이밍과 다음 화를 부르는 결정적 1초 연출
-
-◆ ${targetEp}화 AI 영상 생성용 영문 프롬프트 (주요 6컷, 9:16 세로 구도)
-★ 컷 번호, 시간대, 카메라 무빙, 인물 행동, 조명 톤 포함
-
-[기획안]
-${basePlan.slice(0, 5200)}`;
-
-      const raw = await callGemini(prompt, null);
-      episodeContiMap[targetEp] = prettifyOutputText(raw);
+      const dur = document.getElementById("dramaDurationSelect").value;
+      const p = `숏폼 드라마 촬영 감독으로서 오직 [${targetEp}회차] 한 편만 ${dur} 끝까지 5초 단위 디테일 컷 콘티로 작성하세요. 마크다운 기호(#, **, ---) 없이 큰 섹션은 '◆', 컷·항목은 '★'로 구분하고 각 컷마다 [시간대 / 샷 사이즈 / 카메라 무빙·렌즈 / 인물 미세 움직임·표정 / 대사·숨소리 / 조명·효과음]을 세밀하게 적으세요. 마지막에 영문 영상 프롬프트 6컷도 포함하세요.\n[기획안]\n${base.slice(0, 5000)}`;
+      episodeContiMap[targetEp] = prettifyOutputText(await callGemini(p, null));
       refreshEpisodeSelector(targetEp);
     }
 
-    function refreshEpisodeSelector(selectEp = null) {
-      const sel = document.getElementById("episodeSelector");
-      const eps = Object.keys(episodeContiMap).map(Number).sort((a, b) => a - b);
-      if (!eps.length) { sel.innerHTML = `<option value="">생성된 회차가 아직 없습니다</option>`; document.getElementById("episodeContiViewer").value = ""; return; }
-      sel.innerHTML = eps.map(ep => `<option value="${ep}">${ep}화 디테일 콘티 보기</option>`).join("");
-      sel.value = String(selectEp && episodeContiMap[selectEp] ? selectEp : eps[0]);
-      renderSelectedEpisodeConti();
+    function refreshEpisodeSelector(selEp = null) {
+      const sel = document.getElementById("episodeSelector"), eps = Object.keys(episodeContiMap).map(Number).sort((a, b) => a - b);
+      if (!eps.length) return;
+      sel.innerHTML = eps.map(ep => `<option value="${ep}">${ep}화 디테일 콘티</option>`).join("");
+      sel.value = String(selEp && episodeContiMap[selEp] ? selEp : eps[0]); renderSelectedEpisodeConti();
     }
+    function renderSelectedEpisodeConti() { const ep = document.getElementById("episodeSelector").value; document.getElementById("episodeContiViewer").value = (ep && episodeContiMap[ep]) || ""; }
+    function stepEpisodeSelector(d) { const s = document.getElementById("episodeSelector"), o = Array.from(s.options).map(x => x.value).filter(Boolean); if (!o.length) return; s.value = o[Math.min(o.length - 1, Math.max(0, o.indexOf(s.value) + d))]; renderSelectedEpisodeConti(); }
 
-    function renderSelectedEpisodeConti() {
-      const ep = document.getElementById("episodeSelector").value;
-      document.getElementById("episodeContiViewer").value = (ep && episodeContiMap[ep]) ? episodeContiMap[ep] : "";
-    }
-
-    function stepEpisodeSelector(delta) {
-      const sel = document.getElementById("episodeSelector");
-      const opts = Array.from(sel.options).map(o => o.value).filter(Boolean);
-      if (!opts.length) return;
-      sel.value = opts[Math.min(opts.length - 1, Math.max(0, opts.indexOf(sel.value) + delta))];
-      renderSelectedEpisodeConti();
-    }
-
-    // 뉴스 & 상식 (카테고리·수량·페이지네이션·즐겨찾기·읽음 표시)
-    function renderNewsCategories() {
-      document.getElementById("newsCategoryBar").innerHTML = NEWS_CATEGORIES.map(cat => `
-        <button type="button" onclick="selectNewsCategory('${cat}')"
-          class="cat-pill px-2.5 py-1 rounded-full border text-[11px] font-bold transition ${activeNewsCat === cat ? 'active-pill' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-blue-50'}">${cat}</button>
-      `).join("");
-    }
-    function selectNewsCategory(cat) { activeNewsCat = cat; newsPage = 1; renderNewsCategories(); renderNewsList(); }
+    function renderNewsCategories() { document.getElementById("newsCategoryBar").innerHTML = NEWS_CATEGORIES.map(c => `<button type="button" onclick="selectNewsCategory('${c}')" class="cat-pill px-2.5 py-1 rounded-full border text-[11px] font-bold ${activeNewsCat === c ? 'active-pill' : 'bg-slate-50 text-slate-700 border-slate-200'}">${c}</button>`).join(""); }
+    function selectNewsCategory(c) { activeNewsCat = c; newsPage = 1; renderNewsCategories(); renderNewsList(); }
     function getFilteredNews() { return activeNewsCat === "전체" ? allNewsItems : allNewsItems.filter(i => i.cat === activeNewsCat); }
     function getReadNewsSet() { return new Set(JSON.parse(localStorage.getItem("cp_read_news_ids") || "[]")); }
     function markSingleNewsRead(id) { const s = getReadNewsSet(); s.add(String(id)); localStorage.setItem("cp_read_news_ids", JSON.stringify([...s].slice(-250))); renderNewsList(); }
-    function changeNewsPage(delta) {
-      const totalPages = Math.max(1, Math.ceil(getFilteredNews().length / NEWS_PER_PAGE));
-      newsPage = Math.min(totalPages, Math.max(1, newsPage + delta));
-      renderNewsList();
-    }
+    function changeNewsPage(d) { newsPage = Math.min(Math.max(1, Math.ceil(getFilteredNews().length / NEWS_PER_PAGE)), Math.max(1, newsPage + d)); renderNewsList(); }
 
     function renderNewsList() {
-      const box = document.getElementById("newsListContainer");
-      const readSet = getReadNewsSet();
-      const filtered = getFilteredNews();
-      const totalPages = Math.max(1, Math.ceil(filtered.length / NEWS_PER_PAGE));
-      if (newsPage > totalPages) newsPage = totalPages;
-      document.getElementById("newsTotalCountBadge").textContent = `보유 ${filtered.length}개 (전체 ${allNewsItems.length}개)`;
-      document.getElementById("newsPageInfo").textContent = `${newsPage} / ${totalPages} 페이지`;
-      if (!filtered.length) { box.innerHTML = `<div class="text-slate-400 py-4">표시할 기사가 없습니다.</div>`; return; }
-      const start = (newsPage - 1) * NEWS_PER_PAGE;
-      box.innerHTML = filtered.slice(start, start + NEWS_PER_PAGE).map((item, idx) => {
-        const isRead = readSet.has(String(item.id));
-        const link = item.link?.startsWith("http") ? item.link : `https://search.naver.com/search.naver?where=news&query=${encodeURIComponent(item.title)}`;
-        return `
-          <a href="${link}" target="_blank" rel="noopener noreferrer" onclick="markSingleNewsRead('${item.id}')"
-            class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border transition ${isRead ? 'news-read-item' : 'bg-white hover:bg-blue-50/60 border-slate-200 text-slate-800'}">
-            <span class="font-medium truncate">${isRead ? '✓ [읽음] ' : '★ '}${start + idx + 1}. [${item.cat}] ${item.title}</span>
-            <span class="text-[11px] font-bold shrink-0">${isRead ? '읽음 완료' : '기사 열기 ↗'}</span>
-          </a>
-        `;
-      }).join("");
+      const box = document.getElementById("newsListContainer"), read = getReadNewsSet(), f = getFilteredNews(), tp = Math.max(1, Math.ceil(f.length / NEWS_PER_PAGE));
+      if (newsPage > tp) newsPage = tp;
+      document.getElementById("newsTotalCountBadge").textContent = `보유 ${f.length}개 (전체 ${allNewsItems.length}개)`;
+      document.getElementById("newsPageInfo").textContent = `${newsPage} / ${tp} 페이지`;
+      const st = (newsPage - 1) * NEWS_PER_PAGE;
+      box.innerHTML = f.slice(st, st + NEWS_PER_PAGE).map((it, idx) => `<a href="${it.link}" target="_blank" rel="noopener noreferrer" onclick="markSingleNewsRead('${it.id}')" class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border ${read.has(String(it.id)) ? 'news-read-item' : 'bg-white hover:bg-blue-50/60 border-slate-200'}"><span class="truncate">${read.has(String(it.id)) ? '✓ [읽음] ' : '★ '}${st + idx + 1}. [${it.cat}] ${it.title}</span><span class="text-[11px] font-bold shrink-0">열기 ↗</span></a>`).join("");
     }
 
     async function fetchLiveNews() {
-      const feeds = [
-        { cat: "IT·AI", url: "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=ko&gl=KR&ceid=KR:ko" },
-        { cat: "경제", url: "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=ko&gl=KR&ceid=KR:ko" },
-        { cat: "스포츠", url: "https://news.google.com/rss/headlines/section/topic/SPORTS?hl=ko&gl=KR&ceid=KR:ko" },
-        { cat: "연예", url: "https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=ko&gl=KR&ceid=KR:ko" },
-        { cat: "해외뉴스", url: "https://news.google.com/rss/headlines/section/topic/WORLD?hl=ko&gl=KR&ceid=KR:ko" }
-      ];
+      const feeds = [{ cat: "IT·AI", url: "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=ko&gl=KR&ceid=KR:ko" }, { cat: "경제", url: "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=ko&gl=KR&ceid=KR:ko" }, { cat: "스포츠", url: "https://news.google.com/rss/headlines/section/topic/SPORTS?hl=ko&gl=KR&ceid=KR:ko" }, { cat: "연예", url: "https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=ko&gl=KR&ceid=KR:ko" }];
       let fetched = [];
       try {
-        const results = await Promise.allSettled(feeds.map(async f => {
-          const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(f.url)}`);
-          const data = await res.json();
-          return Array.isArray(data?.items) ? data.items.slice(0, 10).map((it, i) => ({ id: `rss_${f.cat}_${i}_${it.title.slice(0, 15)}`, cat: f.cat, title: it.title, link: it.link })) : [];
-        }));
-        results.forEach(r => { if (r.status === "fulfilled") fetched.push(...r.value); });
+        const res = await Promise.allSettled(feeds.map(async f => { const d = await (await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(f.url)}`)).json(); return Array.isArray(d?.items) ? d.items.slice(0, 8).map((it, i) => ({ id: `rss_${f.cat}_${i}_${it.title.slice(0, 12)}`, cat: f.cat, title: it.title, link: it.link })) : []; }));
+        res.forEach(r => { if (r.status === "fulfilled") fetched.push(...r.value); });
       } catch (e) {}
-      allNewsItems = [...fetched, ...BASE_CURATED_NEWS].slice(0, 250);
-      newsPage = 1;
-      renderNewsList();
+      allNewsItems = [...fetched, ...BASE_CURATED_NEWS].slice(0, 250); newsPage = 1; renderNewsList();
     }
 
-    function renderCommonsCategories() {
-      document.getElementById("commonsCategoryBar").innerHTML = COMMONS_CATEGORIES.map(cat => `
-        <button type="button" onclick="selectCommonsCategory('${cat}')"
-          class="cat-pill px-2.5 py-1 rounded-full border text-[11px] font-bold transition ${activeCommonsCat === cat ? 'active-pill' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-amber-50'}">${cat}</button>
-      `).join("");
-    }
-    function selectCommonsCategory(cat) { activeCommonsCat = cat; commonsPage = 1; renderCommonsCategories(); renderCommonsList(); }
+    function renderCommonsCategories() { document.getElementById("commonsCategoryBar").innerHTML = COMMONS_CATEGORIES.map(c => `<button type="button" onclick="selectCommonsCategory('${c}')" class="cat-pill px-2.5 py-1 rounded-full border text-[11px] font-bold ${activeCommonsCat === c ? 'active-pill' : 'bg-slate-50 text-slate-700 border-slate-200'}">${c}</button>`).join(""); }
+    function selectCommonsCategory(c) { activeCommonsCat = c; commonsPage = 1; renderCommonsCategories(); renderCommonsList(); }
     function getFilteredCommons() { return activeCommonsCat === "전체" ? COMMONS_ITEMS : COMMONS_ITEMS.filter(i => i.cat === activeCommonsCat); }
     function getBookmarkedCommons() { return JSON.parse(localStorage.getItem("cp_commons_bookmarks") || "[]"); }
-
     function renderBookmarkedCommons() {
-      const list = getBookmarkedCommons();
-      const box = document.getElementById("bookmarkedCommonsList");
-      box.innerHTML = list.length
-        ? list.map((b, idx) => `<div class="flex items-center justify-between gap-2 bg-white px-2 py-1 rounded border border-amber-200/70"><span class="truncate font-medium">★ [${b.cat || "상식"}] ${b.title}</span><button onclick="removeCommonsBookmark(${idx})" class="text-[10px] text-slate-400 hover:text-rose-600 shrink-0">삭제</button></div>`).join("")
-        : `<div class="text-slate-400">아직 즐겨찾기한 상식이 없습니다.</div>`;
+      const l = getBookmarkedCommons(), b = document.getElementById("bookmarkedCommonsList");
+      b.innerHTML = l.length ? l.map((x, i) => `<div class="flex items-center justify-between gap-2 bg-white px-2 py-1 rounded border border-amber-200/70"><span class="truncate">★ [${x.cat}] ${x.title}</span><button onclick="removeCommonsBookmark(${i})" class="text-[10px] text-slate-400">삭제</button></div>`).join("") : `<div class="text-slate-400">즐겨찾기 없음</div>`;
       renderCommonsList();
     }
-
     function toggleCommonsBookmarkById(id) {
-      const item = COMMONS_ITEMS.find(x => x.id === id);
-      if (!item) return;
-      const list = getBookmarkedCommons();
-      const idx = list.findIndex(x => x.title === item.title);
-      if (idx >= 0) list.splice(idx, 1);
-      else list.unshift({ cat: item.cat, title: item.title, body: item.body });
-      localStorage.setItem("cp_commons_bookmarks", JSON.stringify(list.slice(0, 80)));
-      renderBookmarkedCommons();
+      const item = COMMONS_ITEMS.find(x => x.id === id); if (!item) return;
+      const l = getBookmarkedCommons(), idx = l.findIndex(x => x.title === item.title);
+      if (idx >= 0) l.splice(idx, 1); else l.unshift({ cat: item.cat, title: item.title, body: item.body });
+      localStorage.setItem("cp_commons_bookmarks", JSON.stringify(l.slice(0, 80))); renderBookmarkedCommons();
     }
-
-    function removeCommonsBookmark(idx) {
-      const list = getBookmarkedCommons();
-      list.splice(idx, 1);
-      localStorage.setItem("cp_commons_bookmarks", JSON.stringify(list));
-      renderBookmarkedCommons();
-    }
-
-    function changeCommonsPage(delta) {
-      const totalPages = Math.max(1, Math.ceil(getFilteredCommons().length / COMMONS_PER_PAGE));
-      commonsPage = Math.min(totalPages, Math.max(1, commonsPage + delta));
-      renderCommonsList();
-    }
-
+    function removeCommonsBookmark(i) { const l = getBookmarkedCommons(); l.splice(i, 1); localStorage.setItem("cp_commons_bookmarks", JSON.stringify(l)); renderBookmarkedCommons(); }
+    function changeCommonsPage(d) { commonsPage = Math.min(Math.max(1, Math.ceil(getFilteredCommons().length / COMMONS_PER_PAGE)), Math.max(1, commonsPage + d)); renderCommonsList(); }
     function renderCommonsList() {
-      const filtered = getFilteredCommons();
-      const totalPages = Math.max(1, Math.ceil(filtered.length / COMMONS_PER_PAGE));
-      if (commonsPage > totalPages) commonsPage = totalPages;
-      document.getElementById("commonsCountBadge").textContent = `보유 ${filtered.length}개`;
-      document.getElementById("commonsPageInfo").textContent = `${commonsPage} / ${totalPages} 페이지`;
-      const bookmarks = getBookmarkedCommons();
-      const start = (commonsPage - 1) * COMMONS_PER_PAGE;
-      document.getElementById("commonsListContainer").innerHTML = filtered.slice(start, start + COMMONS_PER_PAGE).map(item => {
-        const isFav = bookmarks.some(b => b.title === item.title);
-        return `<div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 space-y-1"><div class="flex items-center justify-between gap-2"><span class="text-xs font-extrabold text-slate-900">◆ [${item.cat}] ${item.title}</span><button type="button" onclick="toggleCommonsBookmarkById('${item.id}')" class="text-[11px] font-bold px-2 py-0.5 rounded ${isFav ? 'bg-amber-400 text-slate-950' : 'bg-white text-amber-800 border border-amber-200'} shrink-0">${isFav ? '★ 저장됨' : '☆ 즐겨찾기'}</button></div><p class="text-xs text-slate-600 leading-snug">${item.body}</p></div>`;
+      const f = getFilteredCommons(), tp = Math.max(1, Math.ceil(f.length / COMMONS_PER_PAGE)); if (commonsPage > tp) commonsPage = tp;
+      document.getElementById("commonsCountBadge").textContent = `보유 ${f.length}개`; document.getElementById("commonsPageInfo").textContent = `${commonsPage} / ${tp} 페이지`;
+      const bm = getBookmarkedCommons(), st = (commonsPage - 1) * COMMONS_PER_PAGE;
+      document.getElementById("commonsListContainer").innerHTML = f.slice(st, st + COMMONS_PER_PAGE).map(it => {
+        const fav = bm.some(b => b.title === it.title);
+        return `<div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 space-y-1"><div class="flex items-center justify-between gap-2"><span class="text-xs font-extrabold">◆ [${it.cat}] ${it.title}</span><button type="button" onclick="toggleCommonsBookmarkById('${it.id}')" class="text-[11px] font-bold px-2 py-0.5 rounded ${fav ? 'bg-amber-400 text-slate-950' : 'bg-white text-amber-800 border border-amber-200'}">${fav ? '★ 저장됨' : '☆ 즐겨찾기'}</button></div><p class="text-xs text-slate-600">${it.body}</p></div>`;
       }).join("");
     }
 
     async function generateAiBriefing(type) {
       if (type === "commons") {
         const cat = activeCommonsCat === "전체" ? "영상·연출" : activeCommonsCat;
-        const text = await callGemini(`[${cat}] 분야 상식 3개를 각 항목마다 첫 줄 '제목: ...', 둘째 줄 '설명: ...' 형식으로 작성하세요.`, null);
-        const lines = text.split("\n").map(l => l.replace(/[★◆*#\[\]]/g, "").trim()).filter(Boolean);
-        for (let i = 0; i < lines.length; i += 2) {
-          COMMONS_ITEMS.unshift({ id: "ai_c_" + Date.now() + "_" + i, cat, title: (lines[i] || "상식").replace(/^제목\s*:\s*/i, ""), body: (lines[i + 1] || "").replace(/^설명\s*:\s*/i, "") });
-        }
-        commonsPage = 1;
-        renderCommonsList();
+        const lines = (await callGemini(`[${cat}] 상식 3개를 '제목: ...' / '설명: ...'로 작성하세요.`, null)).split("\n").map(l => l.replace(/[★◆*#\[\]]/g, "").trim()).filter(Boolean);
+        for (let i = 0; i < lines.length; i += 2) COMMONS_ITEMS.unshift({ id: "ac_" + Date.now() + "_" + i, cat, title: (lines[i] || "상식").replace(/^제목\s*:\s*/i, ""), body: (lines[i + 1] || "").replace(/^설명\s*:\s*/i, "") });
+        commonsPage = 1; renderCommonsList();
       } else {
         const cat = activeNewsCat === "전체" ? "뜨는뉴스" : activeNewsCat;
-        const text = await callGemini(`[${cat}] 분야 핵심 이슈 헤드라인 5개를 한 줄씩 작성하세요.`, null);
-        const lines = text.split("\n").map(l => l.replace(/^[★◆*\-\d.\s]+/, "").trim()).filter(Boolean).slice(0, 5);
-        allNewsItems = [...lines.map((title, i) => ({ id: "ai_n_" + Date.now() + "_" + i, cat, title, link: `https://search.naver.com/search.naver?where=news&query=${encodeURIComponent(title)}` })), ...allNewsItems].slice(0, 250);
-        newsPage = 1;
-        renderNewsList();
+        const lines = (await callGemini(`[${cat}] 헤드라인 5개를 한 줄씩 작성하세요.`, null)).split("\n").map(l => l.replace(/^[★◆*\-\d.\s]+/, "").trim()).filter(Boolean).slice(0, 5);
+        allNewsItems = [...lines.map((title, i) => ({ id: "an_" + Date.now() + "_" + i, cat, title, link: `https://search.naver.com/search.naver?where=news&query=${encodeURIComponent(title)}` })), ...allNewsItems].slice(0, 250);
+        newsPage = 1; renderNewsList();
       }
     }
 
-    // 쿠팡 · 5채널 · 유튜브 · Suno · 계산기 · API · 자료모아놓기
-    function refreshDailyCoupangPicks(shuffle = false) {
-      document.getElementById("dailyCoupangDateBadge").textContent = `📌 오늘(${new Date().toISOString().slice(0, 10)}) 추천 상품`;
-      const picks = shuffle ? [...DAILY_COUPANG_PICKS].sort(() => Math.random() - 0.5) : DAILY_COUPANG_PICKS;
-      document.getElementById("dailyCoupangPicksList").innerHTML = picks.map((p, i) => `<div class="bg-white rounded-lg px-2.5 py-2 border border-orange-200/70 flex items-center justify-between gap-2"><div class="min-w-0"><div class="font-bold text-slate-900 truncate">★ [${p.tag}] ${p.title}</div><div class="text-[11px] text-slate-500 truncate">${p.memo}</div></div><button type="button" onclick="applyDailyPick(${i})" class="px-2.5 py-1 rounded bg-orange-600 hover:bg-orange-700 text-white text-[11px] font-bold shrink-0">입력칸 넣기</button></div>`).join("");
+    function refreshDailyCoupangPicks(sh = false) {
+      const p = sh ? [...DAILY_COUPANG_PICKS].sort(() => Math.random() - 0.5) : DAILY_COUPANG_PICKS;
+      document.getElementById("dailyCoupangPicksList").innerHTML = p.map((x, i) => `<div class="bg-white rounded-lg px-2.5 py-2 border border-orange-200 flex items-center justify-between gap-2"><div class="min-w-0"><div class="font-bold truncate">★ [${x.tag}] ${x.title}</div><div class="text-[11px] text-slate-500 truncate">${x.memo}</div></div><button onclick="applyDailyPick(${i})" class="px-2 py-1 rounded bg-orange-600 text-white text-[11px] font-bold shrink-0">넣기</button></div>`).join("");
     }
-    function applyDailyPick(i) { const p = DAILY_COUPANG_PICKS[i]; if (!p) return; document.getElementById("cpProductName").value = p.title; document.getElementById("cpProductMemo").value = p.memo; if (!document.getElementById("cpProductUrl").value.trim()) document.getElementById("cpProductUrl").value = p.url; }
-    function validateCoupangLink() {
-      const u = document.getElementById("cpProductUrl").value.trim();
-      const m = document.getElementById("cpLinkCheckMsg");
-      if (!u) { m.textContent = "⚠️ 링크를 먼저 입력해 주세요."; return; }
-      m.textContent = u.includes("link.coupang.com") ? "✅ 정식 쿠팡 파트너스 단축 링크입니다. 게시 시 대가성 문구를 함께 표기하세요." : "ℹ️ 쿠팡 파트너스 단축 링크(link.coupang.com) 변환을 권장합니다.";
-    }
-    async function runCoupangAudit() {
-      const name = document.getElementById("cpProductName").value.trim();
-      if (!name) return alert("상품명을 입력해 주세요.");
-      await callGemini(`마크다운 기호(#, **, ---) 없이 '◆'와 '★'를 사용해 상품(${name})의 후킹 카피 5종, 타겟층, 심의 주의사항, 썸네일 문구 2안을 작성하세요.\n메모: ${document.getElementById("cpProductMemo").value}`, "cpAuditOutput");
-    }
-    function sendTo5Channels() {
-      document.getElementById("ch5Product").value = document.getElementById("cpProductName").value;
-      document.getElementById("ch5Details").value = `${document.getElementById("cpProductUrl").value}\n${document.getElementById("cpProductMemo").value}`;
-      selectTool("coupang_5ch");
-    }
-    async function generateChannelContent(type) {
-      const p = document.getElementById("ch5Product").value.trim();
-      if (!p) return alert("상품명을 입력해 주세요.");
-      const map = { blog: "블로그·티스토리 SEO 원고 + 사진 배치 가이드", insta: "인스타 카드뉴스 6장 + 캡션 + 해시태그", shorts: "틱톡·쇼츠 대본 + AI 이미지/영상 프롬프트" };
-      await callGemini(`마크다운 기호(#, **, ---) 없이 '◆'와 '★'를 사용해 [${map[type]}]을 작성하세요.\n상품: ${p}\n정보: ${document.getElementById("ch5Details").value}`, "ch5Output");
-    }
-    function openYoutubeChannelDirect() {
-      const t = document.getElementById("ytTargetInput").value.trim();
-      if (!t) return alert("채널명 또는 링크를 입력하세요.");
-      window.open(t.startsWith("http") ? t : `https://www.youtube.com/results?search_query=${encodeURIComponent(t)}`, "_blank", "noopener,noreferrer");
-    }
-    async function runYoutubeAnalysis() {
-      const t = document.getElementById("ytTargetInput").value.trim();
-      if (!t) return alert("대상 채널/영상을 입력하세요.");
-      await callGemini(`마크다운 기호(#, **, ---) 없이 '◆'와 '★'를 사용해 유튜브(${t}) 포지셔닝, 0~3초 후킹, 편집 호흡, 벤치마킹 아이디어 3가지를 분석하세요.\n메모: ${document.getElementById("ytExtraContext").value}`, "ytAnalysisOutput");
-    }
-    async function runSunoGenerator() {
-      const topic = document.getElementById("sunoTopic").value.trim();
-      if (!topic) return alert("곡 주제를 입력하세요.");
-      await callGemini(`마크다운 기호(#, **, ---) 없이 '◆'와 '★'를 사용해 Suno 스타일 태그(영문), 제목 3개, 구조화 가사를 작성하세요.\n주제: ${topic}\n장르: ${document.getElementById("sunoGenre").value}`, "sunoOutput");
-    }
-    function calculateScriptMetrics() {
-      const t = document.getElementById("scriptCalcInput").value;
-      const noSpace = t.replace(/\s+/g, "").length;
-      document.getElementById("charWithSpace").textContent = `${t.length.toLocaleString()}자`;
-      document.getElementById("charNoSpace").textContent = `${noSpace.toLocaleString()}자`;
-      document.getElementById("timeNormal").textContent = `${(noSpace / 5.5).toFixed(1)}초`;
-      document.getElementById("timeFast").textContent = `${(noSpace / 6.5).toFixed(1)}초`;
-    }
-    function formatSecondsToHms(sec) {
-      const s = Math.max(0, Math.floor(sec));
-      const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), rem = s % 60;
-      return h > 0 ? `${h}시간 ${m}분 ${rem}초` : (m > 0 ? `${m}분 ${rem}초` : `${rem}초`);
-    }
-    function calculateFromTimeInputs() {
-      const total = (Number(document.getElementById("inputHours").value) || 0) * 3600 + (Number(document.getElementById("inputMinutes").value) || 0) * 60 + (Number(document.getElementById("inputSeconds").value) || 0);
-      const spc = Math.max(1, Number(document.getElementById("secPerCutInput").value) || 5);
-      const cuts = total > 0 ? Math.ceil(total / spc) : 0;
-      document.getElementById("targetCuts").value = cuts;
-      document.getElementById("timeToCutSummary").textContent = `총 ${total}초 (${formatSecondsToHms(total)}) → 약 ${cuts}컷 필요 (1컷 ${spc}초 기준)`;
-      calculateCredits();
-    }
-    function handleEngineSelectChange() { const sel = document.getElementById("engineCreditCost"); if (sel.value !== "custom") document.getElementById("customCostInput").value = sel.value; calculateCredits(); }
-    function calculateCredits() {
-      const total = Number(document.getElementById("totalCredits").value) || 0;
-      const cost = Math.max(1, Number(document.getElementById("customCostInput").value) || 1);
-      const target = Math.max(0, Number(document.getElementById("targetCuts").value) || 0);
-      const done = Math.max(0, Number(document.getElementById("doneCuts").value) || 0);
-      const spc = Math.max(1, Number(document.getElementById("secPerCutInput").value) || 5);
-      const maxCuts = Math.floor(total / cost);
-      const needed = target * cost;
-      const diff = total - needed;
-      const pct = target > 0 ? Math.min(100, (done / target) * 100).toFixed(1) : "0.0";
-      document.getElementById("maxPossibleCuts").textContent = `${maxCuts}컷 (${formatSecondsToHms(maxCuts * spc)})`;
-      document.getElementById("neededCredits").textContent = `${needed.toLocaleString()} (${diff >= 0 ? "여유 " + diff.toLocaleString() : "부족 " + Math.abs(diff).toLocaleString()})`;
-      document.getElementById("completionRateText").textContent = `${pct}%`;
-    }
+    function applyDailyPick(i) { const x = DAILY_COUPANG_PICKS[i]; if (!x) return; document.getElementById("cpProductName").value = x.title; document.getElementById("cpProductMemo").value = x.memo; if (!document.getElementById("cpProductUrl").value.trim()) document.getElementById("cpProductUrl").value = x.url; }
+    function validateCoupangLink() { const u = document.getElementById("cpProductUrl").value.trim(); document.getElementById("cpLinkCheckMsg").textContent = !u ? "⚠️ 링크를 입력하세요." : (u.includes("link.coupang.com") ? "✅ 정식 파트너스 단축 링크입니다." : "ℹ️ link.coupang.com 변환을 권장합니다."); }
+    async function runCoupangAudit() { const n = document.getElementById("cpProductName").value.trim(); if (!n) return alert("상품명 입력"); await callGemini(`마크다운 기호 없이 '◆'와 '★'로 후킹 카피 5종, 타겟, 심의 주의사항을 작성하세요.\n상품: ${n}\n메모: ${document.getElementById("cpProductMemo").value}`, "cpAuditOutput"); }
+    function sendTo5Channels() { document.getElementById("ch5Product").value = document.getElementById("cpProductName").value; document.getElementById("ch5Details").value = `${document.getElementById("cpProductUrl").value}\n${document.getElementById("cpProductMemo").value}`; selectTool("coupang_5ch"); }
+    async function generateChannelContent(t) { const p = document.getElementById("ch5Product").value.trim(); if (!p) return alert("상품명 입력"); const m = { blog: "블로그·티스토리 원고", insta: "인스타 카드뉴스", shorts: "쇼츠 대본·프롬프트" }; await callGemini(`마크다운 기호 없이 '◆'와 '★'로 [${m[t]}] 작성:\n${p}\n${document.getElementById("ch5Details").value}`, "ch5Output"); }
+    function openYoutubeChannelDirect() { const t = document.getElementById("ytTargetInput").value.trim(); if (t) window.open(t.startsWith("http") ? t : `https://www.youtube.com/results?search_query=${encodeURIComponent(t)}`, "_blank", "noopener,noreferrer"); }
+    async function runYoutubeAnalysis() { const t = document.getElementById("ytTargetInput").value.trim(); if (!t) return alert("대상 입력"); await callGemini(`마크다운 기호 없이 '◆'와 '★'로 유튜브(${t}) 분석 리포트 작성:\n${document.getElementById("ytExtraContext").value}`, "ytAnalysisOutput"); }
+    async function runSunoGenerator() { const t = document.getElementById("sunoTopic").value.trim(); if (!t) return alert("주제 입력"); await callGemini(`마크다운 기호 없이 '◆'와 '★'로 Suno 태그·가사 작성:\n주제: ${t}\n장르: ${document.getElementById("sunoGenre").value}`, "sunoOutput"); }
+
+    function calculateScriptMetrics() { const t = document.getElementById("scriptCalcInput").value, ns = t.replace(/\s+/g, "").length; document.getElementById("charWithSpace").textContent = `${t.length.toLocaleString()}자`; document.getElementById("charNoSpace").textContent = `${ns.toLocaleString()}자`; document.getElementById("timeNormal").textContent = `${(ns / 5.5).toFixed(1)}초`; document.getElementById("timeFast").textContent = `${(ns / 6.5).toFixed(1)}초`; }
+    function formatSecondsToHms(s) { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60; return h > 0 ? `${h}시간 ${m}분 ${r}초` : (m > 0 ? `${m}분 ${r}초` : `${r}초`); }
+    function calculateFromTimeInputs() { const tot = (Number(document.getElementById("inputHours").value) || 0) * 3600 + (Number(document.getElementById("inputMinutes").value) || 0) * 60 + (Number(document.getElementById("inputSeconds").value) || 0), spc = Math.max(1, Number(document.getElementById("secPerCutInput").value) || 5), c = tot > 0 ? Math.ceil(tot / spc) : 0; document.getElementById("targetCuts").value = c; document.getElementById("timeToCutSummary").textContent = `총 ${tot}초 (${formatSecondsToHms(tot)}) → 약 ${c}컷 필요`; calculateCredits(); }
+    function handleEngineSelectChange() { const s = document.getElementById("engineCreditCost"); if (s.value !== "custom") document.getElementById("customCostInput").value = s.value; calculateCredits(); }
+    function calculateCredits() { const tot = Number(document.getElementById("totalCredits").value) || 0, cost = Math.max(1, Number(document.getElementById("customCostInput").value) || 1), tgt = Math.max(0, Number(document.getElementById("targetCuts").value) || 0), dn = Math.max(0, Number(document.getElementById("doneCuts").value) || 0), spc = Math.max(1, Number(document.getElementById("secPerCutInput").value) || 5), mc = Math.floor(tot / cost), nd = tgt * cost, df = tot - nd; document.getElementById("maxPossibleCuts").textContent = `${mc}컷 (${formatSecondsToHms(mc * spc)})`; document.getElementById("neededCredits").textContent = `${nd.toLocaleString()} (${df >= 0 ? "여유 " + df.toLocaleString() : "부족 " + Math.abs(df).toLocaleString()})`; document.getElementById("completionRateText").textContent = `${tgt > 0 ? Math.min(100, (dn / tgt) * 100).toFixed(1) : "0.0"}%`; }
 
     async function callGemini(promptText, targetId) {
-      const apiKey = localStorage.getItem("cp_gemini_key");
-      if (!apiKey) { openApiModal(); throw new Error("API 키 미등록"); }
-      const model = document.getElementById("geminiModelSelect").value || "gemini-3.5-flash-lite";
-      const outEl = targetId ? document.getElementById(targetId) : null;
-      if (outEl) outEl.value = "★ AI가 정밀 분석 및 생성 중입니다...";
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
-      });
-      const data = await res.json();
-      if (!res.ok) { const msg = data?.error?.message || "API 호출 오류"; if (outEl) outEl.value = "◆ 오류 안내\n★ " + msg; throw new Error(msg); }
-      const formatted = prettifyOutputText(data?.candidates?.[0]?.content?.parts?.[0]?.text || "");
-      if (outEl) outEl.value = formatted;
-
-      const key = "cp_usage_" + new Date().toISOString().slice(0, 10);
-      const stats = JSON.parse(localStorage.getItem(key) || '{"count":0,"chars":0}');
-      stats.count += 1; stats.chars += formatted.length;
-      localStorage.setItem(key, JSON.stringify(stats));
-      updateUsageDisplay();
-      return formatted;
+      const k = localStorage.getItem("cp_gemini_key"); if (!k) { openApiModal(); throw new Error("API 키 미등록"); }
+      const m = document.getElementById("geminiModelSelect").value || "gemini-3.5-flash-lite", out = targetId ? document.getElementById(targetId) : null;
+      if (out) out.value = "★ AI가 생성 중입니다...";
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(k)}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] }) });
+      const d = await r.json(); if (!r.ok) { const msg = d?.error?.message || "오류"; if (out) out.value = "◆ 오류\n★ " + msg; throw new Error(msg); }
+      const f = prettifyOutputText(d?.candidates?.[0]?.content?.parts?.[0]?.text || ""); if (out) out.value = f;
+      const uk = "cp_usage_" + new Date().toISOString().slice(0, 10), st = JSON.parse(localStorage.getItem(uk) || '{"count":0,"chars":0}'); st.count += 1; st.chars += f.length; localStorage.setItem(uk, JSON.stringify(st)); updateUsageDisplay(); return f;
     }
-
-    function updateUsageDisplay() {
-      const raw = localStorage.getItem("cp_usage_" + new Date().toISOString().slice(0, 10));
-      const s = raw ? JSON.parse(raw) : { count: 0, chars: 0 };
-      document.getElementById("usageCountText").textContent = `${s.count}회`;
-      document.getElementById("usageCharsText").textContent = `${s.chars.toLocaleString()}자`;
-      document.getElementById("usageTokensText").textContent = `약 ${Math.round(s.chars * 0.7).toLocaleString()} tokens`;
-      document.getElementById("usageBar").style.width = `${Math.min(100, (s.count / 500) * 100)}%`;
-    }
+    function updateUsageDisplay() { const st = JSON.parse(localStorage.getItem("cp_usage_" + new Date().toISOString().slice(0, 10)) || '{"count":0,"chars":0}'); document.getElementById("usageCountText").textContent = `${st.count}회`; document.getElementById("usageCharsText").textContent = `${st.chars.toLocaleString()}자`; document.getElementById("usageTokensText").textContent = `약 ${Math.round(st.chars * 0.7).toLocaleString()} tokens`; document.getElementById("usageBar").style.width = `${Math.min(100, (st.count / 500) * 100)}%`; }
     function resetUsageStats() { localStorage.removeItem("cp_usage_" + new Date().toISOString().slice(0, 10)); updateUsageDisplay(); }
 
-    async function copyText(id) {
-      const el = document.getElementById(id);
-      if (!el?.value?.trim()) return alert("복사할 내용이 없습니다.");
-      await navigator.clipboard.writeText(el.value);
-      alert("클립보드에 복사되었습니다!");
-    }
-    async function copyAndOpen(id, url) {
-      const el = document.getElementById(id);
-      if (el?.value?.trim()) await navigator.clipboard.writeText(el.value);
-      window.open(url, "_blank", "noopener,noreferrer");
-    }
-    function downloadTextFile(id, filename) {
-      const t = document.getElementById(id).value;
-      if (!t.trim()) return alert("저장할 내용이 없습니다.");
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([t], { type: "text/plain;charset=utf-8" }));
-      a.download = filename; a.click();
-    }
-
+    async function copyText(id) { const el = document.getElementById(id); if (!el?.value?.trim()) return alert("내용 없음"); await navigator.clipboard.writeText(el.value); alert("복사되었습니다!"); }
+    async function copyAndOpen(id, url) { const el = document.getElementById(id); if (el?.value?.trim()) await navigator.clipboard.writeText(el.value); window.open(url, "_blank", "noopener,noreferrer"); }
+    function downloadTextFile(id, fn) { const t = document.getElementById(id).value; if (!t.trim()) return; const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([t], { type: "text/plain;charset=utf-8" })); a.download = fn; a.click(); }
     function openApiModal() { document.getElementById("modalGeminiKey").value = localStorage.getItem("cp_gemini_key") || ""; document.getElementById("apiModal").classList.replace("hidden", "flex"); }
     function closeApiModal() { document.getElementById("apiModal").classList.replace("flex", "hidden"); }
     function saveApiKeys() { const k = document.getElementById("modalGeminiKey").value.trim(); if (k) localStorage.setItem("cp_gemini_key", k); refreshApiStatus(); closeApiModal(); }
     function clearAllKeys() { localStorage.removeItem("cp_gemini_key"); refreshApiStatus(); }
-    function refreshApiStatus() {
-      const k = localStorage.getItem("cp_gemini_key");
-      const b = document.getElementById("apiStatusBadge");
-      b.textContent = k ? "Gemini API 연결됨 ✓" : "Gemini API 미등록";
-      b.className = k ? "text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700" : "text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700";
-    }
+    function refreshApiStatus() { const k = localStorage.getItem("cp_gemini_key"), b = document.getElementById("apiStatusBadge"); b.textContent = k ? "Gemini API 연결됨 ✓" : "Gemini API 미등록"; b.className = k ? "text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700" : "text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700"; }
     function saveModelPreference() { localStorage.setItem("cp_gemini_model", document.getElementById("geminiModelSelect").value); }
-    function saveAiLimitMemos() {
-      localStorage.setItem("cp_memo_gpt", document.getElementById("memoLimitGpt").value);
-      localStorage.setItem("cp_memo_gem", document.getElementById("memoLimitGemini").value);
-      localStorage.setItem("cp_memo_cld", document.getElementById("memoLimitClaude").value);
-    }
-
-    function saveEmptySlot1() {
-      localStorage.setItem("cp_s1_n", document.getElementById("slot1NameInput").value);
-      localStorage.setItem("cp_s1_u", document.getElementById("slot1UrlInput").value);
-      document.getElementById("emptySlot1Title").textContent = document.getElementById("slot1NameInput").value || "예비 링크버튼";
-    }
+    function saveAiLimitMemos() { localStorage.setItem("cp_memo_gpt", document.getElementById("memoLimitGpt").value); localStorage.setItem("cp_memo_gem", document.getElementById("memoLimitGemini").value); localStorage.setItem("cp_memo_cld", document.getElementById("memoLimitClaude").value); }
+    function saveEmptySlot1() { localStorage.setItem("cp_s1_n", document.getElementById("slot1NameInput").value); localStorage.setItem("cp_s1_u", document.getElementById("slot1UrlInput").value); document.getElementById("emptySlot1Title").textContent = document.getElementById("slot1NameInput").value || "예비 링크버튼"; }
     function openEmptySlot1Url() { const u = document.getElementById("slot1UrlInput").value.trim(); if (u) window.open(u, "_blank", "noopener,noreferrer"); }
-
-    function updateArchiveCountBadge() {
-      const lines = document.getElementById("archiveNotesBox").value.split("\n").map(l => l.trim()).filter(Boolean);
-      document.getElementById("archiveCountBadge").textContent = `${Math.min(250, lines.length)} / 250개`;
-    }
+    function updateArchiveCountBadge() { document.getElementById("archiveCountBadge").textContent = `${Math.min(250, document.getElementById("archiveNotesBox").value.split("\n").filter(Boolean).length)} / 250개`; }
     function saveArchiveFromTextarea() { updateArchiveCountBadge(); localStorage.setItem("cp_materials_archive", document.getElementById("archiveNotesBox").value); }
-    function appendArchiveItem() {
-      const t = document.getElementById("archiveTitleInput").value.trim(), l = document.getElementById("archiveLinkInput").value.trim();
-      if (!t && !l) return;
-      const box = document.getElementById("archiveNotesBox");
-      box.value = `★ [${new Date().toLocaleDateString("ko-KR")}] ${t ? t + " - " : ""}${l}\n` + box.value;
-      saveArchiveFromTextarea();
-      document.getElementById("archiveTitleInput").value = ""; document.getElementById("archiveLinkInput").value = "";
-    }
+    function appendArchiveItem() { const t = document.getElementById("archiveTitleInput").value.trim(), l = document.getElementById("archiveLinkInput").value.trim(); if (!t && !l) return; const b = document.getElementById("archiveNotesBox"); b.value = `★ [${new Date().toLocaleDateString("ko-KR")}] ${t ? t + " - " : ""}${l}\n` + b.value; saveArchiveFromTextarea(); document.getElementById("archiveTitleInput").value = ""; document.getElementById("archiveLinkInput").value = ""; }
 
     window.addEventListener("DOMContentLoaded", () => {
-      renderQuickLinks();
-      refreshDailyCoupangPicks(false);
-      fetchLiveRatesAndWeather();
-      refreshApiStatus();
-      updateUsageDisplay();
-      initDramaSelectors();
-      calculateFromTimeInputs();
-      renderNewsCategories();
-      fetchLiveNews();
-      renderCommonsCategories();
-      renderBookmarkedCommons();
-      renderCommonsList();
-
+      renderQuickLinks(); refreshDailyCoupangPicks(false); fetchLiveRatesAndWeather(); refreshApiStatus(); updateUsageDisplay();
+      initDramaSelectors(); calculateFromTimeInputs(); renderNewsCategories(); fetchLiveNews(); renderCommonsCategories(); renderBookmarkedCommons(); renderCommonsList();
       setInterval(updateAllWorldClocks, 1000);
-      const prevVisit = localStorage.getItem("cp_last_visit_at");
-      const nowStr = new Date().toLocaleString("ko-KR");
-      localStorage.setItem("cp_last_visit_at", nowStr);
-      document.getElementById("visitStampText").textContent = prevVisit ? `🕒 현재 접속: ${nowStr} | 직전 방문: ${prevVisit}` : `🕒 첫 접속: ${nowStr}`;
-
+      const prev = localStorage.getItem("cp_last_visit_at"), now = new Date().toLocaleString("ko-KR");
+      localStorage.setItem("cp_last_visit_at", now);
+      document.getElementById("visitStampText").textContent = prev ? `🕒 현재 접속: ${now} | 직전 방문: ${prev}` : `🕒 첫 접속: ${now}`;
       document.getElementById("memoLimitGpt").value = localStorage.getItem("cp_memo_gpt") || "";
       document.getElementById("memoLimitGemini").value = localStorage.getItem("cp_memo_gem") || "";
       document.getElementById("memoLimitClaude").value = localStorage.getItem("cp_memo_cld") || "";
