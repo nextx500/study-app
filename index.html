@@ -16,171 +16,165 @@
 </head>
 <body class="min-h-screen pb-20">
 
-  <!-- 1. 상단 헤더: 제목 + API 상태 + 설명서 -->
+  <!-- 1. 상단 헤더: 1번째 줄(제목 좌측 / API 상태·등록·설명서 우측 정렬) + 사용량 바 -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex flex-wrap items-center gap-2.5">
-        <button onclick="goHomeView()" class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 hover:text-blue-600 transition text-left">
-          🚀 AI 크리에이터 · 커머스 통합 작업실
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-4 py-2.5 flex items-center justify-between gap-2">
+      <button type="button" onclick="goHomeView()" class="text-sm sm:text-xl font-extrabold tracking-tight text-slate-900 hover:text-blue-600 transition text-left truncate">
+        🚀 AI 크리에이터 · 커머스 통합 작업실
+      </button>
+
+      <div class="flex items-center justify-end gap-1.5 sm:gap-2 shrink-0">
+        <span id="apiStatusBadge" class="hidden sm:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-700">Gemini API 미등록</span>
+        <button type="button" onclick="openApiModal()" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-[11px] sm:text-xs font-extrabold touch-manipulation shrink-0">
+          🔑 API 등록 · 설명서
         </button>
-        <span id="apiStatusBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700">Gemini API 미등록</span>
-        <button onclick="openApiModal()" class="text-xs font-semibold text-blue-600 hover:underline">API 키 설정 & 초보자 설명서</button>
       </div>
     </div>
 
-    <!-- 2. 오늘 API 사용량 바 -->
-    <div class="bg-slate-50/90 border-t border-slate-100">
-      <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex flex-wrap items-center gap-2.5">
-          <span class="font-bold text-slate-700">📊 오늘 API 사용량:</span>
-          <span>호출 <strong id="usageCountText" class="text-blue-700">0회</strong></span>
-          <span>출력 <strong id="usageCharsText" class="text-slate-800">0자</strong></span>
-          <span>추정 <strong id="usageTokensText" class="text-slate-600">약 0 tokens</strong></span>
-          <div class="w-24 sm:w-28 h-2 bg-slate-200 rounded-full overflow-hidden"><div id="usageBar" class="h-full bg-blue-600 transition-all" style="width:0%"></div></div>
+    <!-- 오늘 API 사용량: 모바일 최대 2줄 / 넓은 화면 1줄로 정렬 -->
+    <div class="bg-slate-50/95 border-t border-slate-100">
+      <div class="max-w-7xl mx-auto px-3.5 sm:px-4 py-1.5 flex items-center justify-between gap-2 text-[11px] sm:text-xs">
+        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 min-w-0">
+          <span class="font-bold text-slate-700 shrink-0">📊 오늘 사용량:</span>
+          <span class="shrink-0">호출 <strong id="usageCountText" class="text-blue-700">0회</strong></span>
+          <span class="shrink-0">출력 <strong id="usageCharsText" class="text-slate-800">0자</strong></span>
+          <span class="hidden sm:inline shrink-0">추정 <strong id="usageTokensText" class="text-slate-600">약 0 tokens</strong></span>
+          <div class="w-16 sm:w-28 h-1.5 sm:h-2 bg-slate-200 rounded-full overflow-hidden shrink-0">
+            <div id="usageBar" class="h-full bg-blue-600 transition-all" style="width:0%"></div>
+          </div>
         </div>
-        <button onclick="resetUsageStats()" class="text-[11px] text-slate-500 hover:text-rose-600 underline">오늘 카운트 초기화</button>
+        <button type="button" onclick="resetUsageStats()" class="text-[11px] font-semibold text-slate-500 hover:text-rose-600 underline shrink-0">
+          초기화
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 pt-4 space-y-4">
+  <main class="max-w-7xl mx-auto px-3.5 sm:px-4 pt-3.5 space-y-3.5">
 
-    <!-- 3. 한국시간·날씨·환율 한 줄 + 그 밑 모델 선택 + 카카오톡/네이버 빠른 버튼 -->
-    <section class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm space-y-2.5">
-      <!-- 한국시간 + 현재온도(날씨) + 환율 한 줄 배치 -->
-      <div class="grid grid-cols-3 gap-1.5 text-center text-xs">
+    <!-- 2. 한국시간·날씨·환율 한 줄 + 모델 선택 + 빠른 링크 -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-3.5 shadow-sm space-y-2">
+      <div class="grid grid-cols-3 gap-1.5 text-center text-[11px] sm:text-xs">
         <div id="liveClock" class="font-extrabold text-slate-900 bg-slate-100 px-2 py-1.5 rounded-lg truncate">한국 00:00</div>
         <div id="weatherBrief" class="font-bold text-sky-800 bg-sky-50 border border-sky-100 px-2 py-1.5 rounded-lg truncate">서울 확인중</div>
         <div id="quickRateBadge" class="font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-1.5 rounded-lg truncate">USD 1,430원</div>
       </div>
 
-      <!-- 날씨·환율 밑칸 모델 선택 -->
-      <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-1.5">
-        <label for="geminiModelSelect" class="text-xs font-extrabold text-slate-700 shrink-0">🤖 AI 작업 모델:</label>
-        <select id="geminiModelSelect" onchange="saveModelPreference()" class="w-full sm:w-auto rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-slate-800">
+      <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200/80 rounded-xl px-2.5 py-1.5">
+        <label for="geminiModelSelect" class="text-[11px] sm:text-xs font-extrabold text-slate-700 shrink-0">🤖 AI 모델:</label>
+        <select id="geminiModelSelect" onchange="saveModelPreference()" class="w-full sm:w-auto rounded-lg border border-slate-300 bg-white px-2 py-1 text-[11px] sm:text-xs font-bold text-slate-800">
           <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (빠름·고한도)</option>
           <option value="gemini-3.8-flash">Gemini 3.8 Flash (균형형)</option>
           <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (고정밀)</option>
         </select>
       </div>
 
-      <!-- 카카오톡 · 네이버 · 유튜브 등 빠른 바로가기 버튼들 -->
       <div id="quickLinksContainer" class="space-y-1.5"></div>
     </section>
 
-    <!-- 4. 핵심 작업 도구 선택 (3열 × 3줄 = 9개 카드 + 4번째 줄 한도 버튼 3개) -->
-    <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+    <!-- 3. 핵심 작업 도구 선택: 최소 2칸(모바일) / 4칸×2줄(넓은 화면, 예비버튼 제거) + 4번째 줄 한도 버튼 3개 -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm space-y-2.5">
       <div class="flex items-center justify-between">
-        <span class="text-xs font-extrabold text-slate-800">핵심 작업 도구 선택 (3열 빠른 실행)</span>
+        <span class="text-xs font-extrabold text-slate-800">핵심 작업 도구 선택</span>
         <span class="text-[11px] text-slate-400 hidden sm:inline">버튼을 누르면 아래 작업창이 즉시 전환됩니다</span>
       </div>
 
-      <!-- 1~3번째 줄: 3열 카드 9개 -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-        <button id="btn-coupang_check" onclick="selectTool('coupang_check')" class="tool-card active flex items-center gap-3 p-3 rounded-xl border-2 border-blue-500 bg-white text-left transition">
-          <div class="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center text-lg shrink-0">🛒</div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+        <button type="button" id="btn-coupang_check" onclick="selectTool('coupang_check')" class="tool-card active flex items-center gap-2 p-2.5 rounded-xl border-2 border-blue-500 bg-white text-left transition min-w-0">
+          <span class="text-base shrink-0">🛒</span>
           <div class="min-w-0">
-            <div class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">쿠팡파트너스 & 링크검수</div>
-            <div class="text-[11px] text-slate-500 truncate">상품 분석 · 1줄 후킹 검수 · 링크 점검</div>
+            <div class="text-xs font-extrabold text-slate-900 truncate">쿠팡 링크검수</div>
+            <div class="text-[10px] text-slate-500 truncate">상품 분석 · 후킹 카피</div>
           </div>
         </button>
 
-        <button id="btn-coupang_5ch" onclick="selectTool('coupang_5ch')" class="tool-card flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-white text-left transition">
-          <div class="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center text-lg shrink-0">📦</div>
+        <button type="button" id="btn-coupang_5ch" onclick="selectTool('coupang_5ch')" class="tool-card flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white text-left transition min-w-0">
+          <span class="text-base shrink-0">📦</span>
           <div class="min-w-0">
-            <div class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">쿠팡 5채널 가공 패키지</div>
-            <div class="text-[11px] text-slate-500 truncate">블로그·인스타·틱톡·유튜브 + 고정댓글</div>
+            <div class="text-xs font-extrabold text-slate-900 truncate">5채널 자동원고</div>
+            <div class="text-[10px] text-slate-500 truncate">블로그·인스타·쇼츠</div>
           </div>
         </button>
 
-        <button id="btn-custom_slot" onclick="selectTool('custom_slot')" class="tool-card flex items-center gap-3 p-3 rounded-xl border border-dashed border-slate-300 bg-slate-50/60 hover:bg-white text-left transition">
-          <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-lg font-bold text-slate-500 shrink-0">+</div>
+        <button type="button" id="btn-shorts_drama" onclick="selectTool('shorts_drama')" class="tool-card flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white text-left transition min-w-0">
+          <span class="text-base shrink-0">🎬</span>
           <div class="min-w-0">
-            <div id="emptySlot1Title" class="text-xs sm:text-sm font-extrabold text-slate-700 truncate">예비 버튼 (슬롯 1)</div>
-            <div class="text-[11px] text-slate-400 truncate">클릭하여 나만의 메모·링크 기능 연결</div>
+            <div class="text-xs font-extrabold text-slate-900 truncate">숏츠 드라마 5단계</div>
+            <div class="text-[10px] text-slate-500 truncate">기획·회차별 콘티·완성</div>
           </div>
         </button>
 
-        <button id="btn-shorts_drama" onclick="selectTool('shorts_drama')" class="tool-card flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-white text-left transition">
-          <div class="w-10 h-10 rounded-xl bg-purple-50 flex items-center justify-center text-lg shrink-0">🎬</div>
+        <button type="button" id="btn-yt_analyzer" onclick="selectTool('yt_analyzer')" class="tool-card flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white text-left transition min-w-0">
+          <span class="text-base shrink-0">📺</span>
           <div class="min-w-0">
-            <div class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">숏츠 드라마 5단계 빌더</div>
-            <div class="text-[11px] text-slate-500 truncate">시놉시스 → 초안 → 심화 → 콘티 → 완성</div>
+            <div class="text-xs font-extrabold text-slate-900 truncate">유튜브 분석기</div>
+            <div class="text-[10px] text-slate-500 truncate">채널/URL 정밀 분석</div>
           </div>
         </button>
 
-        <button id="btn-yt_analyzer" onclick="selectTool('yt_analyzer')" class="tool-card flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-white text-left transition">
-          <div class="w-10 h-10 rounded-xl bg-rose-50 flex items-center justify-center text-lg shrink-0">📺</div>
+        <button type="button" id="btn-suno_lyrics" onclick="selectTool('suno_lyrics')" class="tool-card flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white text-left transition min-w-0">
+          <span class="text-base shrink-0">🎵</span>
           <div class="min-w-0">
-            <div class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">유튜브 채널·링크 분석기</div>
-            <div class="text-[11px] text-slate-500 truncate">채널명/URL 입력 → 정밀 분석 & 벤치마킹</div>
+            <div class="text-xs font-extrabold text-slate-900 truncate">Suno 가사·태그</div>
+            <div class="text-[10px] text-slate-500 truncate">구조화 가사 & 태그</div>
           </div>
         </button>
 
-        <button id="btn-suno_lyrics" onclick="selectTool('suno_lyrics')" class="tool-card flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-white text-left transition">
-          <div class="w-10 h-10 rounded-xl bg-violet-50 flex items-center justify-center text-lg shrink-0">🎵</div>
+        <button type="button" id="btn-script_calc" onclick="selectTool('script_calc')" class="tool-card flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white text-left transition min-w-0">
+          <span class="text-base shrink-0">⏱️</span>
           <div class="min-w-0">
-            <div class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">노래가사 태그 생성기</div>
-            <div class="text-[11px] text-slate-500 truncate">Suno AI 구조화 가사 & 스타일 태그</div>
+            <div class="text-xs font-extrabold text-slate-900 truncate">대본시간 계산</div>
+            <div class="text-[10px] text-slate-500 truncate">예상 초수 & 글자수</div>
           </div>
         </button>
 
-        <button id="btn-script_calc" onclick="selectTool('script_calc')" class="tool-card flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-white text-left transition">
-          <div class="w-10 h-10 rounded-xl bg-cyan-50 flex items-center justify-center text-lg shrink-0">⏱️</div>
+        <button type="button" id="btn-credit_calc" onclick="selectTool('credit_calc')" class="tool-card flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white text-left transition min-w-0">
+          <span class="text-base shrink-0">🧮</span>
           <div class="min-w-0">
-            <div class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">쇼츠·릴스 대본 (시간/글자수)</div>
-            <div class="text-[11px] text-slate-500 truncate">낭독 속도별 예상 초수 & 공백 포함/제외</div>
+            <div class="text-xs font-extrabold text-slate-900 truncate">크레딧·완료율</div>
+            <div class="text-[10px] text-slate-500 truncate">엔진별 컷·크레딧 계산</div>
           </div>
         </button>
 
-        <button id="btn-credit_calc" onclick="selectTool('credit_calc')" class="tool-card flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-white text-left transition">
-          <div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-lg shrink-0">🧮</div>
+        <button type="button" id="btn-exchange_calc" onclick="selectTool('exchange_calc')" class="tool-card flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white text-left transition min-w-0">
+          <span class="text-base shrink-0">💱</span>
           <div class="min-w-0">
-            <div class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">크레딧 & 완료율 계산기</div>
-            <div class="text-[11px] text-slate-500 truncate">힉스필드 기본엔진 · 전 모델 · 직접입력</div>
-          </div>
-        </button>
-
-        <button id="btn-exchange_calc" onclick="selectTool('exchange_calc')" class="tool-card flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-white text-left transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center text-lg shrink-0">💱</div>
-          <div class="min-w-0">
-            <div class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">환율 계산기 (18개국·시차)</div>
-            <div class="text-[11px] text-slate-500 truncate">국가별 동시 환산 · 표준시(UTC) · 한국 시차</div>
+            <div class="text-xs font-extrabold text-slate-900 truncate">환율·세계시차</div>
+            <div class="text-[10px] text-slate-500 truncate">18개국 환산 & 표준시</div>
           </div>
         </button>
       </div>
 
-      <!-- 4번째 줄: ChatGPT 한도 / Gemini 한도 / Claude 한도 로고 버튼 3개 -->
+      <!-- 한도 확인 버튼 3개 -->
       <div class="grid grid-cols-3 gap-2 pt-1 border-t border-slate-100">
         <a href="https://chatgpt.com/#settings/Billing" target="_blank" rel="noopener noreferrer"
-          class="flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50/80 hover:bg-emerald-100 text-xs font-extrabold text-emerald-950 transition truncate">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zm3.6 13.9a2.4 2.4 0 0 1-3.3.9l-2.1-1.2-2.1 1.2a2.4 2.4 0 0 1-3.3-.9 2.39 2.39 0 0 1 .9-3.3l2.1-1.2V9a2.4 2.4 0 0 1 4.8 0v2.4l2.1 1.2a2.39 2.39 0 0 1 .9 3.3z"/></svg>
+          class="flex items-center justify-center gap-1.5 px-2 py-2 rounded-xl border border-emerald-200 bg-emerald-50/80 hover:bg-emerald-100 text-[11px] sm:text-xs font-extrabold text-emerald-950 transition truncate">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zm3.6 13.9a2.4 2.4 0 0 1-3.3.9l-2.1-1.2-2.1 1.2a2.4 2.4 0 0 1-3.3-.9 2.39 2.39 0 0 1 .9-3.3l2.1-1.2V9a2.4 2.4 0 0 1 4.8 0v2.4l2.1 1.2a2.39 2.39 0 0 1 .9 3.3z"/></svg>
           <span class="truncate">ChatGPT 한도 ↗</span>
         </a>
 
         <a href="https://aistudio.google.com/app/plan_information" target="_blank" rel="noopener noreferrer"
-          class="flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl border border-blue-200 bg-blue-50/80 hover:bg-blue-100 text-xs font-extrabold text-blue-950 transition truncate">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+          class="flex items-center justify-center gap-1.5 px-2 py-2 rounded-xl border border-blue-200 bg-blue-50/80 hover:bg-blue-100 text-[11px] sm:text-xs font-extrabold text-blue-950 transition truncate">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
           <span class="truncate">Gemini 한도 ↗</span>
         </a>
 
         <a href="https://claude.ai/settings/billing" target="_blank" rel="noopener noreferrer"
-          class="flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl border border-amber-200 bg-amber-50/80 hover:bg-amber-100 text-xs font-extrabold text-amber-950 transition truncate">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 6.5v11M6.5 12h11M8.1 8.1l7.8 7.8M15.9 8.1l-7.8 7.8"/></svg>
+          class="flex items-center justify-center gap-1.5 px-2 py-2 rounded-xl border border-amber-200 bg-amber-50/80 hover:bg-amber-100 text-[11px] sm:text-xs font-extrabold text-amber-950 transition truncate">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 6.5v11M6.5 12h11M8.1 8.1l7.8 7.8M15.9 8.1l-7.8 7.8"/></svg>
           <span class="truncate">Claude 한도 ↗</span>
         </a>
       </div>
     </section>
 
-    <!-- 5. 메인 작업창 -->
+    <!-- 4. 메인 작업창 -->
     <section id="workspaceContainer" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
-      <!-- 쿠팡 링크검수 -->
       <div id="panel-coupang_check" class="tool-panel space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-          <div><h3 class="text-lg font-extrabold text-slate-900">🛒 쿠팡 파트너스 링크 검수 & AI 후킹 카피 생성</h3><p class="text-xs text-slate-500">링크 점검 및 구매 전환 카피 생성</p></div>
+          <div><h3 class="text-base sm:text-lg font-extrabold text-slate-900">🛒 쿠팡 파트너스 링크 검수 & AI 후킹 카피 생성</h3><p class="text-xs text-slate-500">링크 점검 및 구매 전환 카피 생성</p></div>
           <div class="flex gap-2">
-            <button onclick="refreshDailyCoupangPicks(true)" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-orange-50 text-orange-800 border border-orange-200">🔄 오늘 추천 갱신</button>
-            <button onclick="sendTo5Channels()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-blue-600 text-white">📣 5채널 원고로 보내기 →</button>
+            <button type="button" onclick="refreshDailyCoupangPicks(true)" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-orange-50 text-orange-800 border border-orange-200">🔄 오늘 추천 갱신</button>
+            <button type="button" onclick="sendTo5Channels()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-blue-600 text-white">📣 5채널 원고로 보내기 →</button>
           </div>
         </div>
         <div class="bg-orange-50/70 border border-orange-200 rounded-xl p-3 space-y-2">
@@ -192,39 +186,37 @@
             <label class="block text-xs font-bold text-slate-700 mb-1">쿠팡 상품 링크 (link.coupang.com)</label>
             <div class="flex gap-1.5">
               <input id="cpProductUrl" type="text" placeholder="https://link.coupang.com/..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-              <button onclick="validateCoupangLink()" class="px-3 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold shrink-0">검수</button>
+              <button type="button" onclick="validateCoupangLink()" class="px-3 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold shrink-0">검수</button>
             </div>
             <p id="cpLinkCheckMsg" class="text-xs mt-1 text-slate-500">링크를 입력하고 검수를 누르세요.</p>
           </div>
           <div class="md:col-span-4"><label class="block text-xs font-bold text-slate-700 mb-1">상품명 / 키워드</label><input id="cpProductName" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
-          <div class="md:col-span-3 flex items-end"><button onclick="runCoupangAudit()" class="w-full py-2.5 px-4 rounded-xl bg-orange-600 text-white font-bold text-sm">✨ 후킹 카피 생성</button></div>
+          <div class="md:col-span-3 flex items-end"><button type="button" onclick="runCoupangAudit()" class="w-full py-2.5 px-4 rounded-xl bg-orange-600 text-white font-bold text-sm">✨ 후킹 카피 생성</button></div>
           <div class="md:col-span-12"><input id="cpProductMemo" type="text" placeholder="추가 메모 (선택)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
         </div>
-        <div><div class="flex justify-between mb-1"><span class="text-xs font-bold">결과</span><button onclick="copyText('cpAuditOutput')" class="text-xs font-bold text-blue-600">📋 복사</button></div><textarea id="cpAuditOutput" rows="9" readonly class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm"></textarea></div>
+        <div><div class="flex justify-between mb-1"><span class="text-xs font-bold">결과</span><button type="button" onclick="copyText('cpAuditOutput')" class="text-xs font-bold text-blue-600">📋 복사</button></div><textarea id="cpAuditOutput" rows="9" readonly class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm"></textarea></div>
       </div>
 
-      <!-- 5채널 자동원고 -->
       <div id="panel-coupang_5ch" class="tool-panel hidden space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-3"><h3 class="text-lg font-extrabold">📣 5채널 자동 원고 변환</h3><button onclick="goHomeView()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100">🏠 홈으로</button></div>
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3"><h3 class="text-base sm:text-lg font-extrabold">📣 5채널 자동 원고 변환</h3><button type="button" onclick="goHomeView()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100">🏠 홈으로</button></div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <input id="ch5Product" type="text" placeholder="상품명" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
           <div class="grid grid-cols-3 gap-2">
-            <button onclick="generateChannelContent('blog')" class="py-2 px-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">🟢 블로그·티스토리</button>
-            <button onclick="generateChannelContent('insta')" class="py-2 px-2 rounded-xl bg-purple-600 text-white text-xs font-bold">🟣 인스타 카드뉴스</button>
-            <button onclick="generateChannelContent('shorts')" class="py-2 px-2 rounded-xl bg-rose-600 text-white text-xs font-bold">🔴 틱톡·쇼츠 대본</button>
+            <button type="button" onclick="generateChannelContent('blog')" class="py-2 px-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">🟢 블로그·티스토리</button>
+            <button type="button" onclick="generateChannelContent('insta')" class="py-2 px-2 rounded-xl bg-purple-600 text-white text-xs font-bold">🟣 인스타 카드뉴스</button>
+            <button type="button" onclick="generateChannelContent('shorts')" class="py-2 px-2 rounded-xl bg-rose-600 text-white text-xs font-bold">🔴 틱톡·쇼츠 대본</button>
           </div>
           <textarea id="ch5Details" rows="2" placeholder="링크 및 특징" class="md:col-span-2 rounded-xl border border-slate-300 p-2.5 text-sm"></textarea>
         </div>
-        <div><div class="flex justify-between mb-1"><span class="text-xs font-bold">원고 결과</span><button onclick="copyText('ch5Output')" class="text-xs font-bold text-blue-600">📋 복사</button></div><textarea id="ch5Output" rows="10" readonly class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm"></textarea></div>
+        <div><div class="flex justify-between mb-1"><span class="text-xs font-bold">원고 결과</span><button type="button" onclick="copyText('ch5Output')" class="text-xs font-bold text-blue-600">📋 복사</button></div><textarea id="ch5Output" rows="10" readonly class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm"></textarea></div>
       </div>
 
-      <!-- 숏츠 드라마 5단계 & 1회차 디테일 콘티 -->
       <div id="panel-shorts_drama" class="tool-panel hidden space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-          <div><h3 class="text-lg font-extrabold">🎬 AI 숏츠 드라마 단계별 기획 & 1회차 디테일 콘티</h3><p class="text-xs text-slate-500">1단계 시놉시스 → 2단계 초안 → 3단계 심화 → 4단계 회차별 콘티(1회차씩 디테일 컷) → 5단계 완성단계</p></div>
+          <div><h3 class="text-base sm:text-lg font-extrabold">🎬 AI 숏츠 드라마 단계별 기획 & 1회차 디테일 콘티</h3><p class="text-xs text-slate-500">1단계 시놉시스 → 2단계 초안 → 3단계 심화 → 4단계 회차별 콘티(1회차씩 디테일 컷) → 5단계 완성단계</p></div>
           <div class="flex items-center gap-2">
             <span id="selectedDramaSpecBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800">총 24부작 · 1분 15초</span>
-            <button onclick="resetDramaPipeline()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200">초기화</button>
+            <button type="button" onclick="resetDramaPipeline()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200">초기화</button>
           </div>
         </div>
 
@@ -241,15 +233,15 @@
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-          <button id="dramaStepBtn1" onclick="runDramaStep(1)" class="step-btn py-2.5 px-3 rounded-xl border border-slate-300 bg-white text-xs font-extrabold">1단계. 시놉시스</button>
-          <button id="dramaStepBtn2" onclick="runDramaStep(2)" class="step-btn py-2.5 px-3 rounded-xl border border-slate-300 bg-white text-xs font-extrabold">2단계. 초안</button>
-          <button id="dramaStepBtn3" onclick="runDramaStep(3)" class="step-btn py-2.5 px-3 rounded-xl border border-slate-300 bg-white text-xs font-extrabold">3단계. 더 깊이 들어가기</button>
-          <button id="dramaStepBtn4" onclick="unlockAndScrollConti()" class="step-btn py-2.5 px-3 rounded-xl border-2 border-indigo-400 bg-indigo-50 text-indigo-900 text-xs font-extrabold">4단계. 회차별 콘티</button>
-          <button id="dramaStepBtn5" onclick="runDramaStep(5)" class="step-btn py-2.5 px-3 rounded-xl border border-slate-300 bg-white text-xs font-extrabold">5단계. 완성단계</button>
+          <button type="button" id="dramaStepBtn1" onclick="runDramaStep(1)" class="step-btn py-2.5 px-3 rounded-xl border border-slate-300 bg-white text-xs font-extrabold">1단계. 시놉시스</button>
+          <button type="button" id="dramaStepBtn2" onclick="runDramaStep(2)" class="step-btn py-2.5 px-3 rounded-xl border border-slate-300 bg-white text-xs font-extrabold">2단계. 초안</button>
+          <button type="button" id="dramaStepBtn3" onclick="runDramaStep(3)" class="step-btn py-2.5 px-3 rounded-xl border border-slate-300 bg-white text-xs font-extrabold">3단계. 더 깊이 들어가기</button>
+          <button type="button" id="dramaStepBtn4" onclick="unlockAndScrollConti()" class="step-btn py-2.5 px-3 rounded-xl border-2 border-indigo-400 bg-indigo-50 text-indigo-900 text-xs font-extrabold">4단계. 회차별 콘티</button>
+          <button type="button" id="dramaStepBtn5" onclick="runDramaStep(5)" class="step-btn py-2.5 px-3 rounded-xl border border-slate-300 bg-white text-xs font-extrabold">5단계. 완성단계</button>
         </div>
 
         <div id="dramaStageStatus" class="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1.5 rounded-lg">1단계 [시놉시스]부터 차례로 진행하세요.</div>
-        <div><div class="flex justify-between mb-1"><span class="text-xs font-bold">누적 기획안 · 대본</span><button onclick="copyText('dramaOutput')" class="text-xs font-bold text-blue-600">📋 복사</button></div><textarea id="dramaOutput" rows="9" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm"></textarea></div>
+        <div><div class="flex justify-between mb-1"><span class="text-xs font-bold">누적 기획안 · 대본</span><button type="button" onclick="copyText('dramaOutput')" class="text-xs font-bold text-blue-600">📋 복사</button></div><textarea id="dramaOutput" rows="9" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm"></textarea></div>
 
         <div id="episodeContiSection" class="bg-indigo-50/60 border-2 border-indigo-200 rounded-2xl p-4 space-y-3">
           <div class="flex flex-wrap items-center gap-2">
@@ -258,16 +250,16 @@
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <select id="contiSingleEpSelect" class="rounded-xl border border-indigo-300 bg-white px-3 py-2 text-xs font-extrabold"></select>
-            <button onclick="generateSingleEpisodeConti()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">🎬 선택한 1회차 디테일 콘티 생성</button>
+            <button type="button" onclick="generateSingleEpisodeConti()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">🎬 선택한 1회차 디테일 콘티 생성</button>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-indigo-100 rounded-xl px-3 py-2">
             <div class="flex items-center gap-1.5">
               <select id="episodeSelector" onchange="renderSelectedEpisodeConti()" class="rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-bold"><option value="">생성된 회차 없음</option></select>
-              <button onclick="stepEpisodeSelector(-1)" class="px-2 py-1 rounded bg-slate-100 text-xs font-bold">◀ 이전화</button>
-              <button onclick="stepEpisodeSelector(1)" class="px-2 py-1 rounded bg-slate-100 text-xs font-bold">다음화 ▶</button>
+              <button type="button" onclick="stepEpisodeSelector(-1)" class="px-2 py-1 rounded bg-slate-100 text-xs font-bold">◀ 이전화</button>
+              <button type="button" onclick="stepEpisodeSelector(1)" class="px-2 py-1 rounded bg-slate-100 text-xs font-bold">다음화 ▶</button>
             </div>
             <div class="flex items-center gap-1.5">
-              <button onclick="copyText('episodeContiViewer')" class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-bold">📋 복사</button>
+              <button type="button" onclick="copyText('episodeContiViewer')" class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-bold">📋 복사</button>
               <a href="https://higgsfield.ai/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-indigo-900 text-white text-xs font-bold">힉스필드 ↗</a>
               <a href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold">Flow ↗</a>
             </div>
@@ -276,32 +268,29 @@
         </div>
       </div>
 
-      <!-- 유튜브 분석 -->
       <div id="panel-yt_analyzer" class="tool-panel hidden space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-3"><h3 class="text-lg font-extrabold">📊 유튜브 분석</h3><button onclick="openYoutubeChannelDirect()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-red-50 text-red-700 border border-red-200">▶️ 열기 ↗</button></div>
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3"><h3 class="text-base sm:text-lg font-extrabold">📊 유튜브 분석</h3><button type="button" onclick="openYoutubeChannelDirect()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-red-50 text-red-700 border border-red-200">▶️ 열기 ↗</button></div>
         <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
           <input id="ytTargetInput" type="text" placeholder="채널명 또는 URL" class="md:col-span-6 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
           <select id="ytFocusSelect" class="md:col-span-4 rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"><option value="all">종합 정밀 분석</option><option value="shorts">숏폼 연출 분석</option><option value="commerce">리뷰 전환 분석</option></select>
-          <button onclick="runYoutubeAnalysis()" class="md:col-span-2 py-2 px-4 rounded-xl bg-red-600 text-white font-bold text-sm">🔍 분석</button>
+          <button type="button" onclick="runYoutubeAnalysis()" class="md:col-span-2 py-2 px-4 rounded-xl bg-red-600 text-white font-bold text-sm">🔍 분석</button>
           <textarea id="ytExtraContext" rows="2" placeholder="메모 (선택)" class="md:col-span-12 rounded-xl border border-slate-300 p-2.5 text-sm"></textarea>
         </div>
         <textarea id="ytAnalysisOutput" rows="10" readonly class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm"></textarea>
       </div>
 
-      <!-- Suno 가사 -->
       <div id="panel-suno_lyrics" class="tool-panel hidden space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-3"><h3 class="text-lg font-extrabold">🎵 Suno 가사 & 태그</h3><button onclick="copyAndOpen('sunoOutput', 'https://suno.com/create')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-purple-600 text-white">🎧 복사 후 Suno 열기 ↗</button></div>
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3"><h3 class="text-base sm:text-lg font-extrabold">🎵 Suno 가사 & 태그</h3><button type="button" onclick="copyAndOpen('sunoOutput', 'https://suno.com/create')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-purple-600 text-white">🎧 복사 후 Suno 열기 ↗</button></div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <input id="sunoTopic" type="text" placeholder="주제" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
           <input id="sunoGenre" type="text" value="K-Ballad, Emotional Female Vocal, Piano & Strings" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          <button onclick="runSunoGenerator()" class="py-2 px-4 rounded-xl bg-purple-600 text-white font-bold text-sm">🎶 생성</button>
+          <button type="button" onclick="runSunoGenerator()" class="py-2 px-4 rounded-xl bg-purple-600 text-white font-bold text-sm">🎶 생성</button>
         </div>
         <textarea id="sunoOutput" rows="10" readonly class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm"></textarea>
       </div>
 
-      <!-- 대본시간 계산 -->
       <div id="panel-script_calc" class="tool-panel hidden space-y-4">
-        <h3 class="text-lg font-extrabold border-b border-slate-100 pb-3">⏱️ 대본 예상시간 & 글자수 계산기</h3>
+        <h3 class="text-base sm:text-lg font-extrabold border-b border-slate-100 pb-3">⏱️ 대본 예상시간 & 글자수 계산기</h3>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div class="bg-cyan-50 border border-cyan-200 rounded-xl p-3"><div class="text-xs font-bold text-cyan-800">표준 (5.5자/초)</div><div id="timeNormal" class="text-2xl font-extrabold mt-0.5">0.0초</div></div>
           <div class="bg-blue-50 border border-blue-200 rounded-xl p-3"><div class="text-xs font-bold text-blue-800">빠름 (6.5자/초)</div><div id="timeFast" class="text-2xl font-extrabold mt-0.5">0.0초</div></div>
@@ -311,9 +300,8 @@
         <textarea id="scriptCalcInput" oninput="calculateScriptMetrics()" rows="8" class="w-full rounded-xl border border-slate-300 p-3.5 text-sm"></textarea>
       </div>
 
-      <!-- 크레딧 & 완료율 -->
       <div id="panel-credit_calc" class="tool-panel hidden space-y-4">
-        <h3 class="text-lg font-extrabold border-b border-slate-100 pb-3">🧮 크레딧 & 시·분·초·완료율 계산기</h3>
+        <h3 class="text-base sm:text-lg font-extrabold border-b border-slate-100 pb-3">🧮 크레딧 & 시·분·초·완료율 계산기</h3>
         <div class="grid grid-cols-4 gap-2 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
           <div><label class="text-[11px] font-bold">시</label><input id="inputHours" type="number" value="0" min="0" oninput="calculateFromTimeInputs()" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-sm font-bold" /></div>
           <div><label class="text-[11px] font-bold">분</label><input id="inputMinutes" type="number" value="1" min="0" oninput="calculateFromTimeInputs()" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-sm font-bold" /></div>
@@ -334,13 +322,12 @@
         </div>
       </div>
 
-      <!-- 환율 계산기 (18개국 + 표준시간·시차) -->
       <div id="panel-exchange_calc" class="tool-panel hidden space-y-4">
         <div class="border-b border-slate-100 pb-3 flex flex-wrap items-center justify-between gap-2">
-          <div><h3 class="text-lg font-extrabold">💱 실시간 다국가 환율 계산기 & 세계 표준시간·시차</h3><p class="text-xs text-slate-500">국가 칸 입력 시 동시 환산 및 현지 시각·표준시(UTC)·한국 시차 표시</p></div>
+          <div><h3 class="text-base sm:text-lg font-extrabold">💱 실시간 다국가 환율 계산기 & 세계 표준시간·시차</h3><p class="text-xs text-slate-500">국가 칸 입력 시 동시 환산 및 현지 시각·표준시(UTC)·한국 시차 표시</p></div>
           <div class="flex items-center gap-2">
             <span id="rateUpdatedLabel" class="text-xs text-emerald-700 font-bold bg-emerald-50 px-2.5 py-1 rounded-lg">실시간 환율 반영됨</span>
-            <button onclick="resetFxInputs()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">초기화</button>
+            <button type="button" onclick="resetFxInputs()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">초기화</button>
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="fxGridContainer"></div>
@@ -352,42 +339,32 @@
           <div id="worldTimeSummaryGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs"></div>
         </div>
       </div>
-
-      <!-- 예비 버튼 설정 -->
-      <div id="panel-custom_slot" class="tool-panel hidden space-y-3">
-        <h3 class="text-lg font-extrabold">⚙️ 예비 바로가기 버튼 설정</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <input id="slot1NameInput" type="text" placeholder="버튼 이름" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          <input id="slot1UrlInput" type="text" placeholder="https://..." class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          <div class="flex gap-2"><button onclick="saveEmptySlot1()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">저장</button><button onclick="openEmptySlot1Url()" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">열기 ↗</button></div>
-        </div>
-      </div>
     </section>
 
-    <!-- 6. 자료 모아놓기 (250개) -->
+    <!-- 5. 자료 모아놓기 (250개) -->
     <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <h2 class="text-sm sm:text-base font-extrabold">🗂️ 자료 모아놓기 <span id="archiveCountBadge" class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full ml-1">0 / 250개</span></h2>
         <div class="flex items-center gap-2">
-          <button onclick="copyText('archiveNotesBox')" class="text-xs font-bold text-blue-600">📋 전체 복사</button>
-          <button onclick="downloadTextFile('archiveNotesBox', 'study_app_250_materials.txt')" class="text-xs font-bold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">💾 TXT 저장</button>
+          <button type="button" onclick="copyText('archiveNotesBox')" class="text-xs font-bold text-blue-600">📋 전체 복사</button>
+          <button type="button" onclick="downloadTextFile('archiveNotesBox', 'study_app_250_materials.txt')" class="text-xs font-bold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">💾 TXT 저장</button>
         </div>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
         <input id="archiveTitleInput" type="text" placeholder="제목 / 태그" class="sm:col-span-4 rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
         <input id="archiveLinkInput" type="text" placeholder="링크 또는 메모" class="sm:col-span-6 rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
-        <button onclick="appendArchiveItem()" class="sm:col-span-2 py-2 px-3 rounded-xl bg-slate-900 text-white text-xs font-bold">+ 자료 추가</button>
+        <button type="button" onclick="appendArchiveItem()" class="sm:col-span-2 py-2 px-3 rounded-xl bg-slate-900 text-white text-xs font-bold">+ 자료 추가</button>
       </div>
       <textarea id="archiveNotesBox" oninput="saveArchiveFromTextarea()" rows="5" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs sm:text-sm"></textarea>
     </section>
 
-    <!-- 7. 하단 뉴스 & 상식 (즐겨찾기 상식 목록을 상식 윗줄로 배치) -->
+    <!-- 6. 하단 뉴스 & 상식 (즐겨찾기 상식 목록을 상식 윗줄로 배치) -->
     <section id="bottomZone" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
       <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
         <div class="space-y-2.5">
           <div class="flex items-center justify-between border-b border-slate-100 pb-2">
             <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-xs font-extrabold">📰 오늘의 뉴스</span><span id="newsTotalCountBadge" class="text-xs font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-full">보유 0개</span></div>
-            <div class="flex items-center gap-2"><button onclick="fetchLiveNews()" class="text-xs font-semibold text-blue-600">새로고침</button><button onclick="generateAiBriefing('news')" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700">AI 기사 추가</button></div>
+            <div class="flex items-center gap-2"><button type="button" onclick="fetchLiveNews()" class="text-xs font-semibold text-blue-600">새로고침</button><button type="button" onclick="generateAiBriefing('news')" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700">AI 기사 추가</button></div>
           </div>
           <div id="newsCategoryBar" class="flex flex-wrap gap-1.5"></div>
           <div id="newsListContainer" class="space-y-1.5 text-xs sm:text-sm min-h-[280px]"></div>
@@ -403,11 +380,10 @@
         <div class="space-y-2.5">
           <div class="flex items-center justify-between border-b border-slate-100 pb-2">
             <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-extrabold">💡 오늘의 상식</span><span id="commonsCountBadge" class="text-xs font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-full">보유 0개</span></div>
-            <button onclick="generateAiBriefing('commons')" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800">AI 상식 3개 추가</button>
+            <button type="button" onclick="generateAiBriefing('commons')" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800">AI 상식 3개 추가</button>
           </div>
           <div id="visitStampText" class="text-[11px] font-semibold text-slate-500 bg-slate-50 px-2.5 py-1 rounded-md">🕒 접속 기록 확인 중...</div>
 
-          <!-- 즐겨찾기한 상식 목록 (상식 윗줄 배치) -->
           <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-2.5 space-y-1">
             <div class="text-[11px] font-extrabold text-amber-900">⭐ 즐겨찾기한 상식 목록</div>
             <div id="bookmarkedCommonsList" class="text-xs text-slate-700 space-y-1 max-h-24 overflow-y-auto"></div>
@@ -433,12 +409,12 @@
 
   <div id="apiModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b pb-3"><h3 class="text-base font-extrabold">🔑 API 키 설정</h3><button onclick="closeApiModal()" class="text-slate-400 font-bold">✕</button></div>
+      <div class="flex items-center justify-between border-b pb-3"><h3 class="text-base font-extrabold">🔑 API 키 설정</h3><button type="button" onclick="closeApiModal()" class="text-slate-400 font-bold">✕</button></div>
       <p class="text-xs text-slate-600"><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline font-bold">Google AI Studio</a> 키(AIzaSy...)를 저장합니다.</p>
       <input id="modalGeminiKey" type="password" placeholder="AIzaSy..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
       <div class="flex justify-end gap-2">
-        <button onclick="clearAllKeys()" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold">삭제</button>
-        <button onclick="saveApiKeys()" class="px-5 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">저장하기</button>
+        <button type="button" onclick="clearAllKeys()" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold">삭제</button>
+        <button type="button" onclick="saveApiKeys()" class="px-5 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">저장하기</button>
       </div>
     </div>
   </div>
@@ -506,13 +482,13 @@
     function selectTool(id) {
       document.querySelectorAll(".tool-panel").forEach(p => p.classList.add("hidden"));
       document.getElementById("panel-" + id)?.classList.remove("hidden");
-      document.querySelectorAll(".tool-card").forEach(b => { b.classList.remove("active", "border-2", "border-blue-500", "bg-white"); b.classList.add("border", "border-slate-200", "bg-slate-50/60"); });
+      document.querySelectorAll(".tool-card").forEach(b => { b.classList.remove("active", "border-2", "border-blue-500", "bg-white"); b.classList.add("border", "border-slate-200", "bg-slate-50/70"); });
       const ab = document.getElementById("btn-" + id);
-      if (ab) { ab.classList.remove("border", "border-slate-200", "bg-slate-50/60"); ab.classList.add("active", "border-2", "border-blue-500", "bg-white"); }
+      if (ab) { ab.classList.remove("border", "border-slate-200", "bg-slate-50/70"); ab.classList.add("active", "border-2", "border-blue-500", "bg-white"); }
     }
 
     function renderQuickLinks() {
-      document.getElementById("quickLinksContainer").innerHTML = QUICK_LINKS.map(r => `<div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">${r.map(i => `<a href="${i.url}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 text-xs font-bold text-slate-700 truncate"><span>${i.icon}</span><span class="truncate">${i.name}</span></a>`).join("")}</div>`).join("");
+      document.getElementById("quickLinksContainer").innerHTML = QUICK_LINKS.map(r => `<div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">${r.map(i => `<a href="${i.url}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 text-[11px] sm:text-xs font-bold text-slate-700 truncate"><span>${i.icon}</span><span class="truncate">${i.name}</span></a>`).join("")}</div>`).join("");
     }
 
     function getDiffFromKoreaHours(tz) {
@@ -673,7 +649,7 @@
     function getBookmarkedCommons() { return JSON.parse(localStorage.getItem("cp_commons_bookmarks") || "[]"); }
     function renderBookmarkedCommons() {
       const l = getBookmarkedCommons(), b = document.getElementById("bookmarkedCommonsList");
-      b.innerHTML = l.length ? l.map((x, i) => `<div class="flex items-center justify-between gap-2 bg-white px-2 py-1 rounded border border-amber-200/70"><span class="truncate">★ [${x.cat}] ${x.title}</span><button onclick="removeCommonsBookmark(${i})" class="text-[10px] text-slate-400">삭제</button></div>`).join("") : `<div class="text-slate-400">즐겨찾기 없음</div>`;
+      b.innerHTML = l.length ? l.map((x, i) => `<div class="flex items-center justify-between gap-2 bg-white px-2 py-1 rounded border border-amber-200/70"><span class="truncate">★ [${x.cat}] ${x.title}</span><button type="button" onclick="removeCommonsBookmark(${i})" class="text-[10px] text-slate-400">삭제</button></div>`).join("") : `<div class="text-slate-400">즐겨찾기 없음</div>`;
       renderCommonsList();
     }
     function toggleCommonsBookmarkById(id) {
@@ -710,7 +686,7 @@
 
     function refreshDailyCoupangPicks(sh = false) {
       const p = sh ? [...DAILY_COUPANG_PICKS].sort(() => Math.random() - 0.5) : DAILY_COUPANG_PICKS;
-      document.getElementById("dailyCoupangPicksList").innerHTML = p.map((x, i) => `<div class="bg-white rounded-lg px-2.5 py-2 border border-orange-200 flex items-center justify-between gap-2"><div class="min-w-0"><div class="font-bold truncate">★ [${x.tag}] ${x.title}</div><div class="text-[11px] text-slate-500 truncate">${x.memo}</div></div><button onclick="applyDailyPick(${i})" class="px-2 py-1 rounded bg-orange-600 text-white text-[11px] font-bold shrink-0">넣기</button></div>`).join("");
+      document.getElementById("dailyCoupangPicksList").innerHTML = p.map((x, i) => `<div class="bg-white rounded-lg px-2.5 py-2 border border-orange-200 flex items-center justify-between gap-2"><div class="min-w-0"><div class="font-bold truncate">★ [${x.tag}] ${x.title}</div><div class="text-[11px] text-slate-500 truncate">${x.memo}</div></div><button type="button" onclick="applyDailyPick(${i})" class="px-2 py-1 rounded bg-orange-600 text-white text-[11px] font-bold shrink-0">넣기</button></div>`).join("");
     }
     function applyDailyPick(i) { const x = DAILY_COUPANG_PICKS[i]; if (!x) return; document.getElementById("cpProductName").value = x.title; document.getElementById("cpProductMemo").value = x.memo; if (!document.getElementById("cpProductUrl").value.trim()) document.getElementById("cpProductUrl").value = x.url; }
     function validateCoupangLink() { const u = document.getElementById("cpProductUrl").value.trim(); document.getElementById("cpLinkCheckMsg").textContent = !u ? "⚠️ 링크를 입력하세요." : (u.includes("link.coupang.com") ? "✅ 정식 파트너스 단축 링크입니다." : "ℹ️ link.coupang.com 변환을 권장합니다."); }
@@ -746,10 +722,8 @@
     function closeApiModal() { document.getElementById("apiModal").classList.replace("flex", "hidden"); }
     function saveApiKeys() { const k = document.getElementById("modalGeminiKey").value.trim(); if (k) localStorage.setItem("cp_gemini_key", k); refreshApiStatus(); closeApiModal(); }
     function clearAllKeys() { localStorage.removeItem("cp_gemini_key"); refreshApiStatus(); }
-    function refreshApiStatus() { const k = localStorage.getItem("cp_gemini_key"), b = document.getElementById("apiStatusBadge"); b.textContent = k ? "Gemini API 연결됨 ✓" : "Gemini API 미등록"; b.className = k ? "text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700" : "text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700"; }
+    function refreshApiStatus() { const k = localStorage.getItem("cp_gemini_key"), b = document.getElementById("apiStatusBadge"); if (!b) return; b.textContent = k ? "Gemini API 연결됨 ✓" : "Gemini API 미등록"; b.className = k ? "hidden sm:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700" : "hidden sm:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-700"; }
     function saveModelPreference() { localStorage.setItem("cp_gemini_model", document.getElementById("geminiModelSelect").value); }
-    function saveEmptySlot1() { localStorage.setItem("cp_s1_n", document.getElementById("slot1NameInput").value); localStorage.setItem("cp_s1_u", document.getElementById("slot1UrlInput").value); document.getElementById("emptySlot1Title").textContent = document.getElementById("slot1NameInput").value || "예비 버튼 (슬롯 1)"; }
-    function openEmptySlot1Url() { const u = document.getElementById("slot1UrlInput").value.trim(); if (u) window.open(u, "_blank", "noopener,noreferrer"); }
     function updateArchiveCountBadge() { document.getElementById("archiveCountBadge").textContent = `${Math.min(250, document.getElementById("archiveNotesBox").value.split("\n").filter(Boolean).length)} / 250개`; }
     function saveArchiveFromTextarea() { updateArchiveCountBadge(); localStorage.setItem("cp_materials_archive", document.getElementById("archiveNotesBox").value); }
     function appendArchiveItem() { const t = document.getElementById("archiveTitleInput").value.trim(), l = document.getElementById("archiveLinkInput").value.trim(); if (!t && !l) return; const b = document.getElementById("archiveNotesBox"); b.value = `★ [${new Date().toLocaleDateString("ko-KR")}] ${t ? t + " - " : ""}${l}\n` + b.value; saveArchiveFromTextarea(); document.getElementById("archiveTitleInput").value = ""; document.getElementById("archiveLinkInput").value = ""; }
