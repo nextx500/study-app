@@ -20,7 +20,7 @@
 </head>
 <body class="min-h-screen pb-24">
 
-  <!-- 1. 상단 헤더: 제목 / 오늘일정 버튼 / API 상태·등록 + 사용량 바 -->
+  <!-- 1. 상단 헤더: 제목 / 오늘일정 버튼 / 클라우드 동기화 / API 상태·등록 + 사용량 바 -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-3.5 sm:px-4 py-2.5 flex items-center justify-between gap-2">
       <button type="button" onclick="goHomeView()" class="text-sm sm:text-xl font-extrabold tracking-tight text-slate-900 hover:text-blue-600 transition text-left truncate">
@@ -31,14 +31,17 @@
         <button type="button" onclick="toggleTodaySchedulePanel()" class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 active:scale-95 text-white text-[11px] sm:text-xs font-extrabold touch-manipulation shrink-0">
           📅 오늘일정 <span id="headerTodayCountBadge" class="ml-0.5 px-1.5 py-0.2 rounded-full bg-black/20 text-[10px]">0</span>
         </button>
+        <button type="button" onclick="openSyncModal()" id="headerSyncBtn" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-[11px] sm:text-xs font-extrabold touch-manipulation shrink-0">
+          ☁️ 동기화
+        </button>
         <span id="apiStatusBadge" class="hidden xl:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-700">API 미등록</span>
         <button type="button" onclick="openApiModal()" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-[11px] sm:text-xs font-extrabold touch-manipulation shrink-0">
-          🔑 API 등록 · 설명서
+          🔑 API 등록
         </button>
       </div>
     </div>
 
-    <!-- 오늘 API 사용량 -->
+    <!-- 오늘 API 사용량 & 동기화 상태 -->
     <div class="bg-slate-50/95 border-t border-slate-100">
       <div class="max-w-7xl mx-auto px-3.5 sm:px-4 py-1.5 flex items-center justify-between gap-2 text-[11px] sm:text-xs">
         <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 min-w-0">
@@ -51,7 +54,7 @@
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <span id="activeTierHint" class="hidden md:inline text-[11px] font-bold text-slate-500">무료/유료 분리 준비됨</span>
+          <span id="syncStatusBarText" class="text-[11px] font-bold text-emerald-700 truncate max-w-[160px] sm:max-w-none">☁️ 시트 연동 준비됨</span>
           <button type="button" onclick="resetUsageStats()" class="text-[11px] font-semibold text-slate-500 hover:text-rose-600 underline shrink-0">
             초기화
           </button>
@@ -705,6 +708,38 @@
     <button type="button" onclick="scrollToZone('bottom')" class="w-10 h-10 rounded-full bg-slate-900/90 text-white text-xs font-extrabold shadow-lg">▼</button>
   </div>
 
+  <!-- 구글 시트 동기화 모달 -->
+  <div id="syncModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 class="text-base font-extrabold">☁️ 구글 시트 PC·핸드폰 동기화</h3>
+        <button type="button" onclick="closeSyncModal()" class="text-slate-400 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        일정·카테고리·체크 상태·자료 모아놓기·즐겨찾기가 구글 시트에 저장됩니다. (보안을 위해 <strong>API 키는 시트에 저장하지 않고</strong> 각 기기 브라우저에만 보관합니다.)
+      </p>
+
+      <div class="space-y-1">
+        <label class="block text-xs font-extrabold text-slate-800">Apps Script 웹 앱 URL</label>
+        <input id="modalSyncUrl" type="text" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono" />
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button type="button" onclick="pushDataToSheet(true)" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">
+          ⬆️ 지금 시트에 저장
+        </button>
+        <button type="button" onclick="pullDataFromSheet(true)" class="py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold">
+          ⬇️ 시트에서 불러오기
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+        <button type="button" onclick="resetDefaultSyncUrl()" class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline">기본 URL로 복원</button>
+        <button type="button" onclick="saveSyncUrlOnly()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">URL 저장</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 무료 키 / 유료 키 분리 저장 모달 -->
   <div id="apiModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
@@ -734,6 +769,151 @@
   </div>
 
   <script>
+    const DEFAULT_SYNC_URL = "https://script.google.com/macros/s/AKfycbwpSvwFYtEHqHQ-HCLZpgOvsQRa8f-yBqLxypKMx0vxnMfAOqrrPTQw1LuQiPELvMUy/exec";
+
+    function getSyncUrl() {
+      const saved = (localStorage.getItem("cp_sheet_sync_url") || "").trim();
+      return saved || DEFAULT_SYNC_URL;
+    }
+
+    function setSyncStatusText(msg, isError = false) {
+      const el = document.getElementById("syncStatusBarText");
+      if (!el) return;
+      el.textContent = msg;
+      el.className = isError
+        ? "text-[11px] font-bold text-rose-600 truncate max-w-[180px] sm:max-w-none"
+        : "text-[11px] font-bold text-emerald-700 truncate max-w-[180px] sm:max-w-none";
+    }
+
+    function openSyncModal() {
+      document.getElementById("modalSyncUrl").value = getSyncUrl();
+      document.getElementById("syncModal").classList.replace("hidden", "flex");
+    }
+
+    function closeSyncModal() {
+      document.getElementById("syncModal").classList.replace("flex", "hidden");
+    }
+
+    function saveSyncUrlOnly() {
+      const val = (document.getElementById("modalSyncUrl").value || "").trim();
+      if (!val) return alert("웹 앱 URL을 입력하세요.");
+      localStorage.setItem("cp_sheet_sync_url", val);
+      setSyncStatusText("☁️ 시트 URL 저장됨");
+      closeSyncModal();
+    }
+
+    function resetDefaultSyncUrl() {
+      localStorage.removeItem("cp_sheet_sync_url");
+      document.getElementById("modalSyncUrl").value = DEFAULT_SYNC_URL;
+      setSyncStatusText("☁️ 기본 시트 URL 복원됨");
+    }
+
+    function buildSyncSnapshot() {
+      return {
+        updatedAt: new Date().toISOString(),
+        scheduleCategories: loadScheduleCategories(),
+        scheduleTasksByDate: loadAllScheduleTasks(),
+        archiveNotes: localStorage.getItem("cp_materials_archive") || "",
+        newsBookmarks: JSON.parse(localStorage.getItem("cp_news_bookmarks") || "[]"),
+        commonsBookmarks: JSON.parse(localStorage.getItem("cp_commons_bookmarks") || "[]"),
+        readNewsIds: JSON.parse(localStorage.getItem("cp_read_news_ids") || "[]")
+      };
+    }
+
+    function applySyncSnapshot(snap) {
+      if (!snap || typeof snap !== "object") return false;
+      if (Array.isArray(snap.scheduleCategories) && snap.scheduleCategories.length > 0) {
+        saveScheduleCategories(snap.scheduleCategories);
+      }
+      if (snap.scheduleTasksByDate && typeof snap.scheduleTasksByDate === "object") {
+        saveAllScheduleTasks(snap.scheduleTasksByDate);
+      }
+      if (typeof snap.archiveNotes === "string") {
+        localStorage.setItem("cp_materials_archive", snap.archiveNotes);
+        const archBox = document.getElementById("archiveNotesBox");
+        if (archBox) archBox.value = snap.archiveNotes;
+        updateArchiveCountBadge();
+      }
+      if (Array.isArray(snap.newsBookmarks)) {
+        localStorage.setItem("cp_news_bookmarks", JSON.stringify(snap.newsBookmarks));
+      }
+      if (Array.isArray(snap.commonsBookmarks)) {
+        localStorage.setItem("cp_commons_bookmarks", JSON.stringify(snap.commonsBookmarks));
+      }
+      if (Array.isArray(snap.readNewsIds)) {
+        localStorage.setItem("cp_read_news_ids", JSON.stringify(snap.readNewsIds));
+      }
+
+      syncCategorySelects();
+      renderAllSchedules();
+      renderBookmarkedNews();
+      renderBookmarkedCommons();
+      return true;
+    }
+
+    async function pushDataToSheet(showAlert = false) {
+      const url = getSyncUrl();
+      if (!url) { if (showAlert) alert("동기화 URL이 없습니다."); return; }
+      const inputUrl = document.getElementById("modalSyncUrl")?.value?.trim();
+      if (inputUrl) localStorage.setItem("cp_sheet_sync_url", inputUrl);
+
+      setSyncStatusText("☁️ 시트에 저장 중...");
+      try {
+        const snapshot = buildSyncSnapshot();
+        await fetch(getSyncUrl(), {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ payload: JSON.stringify(snapshot) })
+        });
+        const stamp = formatKoreanShortDateTime();
+        localStorage.setItem("cp_last_sheet_sync", stamp);
+        setSyncStatusText(`☁️ 시트 저장 완료 (${stamp})`);
+        if (showAlert) {
+          closeSyncModal();
+          alert("구글 시트에 저장 요청을 보냈습니다! 핸드폰이나 다른 창에서 [시트에서 불러오기]를 누르세요.");
+        }
+      } catch (e) {
+        setSyncStatusText("☁️ 시트 저장 오류", true);
+        if (showAlert) alert("저장 중 오류가 발생했습니다: " + (e?.message || e));
+      }
+    }
+
+    async function pullDataFromSheet(showAlert = false) {
+      const url = getSyncUrl();
+      if (!url) { if (showAlert) alert("동기화 URL이 없습니다."); return; }
+      const inputUrl = document.getElementById("modalSyncUrl")?.value?.trim();
+      if (inputUrl) localStorage.setItem("cp_sheet_sync_url", inputUrl);
+
+      setSyncStatusText("☁️ 시트에서 불러오는 중...");
+      try {
+        const res = await fetch(`${getSyncUrl()}?t=${Date.now()}`, { method: "GET" });
+        const data = await res.json();
+        if (!data || !data.ok) throw new Error("시트 응답 오류");
+
+        if (!data.payload) {
+          const lastSync = localStorage.getItem("cp_last_sheet_sync");
+          setSyncStatusText(lastSync ? `☁️ 시트 연결됨 (${lastSync})` : "☁️ 시트 연결됨 (저장 데이터 없음)");
+          if (showAlert) alert("구글 시트에 아직 저장된 백업 데이터가 없습니다. 먼저 [지금 시트에 저장]을 눌러보세요.");
+          return;
+        }
+
+        const snap = typeof data.payload === "string" ? JSON.parse(data.payload) : data.payload;
+        applySyncSnapshot(snap);
+        const stamp = formatKoreanShortDateTime();
+        localStorage.setItem("cp_last_sheet_sync", stamp);
+        setSyncStatusText(`☁️ 동기화됨 (${stamp})`);
+        if (showAlert) {
+          closeSyncModal();
+          alert("구글 시트에서 데이터를 불러왔습니다!");
+        }
+      } catch (e) {
+        const lastSync = localStorage.getItem("cp_last_sheet_sync");
+        setSyncStatusText(lastSync ? `☁️ 시트 대기 (${lastSync})` : "☁️ 시트 연결 확인 필요", true);
+        if (showAlert) alert("불러오기 중 오류가 발생했습니다: " + (e?.message || e));
+      }
+    }
+
     function formatKoreanShortDateTime(inputDate = new Date()) {
       const d = (inputDate instanceof Date && !isNaN(inputDate)) ? inputDate : new Date(inputDate);
       if (isNaN(d)) return "";
@@ -1620,6 +1800,7 @@
       document.getElementById("visitStampText").textContent = prev ? `🕒 현재 접속: ${now} | 직전 방문: ${prev}` : `🕒 첫 접속: ${now}`;
       document.getElementById("archiveNotesBox").value = localStorage.getItem("cp_materials_archive") || "";
       updateArchiveCountBadge();
+      pullDataFromSheet(false);
     });
   </script>
 </body>
