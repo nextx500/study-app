@@ -67,7 +67,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 pb-2.5">
         <div>
           <h2 class="text-sm sm:text-base font-extrabold text-amber-950">📅 오늘 할 일 대시보드 (<span id="todayDateLabel"></span>)</h2>
-          <p class="text-[11px] text-amber-800">체크한 항목은 완료 처리 후 삭제되며, 체크하지 않은 남은 일은 다음날로 자동 이월됩니다.</p>
+          <p class="text-[11px] text-amber-800">체크하면 V 표시와 취소선이 그어집니다(자동 삭제 안 됨 · 직접 ✕ 삭제). 체크 안 한 남은 일만 다음날로 이월됩니다.</p>
         </div>
         <div class="flex items-center gap-1.5">
           <button type="button" onclick="scrollToCalendarSection()" class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-amber-300 text-amber-900">🗓️ 달력에서 날짜별 등록</button>
@@ -563,7 +563,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div>
           <h2 class="text-sm sm:text-base font-extrabold text-slate-900">🗓️ 달력 & 날짜별 카테고리 일정 등록</h2>
-          <p class="text-xs text-slate-500">날짜를 선택해 오늘 또는 미래 날짜에 카테고리/할 일을 추가하세요. 체크한 항목은 삭제되며, 미완료 항목은 다음날로 이월됩니다.</p>
+          <p class="text-xs text-slate-500">날짜를 선택해 오늘 또는 미래 날짜에 카테고리/할 일을 추가하세요. 체크하면 V 표시와 취소선이 그어지며, 미완료 항목만 다음날로 이월됩니다.</p>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" onclick="jumpToTodayInCalendar()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200">오늘 날짜로 이동</button>
@@ -590,7 +590,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
             <div>
               <span class="text-xs font-extrabold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-md">선택 날짜</span>
-              <strong id="selectedCalDateLabel" class="text-sm font-extrabold text-slate-900 ml-1.5">2026-12-17</strong>
+              <strong id="selectedCalDateLabel" class="text-sm font-extrabold text-slate-900 ml-1.5">2026-12-18</strong>
               <span id="selectedCalTodayBadge" class="hidden ml-1.5 text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">오늘</span>
             </div>
             <button type="button" onclick="toggleCalendarDrawer()" class="text-xs font-bold text-slate-600 hover:text-slate-900 underline">등록창 접기/펼치기</button>
@@ -775,7 +775,7 @@
     let allNewsItems = [], activeNewsCat = "전체", newsPage = 1; const NEWS_PER_PAGE = 7;
     let activeCommonsCat = "전체", commonsPage = 1; const COMMONS_PER_PAGE = 4;
 
-    /* ===== 달력 & 자유 큰 카테고리 일정 관리 (미완료 자동 이월 + 체크 시 삭제) ===== */
+    /* ===== 달력 & 자유 큰 카테고리 일정 관리 (미완료 자동 이월 + 체크 완료 유지·직접 삭제) ===== */
     const DEFAULT_SCHEDULE_CATEGORIES = ["할일", "개인할일", "구매할것"];
     let calCursorYear = new Date().getFullYear();
     let calCursorMonth = new Date().getMonth();
@@ -788,7 +788,7 @@
 
     function loadScheduleCategories() {
       const saved = JSON.parse(localStorage.getItem("cp_schedule_cats") || "null");
-      if (!Array.isArray(saved)) return [...DEFAULT_SCHEDULE_CATEGORIES];
+      if (!Array.isArray(saved) || saved.length === 0) return [...DEFAULT_SCHEDULE_CATEGORIES];
       const cleaned = [];
       saved.forEach(c => {
         const name = String(c || "").trim();
@@ -796,7 +796,7 @@
           cleaned.push(name);
         }
       });
-      return cleaned;
+      return cleaned.length > 0 ? cleaned : [...DEFAULT_SCHEDULE_CATEGORIES];
     }
 
     function saveScheduleCategories(cats) {
@@ -816,7 +816,7 @@
       localStorage.setItem("cp_schedule_tasks_by_date", JSON.stringify(map));
     }
 
-    /* 오늘보다 과거 날짜에 체크 안 된 남은 일은 오늘로 이월하고 과거 날짜 항목은 제거 */
+    /* 오늘보다 과거 날짜에 체크 안 된(미완료) 남은 일만 오늘로 이월하고 과거 날짜 항목은 정리 */
     function rolloverUnfinishedPastTasks() {
       const todayStr = getTodayDateStr();
       const map = loadAllScheduleTasks();
@@ -869,14 +869,20 @@
       }
     }
 
-    function addCustomScheduleCategory(inputId = "newCustomCategoryInput") {
+    function addCustomScheduleCategory(inputId = "todayNewCategoryInput") {
       const inp = document.getElementById(inputId);
       const name = (inp?.value || "").trim();
-      if (!name) return alert("추가할 큰 카테고리 이름을 입력하세요.");
+      if (!name) {
+        alert("추가할 큰 카테고리 이름을 입력하세요.");
+        inp?.focus();
+        return;
+      }
       const cats = loadScheduleCategories();
       if (!cats.includes(name)) {
         cats.push(name);
         saveScheduleCategories(cats);
+      } else {
+        alert(`'${name}' 카테고리가 이미 있습니다.`);
       }
       if (inp) inp.value = "";
       syncCategorySelects(name);
@@ -959,13 +965,14 @@
       renderAllSchedules();
     }
 
-    /* 체크를 누르면 완료된 항목만 삭제되고 다음날로 넘어가지 않음 */
+    /* 체크를 누르면 자동 삭제하지 않고 완료(V + 취소선) 상태만 토글 */
     function toggleScheduleTaskDone(dateStr, taskId) {
       const map = loadAllScheduleTasks();
       const list = map[dateStr];
       if (!Array.isArray(list)) return;
-      map[dateStr] = list.filter(t => t.id !== taskId);
-      if (map[dateStr].length === 0) delete map[dateStr];
+      const target = list.find(t => t.id === taskId);
+      if (!target) return;
+      target.done = !target.done;
       saveAllScheduleTasks(map);
       renderAllSchedules();
     }
@@ -1046,7 +1053,7 @@
         const isSelected = dateStr === selectedCalDateStr;
         const isToday = dateStr === todayStr;
         const boxClass = isSelected ? "bg-blue-600 text-white border-blue-700 shadow-sm" : isToday ? "bg-amber-100 text-amber-950 border-amber-400 font-extrabold" : "bg-white hover:bg-blue-50 text-slate-800 border-slate-200";
-        const badgeHtml = remaining > 0 ? `<span class="text-[9px] font-extrabold px-1.5 py-0.2 rounded-full ${isSelected ? 'bg-white/25 text-white' : 'bg-blue-100 text-blue-800'}">${remaining}건</span>` : `<span class="text-[9px] opacity-40">+</span>`;
+        const badgeHtml = remaining > 0 ? `<span class="text-[9px] font-extrabold px-1.5 py-0.2 rounded-full ${isSelected ? 'bg-white/25 text-white' : 'bg-blue-100 text-blue-800'}">${remaining}건</span>` : (dayTasks.length > 0 ? `<span class="text-[9px] font-extrabold px-1.5 py-0.2 rounded-full ${isSelected ? 'bg-white/25 text-white' : 'bg-slate-200 text-slate-700'}">완료</span>` : `<span class="text-[9px] opacity-40">+</span>`);
         html += `<button type="button" onclick="selectCalendarDate('${dateStr}')" class="h-12 rounded-lg border ${boxClass} p-1 flex flex-col items-center justify-between transition"><span class="text-[11px] font-extrabold leading-none">${d}</span>${badgeHtml}</button>`;
       }
       gridEl.innerHTML = html;
@@ -1060,17 +1067,21 @@
 
       return cats.map((cat, idx) => {
         const catTasks = tasks.filter(t => (t.cat || cats[0]) === cat || (idx === 0 && !cats.includes(t.cat)));
+        const remainingCount = catTasks.filter(t => !t.done).length;
         const itemsHtml = catTasks.length > 0
-          ? catTasks.map(t => `
-              <div class="flex items-start justify-between gap-2 bg-white border border-slate-200 rounded-lg px-2.5 py-2">
+          ? catTasks.map(t => {
+              const isDone = Boolean(t.done);
+              return `
+              <div class="flex items-start justify-between gap-2 bg-white border ${isDone ? 'border-slate-200 bg-slate-50/70' : 'border-slate-200'} rounded-lg px-2.5 py-2">
                 <label class="flex items-start gap-2 cursor-pointer flex-1 min-w-0 select-none">
-                  <input type="checkbox" onchange="toggleScheduleTaskDone('${dateStr}', '${t.id}')" class="sr-only" />
-                  <span class="w-4 h-4 mt-0.5 rounded border bg-white border-slate-400 hover:border-blue-600 text-transparent flex items-center justify-center text-[11px] font-black shrink-0">✓</span>
-                  <span class="text-xs break-words text-slate-800 font-semibold">${escapeHtml(t.title)}</span>
+                  <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleScheduleTaskDone('${dateStr}', '${t.id}')" class="sr-only" />
+                  <span class="w-4 h-4 mt-0.5 rounded border flex items-center justify-center text-[11px] font-black shrink-0 transition ${isDone ? 'bg-blue-600 border-blue-600 text-white' : 'bg-white border-slate-400 hover:border-blue-600 text-transparent'}">✓</span>
+                  <span class="text-xs break-words ${isDone ? 'task-done-text' : 'text-slate-800 font-semibold'}">${escapeHtml(t.title)}</span>
                 </label>
-                <button type="button" onclick="deleteScheduleTask('${dateStr}', '${t.id}')" class="text-[11px] text-slate-400 hover:text-rose-600 font-bold shrink-0">✕</button>
+                <button type="button" onclick="deleteScheduleTask('${dateStr}', '${t.id}')" title="삭제" class="text-[11px] text-slate-400 hover:text-rose-600 font-bold shrink-0">✕</button>
               </div>
-            `).join("")
+              `;
+            }).join("")
           : `<div class="text-[11px] text-slate-400 py-2 text-center bg-white/60 rounded-lg border border-dashed border-slate-200">등록된 항목 없음</div>`;
 
         return `
@@ -1078,7 +1089,7 @@
             <div class="flex items-center justify-between gap-1 border-b border-slate-200 pb-1">
               <span class="text-xs font-extrabold text-slate-800 truncate">${escapeHtml(cat)}</span>
               <div class="flex items-center gap-1 shrink-0">
-                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600">${catTasks.length}건</span>
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600">${remainingCount}/${catTasks.length}건</span>
                 <button type="button" onclick="renameScheduleCategory('${escapeHtml(cat)}')" title="이름 수정" class="text-[11px] text-slate-500 hover:text-blue-600 font-bold px-1">✎</button>
                 <button type="button" onclick="deleteScheduleCategory('${escapeHtml(cat)}')" title="카테고리 삭제" class="text-[11px] text-slate-400 hover:text-rose-600 font-bold px-0.5">✕</button>
               </div>
@@ -1093,7 +1104,7 @@
       const todayStr = getTodayDateStr();
       const todayTasks = Array.isArray(loadAllScheduleTasks()[todayStr]) ? loadAllScheduleTasks()[todayStr] : [];
       document.getElementById("todayDateLabel").textContent = todayStr;
-      document.getElementById("headerTodayCountBadge").textContent = `${todayTasks.length}`;
+      document.getElementById("headerTodayCountBadge").textContent = `${todayTasks.filter(t => !t.done).length}`;
       document.getElementById("todayCategoryBoard").innerHTML = buildCategoryCardsHtml(todayStr, todayTasks);
     }
 
