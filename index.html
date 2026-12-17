@@ -78,7 +78,7 @@
       <!-- 새 큰 카테고리 직접 입력 -->
       <div class="flex flex-wrap items-center gap-2 bg-white/80 border border-amber-200 rounded-xl p-2.5">
         <span class="text-xs font-extrabold text-amber-950 shrink-0">➕ 새 큰 카테고리:</span>
-        <input id="todayNewCategoryInput" type="text" placeholder="예: 운동, 유튜브편집, 병원예약" onkeydown="if(event.key==='Enter') addCustomScheduleCategory('todayNewCategoryInput')" class="flex-1 min-w-[160px] rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
+        <input id="todayNewCategoryInput" type="text" placeholder="예: 운동, 유튜브편집, 병원예약, 개인일" onkeydown="if(event.key==='Enter') addCustomScheduleCategory('todayNewCategoryInput')" class="flex-1 min-w-[160px] rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
         <button type="button" onclick="addCustomScheduleCategory('todayNewCategoryInput')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold shrink-0">회색 칸 추가</button>
       </div>
 
@@ -599,7 +599,7 @@
           <div id="calendarRegisterForm" class="bg-white border border-slate-200 rounded-xl p-3 space-y-2.5">
             <div class="flex flex-wrap items-center gap-2 pb-2 border-b border-slate-100">
               <span class="text-xs font-extrabold text-slate-700 shrink-0">➕ 새 큰 카테고리:</span>
-              <input id="newCustomCategoryInput" type="text" placeholder="예: 운동, 육아, 촬영" onkeydown="if(event.key==='Enter') addCustomScheduleCategory('newCustomCategoryInput')" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs flex-1 min-w-[140px]" />
+              <input id="newCustomCategoryInput" type="text" placeholder="예: 운동, 육아, 촬영, 개인일" onkeydown="if(event.key==='Enter') addCustomScheduleCategory('newCustomCategoryInput')" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs flex-1 min-w-[140px]" />
               <button type="button" onclick="addCustomScheduleCategory('newCustomCategoryInput')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-bold shrink-0">회색 칸 추가</button>
             </div>
 
@@ -641,44 +641,59 @@
       <textarea id="archiveNotesBox" oninput="saveArchiveFromTextarea()" rows="5" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs sm:text-sm"></textarea>
     </section>
 
-    <!-- 7. 하단 뉴스 & 상식 -->
-    <section id="bottomZone" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-      <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
-        <div class="space-y-2.5">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-            <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-xs font-extrabold">📰 오늘의 뉴스</span><span id="newsTotalCountBadge" class="text-xs font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-full">보유 0개</span></div>
-            <div class="flex items-center gap-1.5"><button type="button" onclick="fetchLiveNews()" class="text-xs font-semibold text-blue-600 px-1.5">새로고침</button><button type="button" onclick="generateAiBriefing('news', 'free')" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200">🆓 기사</button><button type="button" onclick="generateAiBriefing('news', 'paid')" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200">💳 기사</button></div>
-          </div>
-          <div id="newsCategoryBar" class="flex flex-wrap gap-1.5"></div>
-          <div id="newsListContainer" class="space-y-1.5 text-xs sm:text-sm min-h-[280px]"></div>
-        </div>
-        <div class="flex items-center justify-between pt-2.5 border-t border-slate-100 text-xs">
-          <button type="button" onclick="changeNewsPage(-1)" class="px-3 py-1.5 rounded-lg bg-slate-100 font-bold">◀ 이전 페이지</button>
-          <span id="newsPageInfo" class="font-extrabold">1 / 1 페이지</span>
-          <button type="button" onclick="changeNewsPage(1)" class="px-3 py-1.5 rounded-lg bg-slate-100 font-bold">다음 페이지 ▶</button>
+    <!-- 7. 하단 뉴스 & 상식 (위쪽에 작게 현재 접속 · 직전 방문 바 배치) -->
+    <section id="bottomZone" class="space-y-2.5">
+      <div class="flex items-center justify-end">
+        <div id="visitStampText" class="text-[11px] font-semibold text-slate-500 bg-white/90 border border-slate-200 px-2.5 py-1 rounded-lg shadow-xs">
+          🕒 접속 기록 확인 중...
         </div>
       </div>
 
-      <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
-        <div class="space-y-2.5">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-            <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-extrabold">💡 오늘의 상식</span><span id="commonsCountBadge" class="text-xs font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-full">보유 0개</span></div>
-            <div class="flex items-center gap-1.5"><button type="button" onclick="generateAiBriefing('commons', 'free')" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200">🆓 상식 3개</button><button type="button" onclick="generateAiBriefing('commons', 'paid')" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">💳 상식 3개</button></div>
-          </div>
-          <div id="visitStampText" class="text-[11px] font-semibold text-slate-500 bg-slate-50 px-2.5 py-1 rounded-md">🕒 접속 기록 확인 중...</div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- 오늘의 뉴스 -->
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+              <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-xs font-extrabold">📰 오늘의 뉴스</span><span id="newsTotalCountBadge" class="text-xs font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-full">보유 0개</span></div>
+              <div class="flex items-center gap-1.5"><button type="button" onclick="fetchLiveNews()" class="text-xs font-semibold text-blue-600 px-1.5">새로고침</button><button type="button" onclick="generateAiBriefing('news', 'free')" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200">🆓 기사</button><button type="button" onclick="generateAiBriefing('news', 'paid')" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200">💳 기사</button></div>
+            </div>
 
-          <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-2.5 space-y-1">
-            <div class="text-[11px] font-extrabold text-amber-900">⭐ 즐겨찾기한 상식 목록</div>
-            <div id="bookmarkedCommonsList" class="text-xs text-slate-700 space-y-1 max-h-24 overflow-y-auto"></div>
-          </div>
+            <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-2.5 space-y-1">
+              <div class="text-[11px] font-extrabold text-rose-900">⭐ 즐겨찾기한 기사 목록</div>
+              <div id="bookmarkedNewsList" class="text-xs text-slate-700 space-y-1 max-h-24 overflow-y-auto"></div>
+            </div>
 
-          <div id="commonsCategoryBar" class="flex flex-wrap gap-1.5"></div>
-          <div id="commonsListContainer" class="space-y-2 min-h-[240px]"></div>
+            <div id="newsCategoryBar" class="flex flex-wrap gap-1.5"></div>
+            <div id="newsListContainer" class="space-y-1.5 text-xs sm:text-sm min-h-[280px]"></div>
+          </div>
+          <div class="flex items-center justify-between pt-2.5 border-t border-slate-100 text-xs">
+            <button type="button" onclick="changeNewsPage(-1)" class="px-3 py-1.5 rounded-lg bg-slate-100 font-bold">◀ 이전 페이지</button>
+            <span id="newsPageInfo" class="font-extrabold">1 / 1 페이지</span>
+            <button type="button" onclick="changeNewsPage(1)" class="px-3 py-1.5 rounded-lg bg-slate-100 font-bold">다음 페이지 ▶</button>
+          </div>
         </div>
-        <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
-          <button type="button" onclick="changeCommonsPage(-1)" class="px-3 py-1.5 rounded-lg bg-amber-50 font-bold text-amber-900">◀ 이전 상식</button>
-          <span id="commonsPageInfo" class="font-extrabold">1 / 1 페이지</span>
-          <button type="button" onclick="changeCommonsPage(1)" class="px-3 py-1.5 rounded-lg bg-amber-50 font-bold text-amber-900">다음 상식 ▶</button>
+
+        <!-- 오늘의 상식 -->
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+              <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-extrabold">💡 오늘의 상식</span><span id="commonsCountBadge" class="text-xs font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-full">보유 0개</span></div>
+              <div class="flex items-center gap-1.5"><button type="button" onclick="generateAiBriefing('commons', 'free')" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200">🆓 상식 3개</button><button type="button" onclick="generateAiBriefing('commons', 'paid')" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">💳 상식 3개</button></div>
+            </div>
+
+            <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-2.5 space-y-1">
+              <div class="text-[11px] font-extrabold text-amber-900">⭐ 즐겨찾기한 상식 목록</div>
+              <div id="bookmarkedCommonsList" class="text-xs text-slate-700 space-y-1 max-h-24 overflow-y-auto"></div>
+            </div>
+
+            <div id="commonsCategoryBar" class="flex flex-wrap gap-1.5"></div>
+            <div id="commonsListContainer" class="space-y-2 min-h-[240px]"></div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
+            <button type="button" onclick="changeCommonsPage(-1)" class="px-3 py-1.5 rounded-lg bg-amber-50 font-bold text-amber-900">◀ 이전 상식</button>
+            <span id="commonsPageInfo" class="font-extrabold">1 / 1 페이지</span>
+            <button type="button" onclick="changeCommonsPage(1)" class="px-3 py-1.5 rounded-lg bg-amber-50 font-bold text-amber-900">다음 상식 ▶</button>
+          </div>
         </div>
       </div>
     </section>
@@ -719,6 +734,16 @@
   </div>
 
   <script>
+    function formatKoreanShortDateTime(inputDate = new Date()) {
+      const d = (inputDate instanceof Date && !isNaN(inputDate)) ? inputDate : new Date(inputDate);
+      if (isNaN(d)) return "";
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mi = String(d.getMinutes()).padStart(2, "0");
+      return `${mm}.${dd} ${hh}:${mi}`;
+    }
+
     const QUICK_LINKS = [
       [{ name: "카카오톡", icon: "💬", url: "https://accounts.kakao.com/" }, { name: "네이버", icon: "🟢", url: "https://www.naver.com/" }, { name: "유튜브", icon: "▶️", url: "https://www.youtube.com/" }, { name: "틱톡", icon: "🎵", url: "https://www.tiktok.com/" }, { name: "네이버지도", icon: "🗺️", url: "https://map.naver.com/" }, { name: "일정보기", icon: "📅", url: "https://calendar.google.com/" }],
       [{ name: "힉스필드", icon: "🎞️", url: "https://higgsfield.ai/" }, { name: "Suno AI", icon: "🎧", url: "https://suno.com/" }, { name: "파트너스", icon: "🛒", url: "https://partners.coupang.com/" }, { name: "인스타", icon: "📸", url: "https://www.instagram.com/" }, { name: "드라이브", icon: "☁️", url: "https://drive.google.com/" }, { name: "캡컷", icon: "✂️", url: "https://www.capcut.com/" }]
@@ -731,12 +756,12 @@
     const NEWS_CATEGORIES = ["전체", "뜨는뉴스", "경제", "IT·AI", "사회", "정치", "스포츠", "연예", "해외뉴스", "생활·문화", "건강·의학", "과학·우주", "부동산·산업"];
     const COMMONS_CATEGORIES = ["전체", "영상·연출", "수익·커머스", "AI·프롬프트", "심리·설득", "역사·인문", "건강·생활", "경제·재테크", "과학·자연", "창작·글쓰기"];
     let COMMONS_ITEMS = [
-      { id: "c1", cat: "영상·연출", title: "초반 3초 후킹과 완시청률", body: "첫 3초 안에 상황·질문·반전 단서를 던질 때 중도 이탈이 줄어듭니다." },
-      { id: "c2", cat: "영상·연출", title: "회차 끝 클리프행어 설계", body: "회차 마지막에 새로운 단서나 인물 갈등이 터져야 다음 화 클릭률이 오릅니다." },
-      { id: "c3", cat: "수익·커머스", title: "쿠팡 파트너스 대가성 문구", body: "링크가 노출되는 게시물에는 수수료 지급 안내 문구를 명확히 표기하세요." },
-      { id: "c4", cat: "AI·프롬프트", title: "고정 캐릭터 마스터 프롬프트", body: "연령·헤어·의상·조명 영문 키워드를 고정해 매 컷 앞에 붙여넣으세요." },
-      { id: "c5", cat: "역사·인문", title: "서대문 형무소 타벽통보법", body: "벽을 두드리는 횟수와 간격으로 자음과 모음을 조합해 소통하던 암호법입니다." },
-      { id: "c6", cat: "경제·재테크", title: "원-달러 환율과 구독료", body: "달러 결제 구독 서비스는 환율 변동에 따라 실제 원화 청구액이 달라집니다." }
+      { id: "c1", cat: "영상·연출", title: "초반 3초 후킹과 완시청률", body: "첫 3초 안에 상황·질문·반전 단서를 던질 때 중도 이탈이 줄어듭니다.", createdAt: formatKoreanShortDateTime() },
+      { id: "c2", cat: "영상·연출", title: "회차 끝 클리프행어 설계", body: "회차 마지막에 새로운 단서나 인물 갈등이 터져야 다음 화 클릭률이 오릅니다.", createdAt: formatKoreanShortDateTime() },
+      { id: "c3", cat: "수익·커머스", title: "쿠팡 파트너스 대가성 문구", body: "링크가 노출되는 게시물에는 수수료 지급 안내 문구를 명확히 표기하세요.", createdAt: formatKoreanShortDateTime() },
+      { id: "c4", cat: "AI·프롬프트", title: "고정 캐릭터 마스터 프롬프트", body: "연령·헤어·의상·조명 영문 키워드를 고정해 매 컷 앞에 붙여넣으세요.", createdAt: formatKoreanShortDateTime() },
+      { id: "c5", cat: "역사·인문", title: "서대문 형무소 타벽통보법", body: "벽을 두드리는 횟수와 간격으로 자음과 모음을 조합해 소통하던 암호법입니다.", createdAt: formatKoreanShortDateTime() },
+      { id: "c6", cat: "경제·재테크", title: "원-달러 환율과 구독료", body: "달러 결제 구독 서비스는 환율 변동에 따라 실제 원화 청구액이 달라집니다.", createdAt: formatKoreanShortDateTime() }
     ];
     const CURRENCY_LIST = [
       { code: "KRW", flag: "🇰🇷", name: "대한민국 원", city: "서울", unit: "₩", tz: "Asia/Seoul", utcLabel: "UTC+9" },
@@ -760,14 +785,14 @@
     ];
     let krwPerUnit = { KRW: 1, USD: 1430, JPY: 9.45, CNY: 197, EUR: 1510, GBP: 1810, VND: 0.056, THB: 41.5, TWD: 44.2, HKD: 183, SGD: 1060, PHP: 24.5, IDR: 0.089, MYR: 320, CAD: 1015, AUD: 925, CHF: 1610, INR: 16.9 };
     const BASE_CURATED_NEWS = [
-      { id: "n1", cat: "뜨는뉴스", title: "네이버 실시간 급상승 주요 뉴스", link: "https://news.naver.com/main/ranking/popularDay.naver" },
-      { id: "n2", cat: "경제", title: "네이버 경제·금융·환율·증시 속보", link: "https://news.naver.com/section/101" },
-      { id: "n3", cat: "IT·AI", title: "네이버 IT/과학 생성형 AI 최신 뉴스", link: "https://news.naver.com/section/105" },
-      { id: "n4", cat: "스포츠", title: "네이버 스포츠 주요 뉴스", link: "https://sports.news.naver.com/index" },
-      { id: "n5", cat: "연예", title: "네이버 엔터·드라마 트렌드", link: "https://entertain.naver.com/home" },
-      { id: "n6", cat: "해외뉴스", title: "네이버 세계·글로벌 동향", link: "https://news.naver.com/section/104" },
-      { id: "n7", cat: "사회", title: "네이버 사회 주요 뉴스", link: "https://news.naver.com/section/102" },
-      { id: "n8", cat: "정치", title: "네이버 정치 브리핑", link: "https://news.naver.com/section/100" }
+      { id: "n1", cat: "뜨는뉴스", title: "네이버 실시간 급상승 주요 뉴스", link: "https://news.naver.com/main/ranking/popularDay.naver", pubAt: formatKoreanShortDateTime() },
+      { id: "n2", cat: "경제", title: "네이버 경제·금융·환율·증시 속보", link: "https://news.naver.com/section/101", pubAt: formatKoreanShortDateTime() },
+      { id: "n3", cat: "IT·AI", title: "네이버 IT/과학 생성형 AI 최신 뉴스", link: "https://news.naver.com/section/105", pubAt: formatKoreanShortDateTime() },
+      { id: "n4", cat: "스포츠", title: "네이버 스포츠 주요 뉴스", link: "https://sports.news.naver.com/index", pubAt: formatKoreanShortDateTime() },
+      { id: "n5", cat: "연예", title: "네이버 엔터·드라마 트렌드", link: "https://entertain.naver.com/home", pubAt: formatKoreanShortDateTime() },
+      { id: "n6", cat: "해외뉴스", title: "네이버 세계·글로벌 동향", link: "https://news.naver.com/section/104", pubAt: formatKoreanShortDateTime() },
+      { id: "n7", cat: "사회", title: "네이버 사회 주요 뉴스", link: "https://news.naver.com/section/102", pubAt: formatKoreanShortDateTime() },
+      { id: "n8", cat: "정치", title: "네이버 정치 브리핑", link: "https://news.naver.com/section/100", pubAt: formatKoreanShortDateTime() }
     ];
 
     let selectedTotalEpisodes = 24, dramaHistory = { step1: "", step2: "", step3: "", step5: "" }, isContiUnlocked = false, episodeContiMap = {};
@@ -793,8 +818,8 @@
       saved.forEach(c => {
         const name = String(c || "").trim();
         if (name && !cleaned.includes(name)) {
-  cleaned.push(name);
-}
+          cleaned.push(name);
+        }
       });
       return cleaned.length > 0 ? cleaned : [...DEFAULT_SCHEDULE_CATEGORIES];
     }
@@ -816,7 +841,6 @@
       localStorage.setItem("cp_schedule_tasks_by_date", JSON.stringify(map));
     }
 
-    /* 오늘보다 과거 날짜에 체크 안 된(미완료) 남은 일만 오늘로 이월하고 과거 날짜 항목은 정리 */
     function rolloverUnfinishedPastTasks() {
       const todayStr = getTodayDateStr();
       const map = loadAllScheduleTasks();
@@ -965,7 +989,6 @@
       renderAllSchedules();
     }
 
-    /* 체크를 누르면 자동 삭제하지 않고 완료(V + 취소선) 상태만 토글 */
     function toggleScheduleTaskDone(dateStr, taskId) {
       const map = loadAllScheduleTasks();
       const list = map[dateStr];
@@ -1308,6 +1331,7 @@
     function renderSelectedEpisodeConti() { const ep = document.getElementById("episodeSelector").value; document.getElementById("episodeContiViewer").value = (ep && episodeContiMap[ep]) || ""; }
     function stepEpisodeSelector(d) { const s = document.getElementById("episodeSelector"), o = Array.from(s.options).map(x => x.value).filter(Boolean); if (!o.length) return; s.value = o[Math.min(o.length - 1, Math.max(0, o.indexOf(s.value) + d))]; renderSelectedEpisodeConti(); }
 
+    /* ===== 뉴스: 즐겨찾기 + 등록/발행 시간 표시 ===== */
     function renderNewsCategories() { document.getElementById("newsCategoryBar").innerHTML = NEWS_CATEGORIES.map(c => `<button type="button" onclick="selectNewsCategory('${c}')" class="cat-pill px-2.5 py-1 rounded-full border text-[11px] font-bold ${activeNewsCat === c ? 'active-pill' : 'bg-slate-50 text-slate-700 border-slate-200'}">${c}</button>`).join(""); }
     function selectNewsCategory(c) { activeNewsCat = c; newsPage = 1; renderNewsCategories(); renderNewsList(); }
     function getFilteredNews() { return activeNewsCat === "전체" ? allNewsItems : allNewsItems.filter(i => i.cat === activeNewsCat); }
@@ -1315,38 +1339,96 @@
     function markSingleNewsRead(id) { const s = getReadNewsSet(); s.add(String(id)); localStorage.setItem("cp_read_news_ids", JSON.stringify([...s].slice(-250))); renderNewsList(); }
     function changeNewsPage(d) { newsPage = Math.min(Math.max(1, Math.ceil(getFilteredNews().length / NEWS_PER_PAGE)), Math.max(1, newsPage + d)); renderNewsList(); }
 
+    function getBookmarkedNews() { return JSON.parse(localStorage.getItem("cp_news_bookmarks") || "[]"); }
+    function renderBookmarkedNews() {
+      const l = getBookmarkedNews(), b = document.getElementById("bookmarkedNewsList");
+      if (!b) return;
+      b.innerHTML = l.length
+        ? l.map((x, i) => `
+            <div class="flex items-center justify-between gap-2 bg-white px-2 py-1 rounded border border-rose-200/70">
+              <a href="${x.link}" target="_blank" rel="noopener noreferrer" class="truncate hover:underline text-slate-800">★ [${x.cat}] ${escapeHtml(x.title)} <span class="text-[10px] text-slate-400">(${x.pubAt || ""})</span></a>
+              <button type="button" onclick="removeNewsBookmark(${i})" class="text-[10px] text-slate-400 hover:text-rose-600 shrink-0">삭제</button>
+            </div>
+          `).join("")
+        : `<div class="text-slate-400">즐겨찾기 없음</div>`;
+      renderNewsList();
+    }
+    function toggleNewsBookmarkById(id) {
+      const item = allNewsItems.find(x => x.id === id); if (!item) return;
+      const l = getBookmarkedNews(), idx = l.findIndex(x => x.title === item.title);
+      if (idx >= 0) l.splice(idx, 1);
+      else l.unshift({ cat: item.cat, title: item.title, link: item.link, pubAt: item.pubAt || formatKoreanShortDateTime() });
+      localStorage.setItem("cp_news_bookmarks", JSON.stringify(l.slice(0, 80)));
+      renderBookmarkedNews();
+    }
+    function removeNewsBookmark(i) {
+      const l = getBookmarkedNews(); l.splice(i, 1);
+      localStorage.setItem("cp_news_bookmarks", JSON.stringify(l));
+      renderBookmarkedNews();
+    }
+
     function renderNewsList() {
-      const box = document.getElementById("newsListContainer"), read = getReadNewsSet(), f = getFilteredNews(), tp = Math.max(1, Math.ceil(f.length / NEWS_PER_PAGE));
+      const box = document.getElementById("newsListContainer"), read = getReadNewsSet(), bm = getBookmarkedNews(), f = getFilteredNews(), tp = Math.max(1, Math.ceil(f.length / NEWS_PER_PAGE));
       if (newsPage > tp) newsPage = tp;
       document.getElementById("newsTotalCountBadge").textContent = `보유 ${f.length}개 (전체 ${allNewsItems.length}개)`;
       document.getElementById("newsPageInfo").textContent = `${newsPage} / ${tp} 페이지`;
       const st = (newsPage - 1) * NEWS_PER_PAGE;
-      box.innerHTML = f.slice(st, st + NEWS_PER_PAGE).map((it, idx) => `<a href="${it.link}" target="_blank" rel="noopener noreferrer" onclick="markSingleNewsRead('${it.id}')" class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border ${read.has(String(it.id)) ? 'news-read-item' : 'bg-white hover:bg-blue-50/60 border-slate-200'}"><span class="truncate">${read.has(String(it.id)) ? '✓ [읽음] ' : '★ '}${st + idx + 1}. [${it.cat}] ${it.title}</span><span class="text-[11px] font-bold shrink-0">열기 ↗</span></a>`).join("");
+      box.innerHTML = f.slice(st, st + NEWS_PER_PAGE).map((it, idx) => {
+        const isRead = read.has(String(it.id));
+        const fav = bm.some(b => b.title === it.title);
+        const timeTxt = it.pubAt ? `<span class="text-[10px] text-slate-400 font-normal ml-1 shrink-0">${it.pubAt}</span>` : "";
+        return `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border ${isRead ? 'news-read-item' : 'bg-white hover:bg-blue-50/60 border-slate-200'}">
+            <a href="${it.link}" target="_blank" rel="noopener noreferrer" onclick="markSingleNewsRead('${it.id}')" class="flex-1 min-w-0 truncate">
+              ${isRead ? '✓ [읽음] ' : '★ '}${st + idx + 1}. [${it.cat}] ${escapeHtml(it.title)}
+            </a>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${timeTxt}
+              <button type="button" onclick="toggleNewsBookmarkById('${it.id}')" class="text-[10px] font-bold px-1.5 py-0.5 rounded ${fav ? 'bg-rose-500 text-white' : 'bg-slate-50 text-rose-700 border border-rose-200 hover:bg-rose-50'}">${fav ? '★' : '☆'}</button>
+              <a href="${it.link}" target="_blank" rel="noopener noreferrer" onclick="markSingleNewsRead('${it.id}')" class="text-[11px] font-bold text-blue-600">열기 ↗</a>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
     async function fetchLiveNews() {
       const feeds = [{ cat: "IT·AI", url: "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=ko&gl=KR&ceid=KR:ko" }, { cat: "경제", url: "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=ko&gl=KR&ceid=KR:ko" }, { cat: "스포츠", url: "https://news.google.com/rss/headlines/section/topic/SPORTS?hl=ko&gl=KR&ceid=KR:ko" }, { cat: "연예", url: "https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=ko&gl=KR&ceid=KR:ko" }];
       let fetched = [];
       try {
-        const res = await Promise.allSettled(feeds.map(async f => { const d = await (await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(f.url)}`)).json(); return Array.isArray(d?.items) ? d.items.slice(0, 8).map((it, i) => ({ id: `rss_${f.cat}_${i}_${it.title.slice(0, 12)}`, cat: f.cat, title: it.title, link: it.link })) : []; }));
+        const res = await Promise.allSettled(feeds.map(async f => {
+          const d = await (await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(f.url)}`)).json();
+          return Array.isArray(d?.items)
+            ? d.items.slice(0, 8).map((it, i) => ({
+                id: `rss_${f.cat}_${i}_${it.title.slice(0, 12)}`,
+                cat: f.cat,
+                title: it.title,
+                link: it.link,
+                pubAt: it.pubDate ? formatKoreanShortDateTime(it.pubDate) : formatKoreanShortDateTime()
+              }))
+            : [];
+        }));
         res.forEach(r => { if (r.status === "fulfilled") fetched.push(...r.value); });
       } catch (e) {}
-      allNewsItems = [...fetched, ...BASE_CURATED_NEWS].slice(0, 250); newsPage = 1; renderNewsList();
+      allNewsItems = [...fetched, ...BASE_CURATED_NEWS].slice(0, 250);
+      newsPage = 1;
+      renderNewsList();
     }
 
+    /* ===== 상식: 즐겨찾기 + 등록 시간 표시 ===== */
     function renderCommonsCategories() { document.getElementById("commonsCategoryBar").innerHTML = COMMONS_CATEGORIES.map(c => `<button type="button" onclick="selectCommonsCategory('${c}')" class="cat-pill px-2.5 py-1 rounded-full border text-[11px] font-bold ${activeCommonsCat === c ? 'active-pill' : 'bg-slate-50 text-slate-700 border-slate-200'}">${c}</button>`).join(""); }
     function selectCommonsCategory(c) { activeCommonsCat = c; commonsPage = 1; renderCommonsCategories(); renderCommonsList(); }
     function getFilteredCommons() { return activeCommonsCat === "전체" ? COMMONS_ITEMS : COMMONS_ITEMS.filter(i => i.cat === activeCommonsCat); }
     function getBookmarkedCommons() { return JSON.parse(localStorage.getItem("cp_commons_bookmarks") || "[]"); }
     function renderBookmarkedCommons() {
       const l = getBookmarkedCommons(), b = document.getElementById("bookmarkedCommonsList");
-      b.innerHTML = l.length ? l.map((x, i) => `<div class="flex items-center justify-between gap-2 bg-white px-2 py-1 rounded border border-amber-200/70"><span class="truncate">★ [${x.cat}] ${x.title}</span><button type="button" onclick="removeCommonsBookmark(${i})" class="text-[10px] text-slate-400">삭제</button></div>`).join("") : `<div class="text-slate-400">즐겨찾기 없음</div>`;
+      b.innerHTML = l.length ? l.map((x, i) => `<div class="flex items-center justify-between gap-2 bg-white px-2 py-1 rounded border border-amber-200/70"><span class="truncate">★ [${x.cat}] ${escapeHtml(x.title)} <span class="text-[10px] text-slate-400">(${x.createdAt || ""})</span></span><button type="button" onclick="removeCommonsBookmark(${i})" class="text-[10px] text-slate-400 hover:text-rose-600">삭제</button></div>`).join("") : `<div class="text-slate-400">즐겨찾기 없음</div>`;
       renderCommonsList();
     }
     function toggleCommonsBookmarkById(id) {
       const item = COMMONS_ITEMS.find(x => x.id === id); if (!item) return;
       const l = getBookmarkedCommons(), idx = l.findIndex(x => x.title === item.title);
-      if (idx >= 0) l.splice(idx, 1); else l.unshift({ cat: item.cat, title: item.title, body: item.body });
+      if (idx >= 0) l.splice(idx, 1); else l.unshift({ cat: item.cat, title: item.title, body: item.body, createdAt: item.createdAt || formatKoreanShortDateTime() });
       localStorage.setItem("cp_commons_bookmarks", JSON.stringify(l.slice(0, 80))); renderBookmarkedCommons();
     }
     function removeCommonsBookmark(i) { const l = getBookmarkedCommons(); l.splice(i, 1); localStorage.setItem("cp_commons_bookmarks", JSON.stringify(l)); renderBookmarkedCommons(); }
@@ -1357,20 +1439,22 @@
       const bm = getBookmarkedCommons(), st = (commonsPage - 1) * COMMONS_PER_PAGE;
       document.getElementById("commonsListContainer").innerHTML = f.slice(st, st + COMMONS_PER_PAGE).map(it => {
         const fav = bm.some(b => b.title === it.title);
-        return `<div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 space-y-1"><div class="flex items-center justify-between gap-2"><span class="text-xs font-extrabold">◆ [${it.cat}] ${it.title}</span><button type="button" onclick="toggleCommonsBookmarkById('${it.id}')" class="text-[11px] font-bold px-2 py-0.5 rounded ${fav ? 'bg-amber-400 text-slate-950' : 'bg-white text-amber-800 border border-amber-200'}">${fav ? '★ 저장됨' : '☆ 즐겨찾기'}</button></div><p class="text-xs text-slate-600">${it.body}</p></div>`;
+        const timeTxt = it.createdAt ? `<span class="text-[10px] text-slate-400 font-normal shrink-0">${it.createdAt}</span>` : "";
+        return `<div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 space-y-1"><div class="flex items-center justify-between gap-2"><span class="text-xs font-extrabold truncate">◆ [${it.cat}] ${escapeHtml(it.title)}</span><div class="flex items-center gap-1.5 shrink-0">${timeTxt}<button type="button" onclick="toggleCommonsBookmarkById('${it.id}')" class="text-[11px] font-bold px-2 py-0.5 rounded ${fav ? 'bg-amber-400 text-slate-950' : 'bg-white text-amber-800 border border-amber-200'}">${fav ? '★ 저장됨' : '☆ 즐겨찾기'}</button></div></div><p class="text-xs text-slate-600">${escapeHtml(it.body)}</p></div>`;
       }).join("");
     }
 
     async function generateAiBriefing(type, tier = "free") {
+      const nowStamp = formatKoreanShortDateTime();
       if (type === "commons") {
         const cat = activeCommonsCat === "전체" ? "영상·연출" : activeCommonsCat;
         const lines = (await callGemini(`[${cat}] 상식 3개를 '제목: ...' / '설명: ...'로 작성하세요.`, null, tier)).split("\n").map(l => l.replace(/[★◆*#\[\]]/g, "").trim()).filter(Boolean);
-        for (let i = 0; i < lines.length; i += 2) COMMONS_ITEMS.unshift({ id: "ac_" + Date.now() + "_" + i, cat, title: (lines[i] || "상식").replace(/^제목\s*:\s*/i, ""), body: (lines[i + 1] || "").replace(/^설명\s*:\s*/i, "") });
+        for (let i = 0; i < lines.length; i += 2) COMMONS_ITEMS.unshift({ id: "ac_" + Date.now() + "_" + i, cat, title: (lines[i] || "상식").replace(/^제목\s*:\s*/i, ""), body: (lines[i + 1] || "").replace(/^설명\s*:\s*/i, ""), createdAt: nowStamp });
         commonsPage = 1; renderCommonsList();
       } else {
         const cat = activeNewsCat === "전체" ? "뜨는뉴스" : activeNewsCat;
         const lines = (await callGemini(`[${cat}] 헤드라인 5개를 한 줄씩 작성하세요.`, null, tier)).split("\n").map(l => l.replace(/^[★◆*\-\d.\s]+/, "").trim()).filter(Boolean).slice(0, 5);
-        allNewsItems = [...lines.map((title, i) => ({ id: "an_" + Date.now() + "_" + i, cat, title, link: `https://search.naver.com/search.naver?where=news&query=${encodeURIComponent(title)}` })), ...allNewsItems].slice(0, 250);
+        allNewsItems = [...lines.map((title, i) => ({ id: "an_" + Date.now() + "_" + i, cat, title, link: `https://search.naver.com/search.naver?where=news&query=${encodeURIComponent(title)}`, pubAt: nowStamp })), ...allNewsItems].slice(0, 250);
         newsPage = 1; renderNewsList();
       }
     }
@@ -1527,7 +1611,7 @@
         if (optExists) document.getElementById("geminiModelSelect").value = savedModel;
       }
       renderQuickLinks(); refreshDailyCoupangPicks(false); fetchLiveRatesAndWeather(); refreshApiStatus(); updateUsageDisplay();
-      initDramaSelectors(); calculateFromTimeInputs(); renderNewsCategories(); fetchLiveNews(); renderCommonsCategories(); renderBookmarkedCommons(); renderCommonsList();
+      initDramaSelectors(); calculateFromTimeInputs(); renderNewsCategories(); renderBookmarkedNews(); fetchLiveNews(); renderCommonsCategories(); renderBookmarkedCommons(); renderCommonsList();
       syncCategorySelects(); renderAllSchedules();
       setInterval(updateAllWorldClocks, 1000);
       setInterval(renderAllSchedules, 60000);
