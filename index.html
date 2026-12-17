@@ -11,12 +11,13 @@
     .step-btn.active-step { background: #1e293b; color: #ffffff; border-color: #1e293b; }
     .cat-pill.active-pill { background: #0f172a; color: #ffffff; border-color: #0f172a; }
     .news-read-item { background: #f8fafc; color: #94a3b8; border-color: #e2e8f0; }
+    .task-done-text { text-decoration: line-through; color: #94a3b8; }
     textarea { resize: vertical; }
   </style>
 </head>
-<body class="min-h-screen pb-20">
+<body class="min-h-screen pb-24">
 
-  <!-- 1. 상단 헤더: 1번째 줄(제목 좌측 / API 상태·등록·설명서 우측 정렬) + 사용량 바 -->
+  <!-- 1. 상단 헤더: 제목 / 오늘일정 버튼 / API 상태·등록 + 사용량 바 -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-3.5 sm:px-4 py-2.5 flex items-center justify-between gap-2">
       <button type="button" onclick="goHomeView()" class="text-sm sm:text-xl font-extrabold tracking-tight text-slate-900 hover:text-blue-600 transition text-left truncate">
@@ -24,14 +25,17 @@
       </button>
 
       <div class="flex items-center justify-end gap-1.5 sm:gap-2 shrink-0">
-        <span id="apiStatusBadge" class="hidden sm:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-700">Gemini API 미등록</span>
+        <button type="button" onclick="toggleTodaySchedulePanel()" class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 active:scale-95 text-white text-[11px] sm:text-xs font-extrabold touch-manipulation shrink-0">
+          📅 오늘일정 <span id="headerTodayCountBadge" class="ml-0.5 px-1.5 py-0.2 rounded-full bg-black/20 text-[10px]">0</span>
+        </button>
+        <span id="apiStatusBadge" class="hidden xl:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-700">API 미등록</span>
         <button type="button" onclick="openApiModal()" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-[11px] sm:text-xs font-extrabold touch-manipulation shrink-0">
           🔑 API 등록 · 설명서
         </button>
       </div>
     </div>
 
-    <!-- 오늘 API 사용량: 모바일 최대 2줄 / 넓은 화면 1줄로 정렬 -->
+    <!-- 오늘 API 사용량 -->
     <div class="bg-slate-50/95 border-t border-slate-100">
       <div class="max-w-7xl mx-auto px-3.5 sm:px-4 py-1.5 flex items-center justify-between gap-2 text-[11px] sm:text-xs">
         <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 min-w-0">
@@ -43,14 +47,45 @@
             <div id="usageBar" class="h-full bg-blue-600 transition-all" style="width:0%"></div>
           </div>
         </div>
-        <button type="button" onclick="resetUsageStats()" class="text-[11px] font-semibold text-slate-500 hover:text-rose-600 underline shrink-0">
-          초기화
-        </button>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="activeTierHint" class="hidden md:inline text-[11px] font-bold text-slate-500">무료/유료 분리 준비됨</span>
+          <button type="button" onclick="resetUsageStats()" class="text-[11px] font-semibold text-slate-500 hover:text-rose-600 underline shrink-0">
+            초기화
+          </button>
+        </div>
       </div>
     </div>
   </header>
 
   <main class="max-w-7xl mx-auto px-3.5 sm:px-4 pt-3.5 space-y-3.5">
+
+    <!-- 첫 페이지 오늘일정 바로보기 패널 (오늘일정 버튼 클릭 시 펼침/접힘) -->
+    <section id="todaySchedulePanel" class="hidden bg-amber-50/80 border-2 border-amber-300 rounded-2xl p-4 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 pb-2.5">
+        <div>
+          <h2 class="text-sm sm:text-base font-extrabold text-amber-950">📅 오늘 할 일 대시보드 (<span id="todayDateLabel"></span>)</h2>
+          <p class="text-[11px] text-amber-800">달력에 미래 날짜로 미리 저장해 둔 일정이 오늘 날짜가 되면 여기에 자동으로 표시됩니다. 체크박스를 누르면 V 표시와 취소선이 생깁니다.</p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="scrollToCalendarSection()" class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-amber-300 text-amber-900">🗓️ 달력에서 날짜별 등록</button>
+          <button type="button" onclick="toggleTodaySchedulePanel(false)" class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-amber-200/70 text-amber-950">닫기 ✕</button>
+        </div>
+      </div>
+
+      <!-- 오늘 일정 빠른 추가 -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+        <select id="todayQuickCat" class="sm:col-span-3 rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs font-extrabold text-slate-800">
+          <option value="개인일">👤 개인일</option>
+          <option value="AI일">🤖 AI일</option>
+          <option value="구매할것">🛒 구매할것</option>
+        </select>
+        <input id="todayQuickInput" type="text" placeholder="오늘 할 일 입력 (예: 영상 렌더링, 핫팩 주문, 은행 업무)" onkeydown="if(event.key==='Enter') addScheduleTask('today')" class="sm:col-span-7 rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs sm:text-sm" />
+        <button type="button" onclick="addScheduleTask('today')" class="sm:col-span-2 py-2 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold">+ 오늘 추가</button>
+      </div>
+
+      <!-- 카테고리별 오늘 할 일 목록 -->
+      <div id="todayCategoryBoard" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+    </section>
 
     <!-- 2. 한국시간·날씨·환율 한 줄 + 모델 선택 + 빠른 링크 -->
     <section class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-3.5 shadow-sm space-y-2">
@@ -63,16 +98,19 @@
       <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200/80 rounded-xl px-2.5 py-1.5">
         <label for="geminiModelSelect" class="text-[11px] sm:text-xs font-extrabold text-slate-700 shrink-0">🤖 AI 모델:</label>
         <select id="geminiModelSelect" onchange="saveModelPreference()" class="w-full sm:w-auto rounded-lg border border-slate-300 bg-white px-2 py-1 text-[11px] sm:text-xs font-bold text-slate-800">
-          <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (빠름·고한도)</option>
-          <option value="gemini-3.8-flash">Gemini 3.8 Flash (균형형)</option>
-          <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (고정밀)</option>
+          <option value="gemini-2.5-flash">Gemini 2.5 Flash (안정·기본)</option>
+          <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite (빠름·고한도)</option>
+          <option value="gemini-2.5-pro">Gemini 2.5 Pro (고정밀)</option>
+          <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite</option>
+          <option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
+          <option value="gemini-4-hydrogen">Gemini 4 Hydrogen</option>
         </select>
       </div>
 
       <div id="quickLinksContainer" class="space-y-1.5"></div>
     </section>
 
-    <!-- 3. 핵심 작업 도구 선택: 최소 2칸(모바일) / 4칸×2줄(넓은 화면) + 한도 버튼 3개 -->
+    <!-- 3. 핵심 작업 도구 선택 -->
     <section class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm space-y-2.5">
       <div class="flex items-center justify-between">
         <span class="text-xs font-extrabold text-slate-800">핵심 작업 도구 선택</span>
@@ -168,14 +206,14 @@
 
     <!-- 4. 메인 작업창 -->
     <section id="workspaceContainer" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
-      <!-- 쿠팡 링크검수 (링크만 넣어도 / 키워드만 넣어도 검수 및 후킹 카피 생성 가능) -->
+      <!-- 쿠팡 링크검수 -->
       <div id="panel-coupang_check" class="tool-panel space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
             <h3 class="text-base sm:text-lg font-extrabold text-slate-900">🛒 쿠팡 파트너스 링크 검수 & AI 후킹 카피 생성</h3>
-            <p class="text-xs text-slate-500">쿠팡 파트너스 링크 또는 상품명·키워드 중 하나만 넣어도 검수 및 후킹 카피 생성이 됩니다.</p>
+            <p class="text-xs text-slate-500">무료 버튼으로 먼저 생성하고, 안 될 때만 유료(`workshop-paid`) 버튼을 누르세요.</p>
           </div>
-          <div class="flex gap-2">
+          <div class="flex flex-wrap gap-2">
             <button type="button" onclick="refreshDailyCoupangPicks(true)" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-orange-50 text-orange-800 border border-orange-200">🔄 오늘 추천 갱신</button>
             <button type="button" onclick="sendTo5Channels()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-blue-600 text-white">📣 5채널 원고로 보내기 →</button>
           </div>
@@ -201,8 +239,9 @@
             <input id="cpProductName" type="text" placeholder="예: 겨울 핫팩, 차량용 충전기, 엠프" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
           </div>
 
-          <div class="md:col-span-3 flex items-end">
-            <button type="button" onclick="runCoupangAudit()" class="w-full py-2.5 px-4 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm">✨ 후킹 카피 생성</button>
+          <div class="md:col-span-3 flex flex-col sm:flex-row md:flex-col gap-1.5 justify-end">
+            <button type="button" onclick="runCoupangAudit('free')" class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs">🆓 무료 후킹 카피 생성</button>
+            <button type="button" onclick="runCoupangAudit('paid')" class="w-full py-2 px-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-xs">💳 유료 후킹 카피 생성</button>
           </div>
 
           <div class="md:col-span-12">
@@ -219,17 +258,41 @@
       <!-- 5채널 자동원고 -->
       <div id="panel-coupang_5ch" class="tool-panel hidden space-y-4">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-          <h3 class="text-base sm:text-lg font-extrabold">📣 5채널 자동 원고 변환</h3>
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold">📣 5채널 자동 원고 변환</h3>
+            <p class="text-xs text-slate-500">채널별 무료 생성 / 유료 생성 버튼을 각각 제공합니다.</p>
+          </div>
           <button type="button" onclick="goHomeView()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100">🏠 홈으로</button>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <input id="ch5Product" type="text" placeholder="상품명 또는 키워드 (링크만 넣어도 가능)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          <div class="grid grid-cols-3 gap-2">
-            <button type="button" onclick="generateChannelContent('blog')" class="py-2 px-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">🟢 블로그·티스토리</button>
-            <button type="button" onclick="generateChannelContent('insta')" class="py-2 px-2 rounded-xl bg-purple-600 text-white text-xs font-bold">🟣 인스타 카드뉴스</button>
-            <button type="button" onclick="generateChannelContent('shorts')" class="py-2 px-2 rounded-xl bg-rose-600 text-white text-xs font-bold">🔴 틱톡·쇼츠 대본</button>
+        <div class="space-y-3">
+          <input id="ch5Product" type="text" placeholder="상품명 또는 키워드 (링크만 넣어도 가능)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          <textarea id="ch5Details" rows="2" placeholder="파트너스 링크 및 특징 (비워두어도 상품명/링크만으로 생성)" class="w-full rounded-xl border border-slate-300 p-2.5 text-sm"></textarea>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+            <div class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-2.5 space-y-1.5">
+              <div class="text-xs font-extrabold text-emerald-900">🟢 블로그·티스토리</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" onclick="generateChannelContent('blog', 'free')" class="py-2 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">🆓 무료 생성</button>
+                <button type="button" onclick="generateChannelContent('blog', 'paid')" class="py-2 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">💳 유료 생성</button>
+              </div>
+            </div>
+
+            <div class="bg-purple-50/60 border border-purple-200 rounded-xl p-2.5 space-y-1.5">
+              <div class="text-xs font-extrabold text-purple-900">🟣 인스타 카드뉴스</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" onclick="generateChannelContent('insta', 'free')" class="py-2 px-2 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-extrabold">🆓 무료 생성</button>
+                <button type="button" onclick="generateChannelContent('insta', 'paid')" class="py-2 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">💳 유료 생성</button>
+              </div>
+            </div>
+
+            <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-2.5 space-y-1.5">
+              <div class="text-xs font-extrabold text-rose-900">🔴 틱톡·쇼츠 대본</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" onclick="generateChannelContent('shorts', 'free')" class="py-2 px-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold">🆓 무료 생성</button>
+                <button type="button" onclick="generateChannelContent('shorts', 'paid')" class="py-2 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">💳 유료 생성</button>
+              </div>
+            </div>
           </div>
-          <textarea id="ch5Details" rows="2" placeholder="파트너스 링크 및 특징 (비워두어도 상품명/링크만으로 생성)" class="md:col-span-2 rounded-xl border border-slate-300 p-2.5 text-sm"></textarea>
         </div>
         <div>
           <div class="flex justify-between mb-1"><span class="text-xs font-bold">원고 결과</span><button type="button" onclick="copyText('ch5Output')" class="text-xs font-bold text-blue-600">📋 복사</button></div>
@@ -237,11 +300,18 @@
         </div>
       </div>
 
-      <!-- 숏츠 드라마 5단계 & 1회차 디테일 콘티 -->
+      <!-- 숏츠 드라마 5단계 & 회차별 디테일 콘티 -->
       <div id="panel-shorts_drama" class="tool-panel hidden space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-          <div><h3 class="text-base sm:text-lg font-extrabold">🎬 AI 숏츠 드라마 단계별 기획 & 1회차 디테일 콘티</h3><p class="text-xs text-slate-500">1단계 시놉시스 → 2단계 초안 → 3단계 심화 → 4단계 회차별 콘티(1회차씩 디테일 컷) → 5단계 완성단계</p></div>
-          <div class="flex items-center gap-2">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold">🎬 AI 숏츠 드라마 단계별 기획 & 회차별 디테일 콘티</h3>
+            <p class="text-xs text-slate-500">아래에서 무료 모드 또는 유료(`workshop-paid`) 모드를 선택한 뒤 1~5단계 및 4단계 콘티를 실행하세요.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex rounded-xl border border-slate-300 bg-slate-100 p-0.5 text-xs font-extrabold">
+              <button type="button" id="dramaModeFreeBtn" onclick="setDramaKeyMode('free')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white">🆓 무료 키</button>
+              <button type="button" id="dramaModePaidBtn" onclick="setDramaKeyMode('paid')" class="px-2.5 py-1 rounded-lg text-slate-700">💳 유료 키</button>
+            </div>
             <span id="selectedDramaSpecBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800">총 24부작 · 1분 15초</span>
             <button type="button" onclick="resetDramaPipeline()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200">초기화</button>
           </div>
@@ -277,7 +347,8 @@
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <select id="contiSingleEpSelect" class="rounded-xl border border-indigo-300 bg-white px-3 py-2 text-xs font-extrabold"></select>
-            <button type="button" onclick="generateSingleEpisodeConti()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">🎬 선택한 1회차 디테일 콘티 생성</button>
+            <button type="button" onclick="generateSingleEpisodeConti('free')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">🆓 무료 1회차 콘티 생성</button>
+            <button type="button" onclick="generateSingleEpisodeConti('paid')" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">💳 유료 1회차 콘티 생성</button>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-indigo-100 rounded-xl px-3 py-2">
             <div class="flex items-center gap-1.5">
@@ -299,9 +370,10 @@
       <div id="panel-yt_analyzer" class="tool-panel hidden space-y-4">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3"><h3 class="text-base sm:text-lg font-extrabold">📊 유튜브 분석</h3><button type="button" onclick="openYoutubeChannelDirect()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-red-50 text-red-700 border border-red-200">▶️ 열기 ↗</button></div>
         <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-          <input id="ytTargetInput" type="text" placeholder="채널명 또는 URL" class="md:col-span-6 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          <select id="ytFocusSelect" class="md:col-span-4 rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"><option value="all">종합 정밀 분석</option><option value="shorts">숏폼 연출 분석</option><option value="commerce">리뷰 전환 분석</option></select>
-          <button type="button" onclick="runYoutubeAnalysis()" class="md:col-span-2 py-2 px-4 rounded-xl bg-red-600 text-white font-bold text-sm">🔍 분석</button>
+          <input id="ytTargetInput" type="text" placeholder="채널명 또는 URL" class="md:col-span-5 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          <select id="ytFocusSelect" class="md:col-span-3 rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"><option value="all">종합 정밀 분석</option><option value="shorts">숏폼 연출 분석</option><option value="commerce">리뷰 전환 분석</option></select>
+          <button type="button" onclick="runYoutubeAnalysis('free')" class="md:col-span-2 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs">🆓 무료 분석</button>
+          <button type="button" onclick="runYoutubeAnalysis('paid')" class="md:col-span-2 py-2 px-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs">💳 유료 분석</button>
           <textarea id="ytExtraContext" rows="2" placeholder="메모 (선택)" class="md:col-span-12 rounded-xl border border-slate-300 p-2.5 text-sm"></textarea>
         </div>
         <textarea id="ytAnalysisOutput" rows="10" readonly class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm"></textarea>
@@ -310,10 +382,11 @@
       <!-- Suno 가사 -->
       <div id="panel-suno_lyrics" class="tool-panel hidden space-y-4">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3"><h3 class="text-base sm:text-lg font-extrabold">🎵 Suno 가사 & 태그</h3><button type="button" onclick="copyAndOpen('sunoOutput', 'https://suno.com/create')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-purple-600 text-white">🎧 복사 후 Suno 열기 ↗</button></div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <input id="sunoTopic" type="text" placeholder="주제" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          <input id="sunoGenre" type="text" value="K-Ballad, Emotional Female Vocal, Piano & Strings" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          <button type="button" onclick="runSunoGenerator()" class="py-2 px-4 rounded-xl bg-purple-600 text-white font-bold text-sm">🎶 생성</button>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <input id="sunoTopic" type="text" placeholder="주제" class="md:col-span-4 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          <input id="sunoGenre" type="text" value="K-Ballad, Emotional Female Vocal, Piano & Strings" class="md:col-span-4 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          <button type="button" onclick="runSunoGenerator('free')" class="md:col-span-2 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs">🆓 무료 생성</button>
+          <button type="button" onclick="runSunoGenerator('paid')" class="md:col-span-2 py-2 px-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-xs">💳 유료 생성</button>
         </div>
         <textarea id="sunoOutput" rows="10" readonly class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm"></textarea>
       </div>
@@ -330,7 +403,7 @@
         <textarea id="scriptCalcInput" oninput="calculateScriptMetrics()" rows="8" class="w-full rounded-xl border border-slate-300 p-3.5 text-sm"></textarea>
       </div>
 
-      <!-- 크레딧 & 완료율 (전체 엔진 목록 포함) -->
+      <!-- 크레딧 & 완료율 -->
       <div id="panel-credit_calc" class="tool-panel hidden space-y-4">
         <h3 class="text-base sm:text-lg font-extrabold border-b border-slate-100 pb-3">🧮 크레딧 & 시·분·초·완료율 계산기</h3>
         <div class="grid grid-cols-4 gap-2 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
@@ -391,7 +464,80 @@
       </div>
     </section>
 
-    <!-- 5. 자료 모아놓기 (250개) -->
+    <!-- 5. 달력 펼침 일정 등록 & 날짜별 카테고리 일정 (다음 날 자동 연동) -->
+    <section id="calendarScheduleSection" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+        <div>
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-900">🗓️ 달력 & 날짜별 카테고리 일정 등록</h2>
+          <p class="text-xs text-slate-500">달력에서 날짜를 누르면 등록창이 펼쳐집니다. 내일/미래 날짜에 넣어둔 일정은 그날이 되면 첫 페이지 ‘오늘일정’에 자동 표시됩니다.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="jumpToTodayInCalendar()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200">오늘 날짜로 이동</button>
+          <button type="button" onclick="toggleTodaySchedulePanel(true)" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-500 text-white">📅 오늘일정 열기</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- 달력 영역 -->
+        <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <button type="button" onclick="shiftCalendarMonth(-1)" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-extrabold">◀ 이전달</button>
+            <div id="calendarMonthTitle" class="text-sm font-extrabold text-slate-900">2026년 12월</div>
+            <button type="button" onclick="shiftCalendarMonth(1)" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-extrabold">다음달 ▶</button>
+          </div>
+          <div class="grid grid-cols-7 text-center text-[11px] font-extrabold text-slate-500 py-1">
+            <div class="text-rose-600">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="text-blue-600">토</div>
+          </div>
+          <div id="calendarDaysGrid" class="grid grid-cols-7 gap-1 text-xs"></div>
+        </div>
+
+        <!-- 선택 날짜 펼침 일정 등록 및 카테고리별 리스트 -->
+        <div id="calendarDrawerBox" class="lg:col-span-7 bg-slate-50/70 border-2 border-blue-200 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+            <div>
+              <span class="text-xs font-extrabold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-md">선택 날짜</span>
+              <strong id="selectedCalDateLabel" class="text-sm font-extrabold text-slate-900 ml-1.5">2026-12-17</strong>
+              <span id="selectedCalTodayBadge" class="hidden ml-1.5 text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">오늘</span>
+            </div>
+            <button type="button" onclick="toggleCalendarDrawer()" class="text-xs font-bold text-slate-600 hover:text-slate-900 underline">등록창 접기/펼치기</button>
+          </div>
+
+          <div id="calendarRegisterForm" class="bg-white border border-slate-200 rounded-xl p-3 space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">카테고리</label>
+                <select id="calTaskCategory" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-extrabold">
+                  <option value="개인일">👤 개인일</option>
+                  <option value="AI일">🤖 AI일</option>
+                  <option value="구매할것">🛒 구매할것</option>
+                </select>
+              </div>
+              <div class="sm:col-span-6">
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">일정 / 할 일 내용</label>
+                <input id="calTaskTitle" type="text" placeholder="해당 날짜에 할 일이나 구매 목록을 입력하세요" onkeydown="if(event.key==='Enter') addScheduleTask('calendar')" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
+              </div>
+              <div class="sm:col-span-3 flex items-end">
+                <button type="button" onclick="addScheduleTask('calendar')" class="w-full py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold">+ 일정 등록</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100">
+              <div class="flex items-center gap-1.5 text-[11px]">
+                <span class="font-bold text-slate-600">새 카테고리 추가:</span>
+                <input id="newCustomCategoryInput" type="text" placeholder="예: 운동, 육아, 촬영" class="rounded-lg border border-slate-300 px-2 py-1 text-xs w-28 sm:w-36" />
+                <button type="button" onclick="addCustomScheduleCategory()" class="px-2 py-1 rounded-lg bg-slate-800 text-white font-bold">추가</button>
+              </div>
+              <span class="text-[11px] text-slate-500">체크박스 클릭 시 V 표시 + 취소선 자동 적용</span>
+            </div>
+          </div>
+
+          <!-- 선택 날짜의 카테고리별 할 일 목록 -->
+          <div id="selectedDateCategoryBoard" class="grid grid-cols-1 md:grid-cols-3 gap-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 자료 모아놓기 (250개) -->
     <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <h2 class="text-sm sm:text-base font-extrabold">🗂️ 자료 모아놓기 <span id="archiveCountBadge" class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full ml-1">0 / 250개</span></h2>
@@ -408,13 +554,13 @@
       <textarea id="archiveNotesBox" oninput="saveArchiveFromTextarea()" rows="5" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs sm:text-sm"></textarea>
     </section>
 
-    <!-- 6. 하단 뉴스 & 상식 -->
+    <!-- 7. 하단 뉴스 & 상식 -->
     <section id="bottomZone" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
       <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
         <div class="space-y-2.5">
           <div class="flex items-center justify-between border-b border-slate-100 pb-2">
             <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-xs font-extrabold">📰 오늘의 뉴스</span><span id="newsTotalCountBadge" class="text-xs font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-full">보유 0개</span></div>
-            <div class="flex items-center gap-2"><button type="button" onclick="fetchLiveNews()" class="text-xs font-semibold text-blue-600">새로고침</button><button type="button" onclick="generateAiBriefing('news')" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700">AI 기사 추가</button></div>
+            <div class="flex items-center gap-1.5"><button type="button" onclick="fetchLiveNews()" class="text-xs font-semibold text-blue-600 px-1.5">새로고침</button><button type="button" onclick="generateAiBriefing('news', 'free')" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200">🆓 기사</button><button type="button" onclick="generateAiBriefing('news', 'paid')" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200">💳 기사</button></div>
           </div>
           <div id="newsCategoryBar" class="flex flex-wrap gap-1.5"></div>
           <div id="newsListContainer" class="space-y-1.5 text-xs sm:text-sm min-h-[280px]"></div>
@@ -430,7 +576,7 @@
         <div class="space-y-2.5">
           <div class="flex items-center justify-between border-b border-slate-100 pb-2">
             <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-extrabold">💡 오늘의 상식</span><span id="commonsCountBadge" class="text-xs font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-full">보유 0개</span></div>
-            <button type="button" onclick="generateAiBriefing('commons')" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800">AI 상식 3개 추가</button>
+            <div class="flex items-center gap-1.5"><button type="button" onclick="generateAiBriefing('commons', 'free')" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200">🆓 상식 3개</button><button type="button" onclick="generateAiBriefing('commons', 'paid')" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">💳 상식 3개</button></div>
           </div>
           <div id="visitStampText" class="text-[11px] font-semibold text-slate-500 bg-slate-50 px-2.5 py-1 rounded-md">🕒 접속 기록 확인 중...</div>
 
@@ -457,13 +603,29 @@
     <button type="button" onclick="scrollToZone('bottom')" class="w-10 h-10 rounded-full bg-slate-900/90 text-white text-xs font-extrabold shadow-lg">▼</button>
   </div>
 
+  <!-- 무료 키 / 유료 키 분리 저장 모달 -->
   <div id="apiModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b pb-3"><h3 class="text-base font-extrabold">🔑 API 키 설정</h3><button type="button" onclick="closeApiModal()" class="text-slate-400 font-bold">✕</button></div>
-      <p class="text-xs text-slate-600"><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline font-bold">Google AI Studio</a> 키(AIzaSy...)를 저장합니다.</p>
-      <input id="modalGeminiKey" type="password" placeholder="AIzaSy..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-      <div class="flex justify-end gap-2">
-        <button type="button" onclick="clearAllKeys()" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold">삭제</button>
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 class="text-base font-extrabold">🔑 무료 / 유료 API 키 설정</h3>
+        <button type="button" onclick="closeApiModal()" class="text-slate-400 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-600">
+        <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline font-bold">Google AI Studio</a>에서 발급한 무료 키와 유료 키(`workshop-paid` / `Tier 1`)를 각각 저장할 수 있습니다.
+      </p>
+
+      <div class="space-y-1">
+        <label class="block text-xs font-extrabold text-emerald-800">🆓 무료 API 키 (기본 사용)</label>
+        <input id="modalFreeGeminiKey" type="password" placeholder="무료 프로젝트 AIzaSy... 키 입력" class="w-full rounded-xl border border-emerald-300 px-3.5 py-2 text-sm" />
+      </div>
+
+      <div class="space-y-1">
+        <label class="block text-xs font-extrabold text-orange-800">💳 유료 API 키 (workshop-paid · Tier 1)</label>
+        <input id="modalPaidGeminiKey" type="password" placeholder="유료 프로젝트 AIzaSy... 키 입력" class="w-full rounded-xl border border-orange-300 px-3.5 py-2 text-sm" />
+      </div>
+
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" onclick="clearAllKeys()" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold">전체 삭제</button>
         <button type="button" onclick="saveApiKeys()" class="px-5 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">저장하기</button>
       </div>
     </div>
@@ -522,9 +684,318 @@
     ];
 
     let selectedTotalEpisodes = 24, dramaHistory = { step1: "", step2: "", step3: "", step5: "" }, isContiUnlocked = false, episodeContiMap = {};
+    let dramaKeyMode = "free";
     let allNewsItems = [], activeNewsCat = "전체", newsPage = 1; const NEWS_PER_PAGE = 7;
     let activeCommonsCat = "전체", commonsPage = 1; const COMMONS_PER_PAGE = 4;
 
+    /* ===== 달력 & 카테고리 일정 관리 (localStorage 기반 날짜별 자동 연동) ===== */
+    const DEFAULT_SCHEDULE_CATEGORIES = ["개인일", "AI일", "구매할것"];
+    let calCursorYear = new Date().getFullYear();
+    let calCursorMonth = new Date().getMonth(); // 0~11
+    let selectedCalDateStr = getTodayDateStr();
+
+    function getTodayDateStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function loadScheduleCategories() {
+      const saved = JSON.parse(localStorage.getItem("cp_schedule_cats") || "null");
+      if (!Array.isArray(saved) || saved.length === 0) return [...DEFAULT_SCHEDULE_CATEGORIES];
+      const merged = [...DEFAULT_SCHEDULE_CATEGORIES];
+      saved.forEach(c => { if (c && !merged.includes(c)) merged.push(c); });
+      return merged;
+    }
+
+    function saveScheduleCategories(cats) {
+      localStorage.setItem("cp_schedule_cats", JSON.stringify(cats));
+    }
+
+    function loadAllScheduleTasks() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem("cp_schedule_tasks_by_date") || "{}");
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveAllScheduleTasks(map) {
+      localStorage.setItem("cp_schedule_tasks_by_date", JSON.stringify(map));
+    }
+
+    function syncCategorySelects() {
+      const cats = loadScheduleCategories();
+      const optsHtml = cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      const todaySel = document.getElementById("todayQuickCat");
+      const calSel = document.getElementById("calTaskCategory");
+      const prevToday = todaySel?.value;
+      const prevCal = calSel?.value;
+      if (todaySel) {
+        todaySel.innerHTML = optsHtml;
+        if (prevToday && cats.includes(prevToday)) todaySel.value = prevToday;
+      }
+      if (calSel) {
+        calSel.innerHTML = optsHtml;
+        if (prevCal && cats.includes(prevCal)) calSel.value = prevCal;
+      }
+    }
+
+    function addCustomScheduleCategory() {
+      const inp = document.getElementById("newCustomCategoryInput");
+      const name = (inp?.value || "").trim();
+      if (!name) return alert("추가할 카테고리 이름을 입력하세요.");
+      const cats = loadScheduleCategories();
+      if (cats.includes(name)) return alert("이미 있는 카테고리입니다.");
+      cats.push(name);
+      saveScheduleCategories(cats);
+      inp.value = "";
+      syncCategorySelects();
+      renderAllSchedules();
+    }
+
+    function addScheduleTask(source) {
+      const todayStr = getTodayDateStr();
+      let targetDate = selectedCalDateStr;
+      let cat = "개인일";
+      let title = "";
+
+      if (source === "today") {
+        targetDate = todayStr;
+        cat = document.getElementById("todayQuickCat")?.value || "개인일";
+        const inp = document.getElementById("todayQuickInput");
+        title = (inp?.value || "").trim();
+        if (!title) return alert("오늘 할 일을 입력하세요.");
+        inp.value = "";
+      } else {
+        targetDate = selectedCalDateStr || todayStr;
+        cat = document.getElementById("calTaskCategory")?.value || "개인일";
+        const inp = document.getElementById("calTaskTitle");
+        title = (inp?.value || "").trim();
+        if (!title) return alert("등록할 일정 내용을 입력하세요.");
+        inp.value = "";
+      }
+
+      const map = loadAllScheduleTasks();
+      if (!Array.isArray(map[targetDate])) map[targetDate] = [];
+      map[targetDate].push({
+        id: "tsk_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+        cat,
+        title,
+        done: false
+      });
+      saveAllScheduleTasks(map);
+      renderAllSchedules();
+    }
+
+    function toggleScheduleTaskDone(dateStr, taskId) {
+      const map = loadAllScheduleTasks();
+      const list = map[dateStr];
+      if (!Array.isArray(list)) return;
+      const item = list.find(t => t.id === taskId);
+      if (!item) return;
+      item.done = !item.done;
+      saveAllScheduleTasks(map);
+      renderAllSchedules();
+    }
+
+    function deleteScheduleTask(dateStr, taskId) {
+      const map = loadAllScheduleTasks();
+      if (!Array.isArray(map[dateStr])) return;
+      map[dateStr] = map[dateStr].filter(t => t.id !== taskId);
+      if (map[dateStr].length === 0) delete map[dateStr];
+      saveAllScheduleTasks(map);
+      renderAllSchedules();
+    }
+
+    function toggleTodaySchedulePanel(forceOpen = null) {
+      const panel = document.getElementById("todaySchedulePanel");
+      if (!panel) return;
+      if (forceOpen === true) panel.classList.remove("hidden");
+      else if (forceOpen === false) panel.classList.add("hidden");
+      else panel.classList.toggle("hidden");
+      if (!panel.classList.contains("hidden")) {
+        renderTodayBoard();
+      }
+    }
+
+    function scrollToCalendarSection() {
+      document.getElementById("calendarScheduleSection")?.scrollIntoView({ behavior: "smooth" });
+      const form = document.getElementById("calendarRegisterForm");
+      if (form) form.classList.remove("hidden");
+    }
+
+    function toggleCalendarDrawer() {
+      const form = document.getElementById("calendarRegisterForm");
+      if (form) form.classList.toggle("hidden");
+    }
+
+    function shiftCalendarMonth(delta) {
+      calCursorMonth += delta;
+      if (calCursorMonth < 0) {
+        calCursorMonth = 11;
+        calCursorYear -= 1;
+      } else if (calCursorMonth > 11) {
+        calCursorMonth = 0;
+        calCursorYear += 1;
+      }
+      renderCalendarGrid();
+    }
+
+    function jumpToTodayInCalendar() {
+      const now = new Date();
+      calCursorYear = now.getFullYear();
+      calCursorMonth = now.getMonth();
+      selectedCalDateStr = getTodayDateStr();
+      const form = document.getElementById("calendarRegisterForm");
+      if (form) form.classList.remove("hidden");
+      renderAllSchedules();
+    }
+
+    function selectCalendarDate(dateStr) {
+      selectedCalDateStr = dateStr;
+      const form = document.getElementById("calendarRegisterForm");
+      if (form) form.classList.remove("hidden");
+      renderCalendarGrid();
+      renderSelectedDateBoard();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderCalendarGrid() {
+      const titleEl = document.getElementById("calendarMonthTitle");
+      const gridEl = document.getElementById("calendarDaysGrid");
+      if (!titleEl || !gridEl) return;
+
+      titleEl.textContent = `${calCursorYear}년 ${calCursorMonth + 1}월`;
+      const todayStr = getTodayDateStr();
+      const allTasks = loadAllScheduleTasks();
+
+      const firstDay = new Date(calCursorYear, calCursorMonth, 1).getDay();
+      const lastDate = new Date(calCursorYear, calCursorMonth + 1, 0).getDate();
+
+      let html = "";
+      for (let i = 0; i < firstDay; i++) {
+        html += `<div class="h-12 rounded-lg bg-slate-100/50"></div>`;
+      }
+
+      for (let d = 1; d <= lastDate; d++) {
+        const mm = String(calCursorMonth + 1).padStart(2, "0");
+        const dd = String(d).padStart(2, "0");
+        const dateStr = `${calCursorYear}-${mm}-${dd}`;
+        const dayTasks = Array.isArray(allTasks[dateStr]) ? allTasks[dateStr] : [];
+        const remaining = dayTasks.filter(t => !t.done).length;
+        const isSelected = dateStr === selectedCalDateStr;
+        const isToday = dateStr === todayStr;
+
+        const boxClass = isSelected
+          ? "bg-blue-600 text-white border-blue-700 shadow-sm"
+          : isToday
+            ? "bg-amber-100 text-amber-950 border-amber-400 font-extrabold"
+            : "bg-white hover:bg-blue-50 text-slate-800 border-slate-200";
+
+        const badgeHtml = dayTasks.length > 0
+          ? `<span class="text-[9px] font-extrabold px-1.5 py-0.2 rounded-full ${isSelected ? 'bg-white/25 text-white' : 'bg-blue-100 text-blue-800'}">${remaining > 0 ? remaining + '건' : '완료'}</span>`
+          : `<span class="text-[9px] opacity-40">+</span>`;
+
+        html += `
+          <button type="button" onclick="selectCalendarDate('${dateStr}')" class="h-12 rounded-lg border ${boxClass} p-1 flex flex-col items-center justify-between transition">
+            <span class="text-[11px] font-extrabold leading-none">${d}</span>
+            ${badgeHtml}
+          </button>
+        `;
+      }
+      gridEl.innerHTML = html;
+    }
+
+    function buildCategoryCardsHtml(dateStr, tasks) {
+      const cats = loadScheduleCategories();
+      return cats.map(cat => {
+        const catTasks = tasks.filter(t => (t.cat || "개인일") === cat);
+        const itemsHtml = catTasks.length > 0
+          ? catTasks.map(t => {
+              const checkedAttr = t.done ? "checked" : "";
+              const vMark = t.done ? "✓" : "";
+              const textCls = t.done ? "task-done-text" : "text-slate-800 font-semibold";
+              return `
+                <div class="flex items-start justify-between gap-2 bg-white border border-slate-200 rounded-lg px-2.5 py-2">
+                  <label class="flex items-start gap-2 cursor-pointer flex-1 min-w-0 select-none">
+                    <input type="checkbox" ${checkedAttr} onchange="toggleScheduleTaskDone('${dateStr}', '${t.id}')" class="sr-only" />
+                    <span class="w-4 h-4 mt-0.5 rounded border ${t.done ? 'bg-blue-600 border-blue-600 text-white' : 'bg-white border-slate-400 text-transparent'} flex items-center justify-center text-[11px] font-black shrink-0">${vMark || '✓'}</span>
+                    <span class="text-xs break-words ${textCls}">${escapeHtml(t.title)}</span>
+                  </label>
+                  <button type="button" onclick="deleteScheduleTask('${dateStr}', '${t.id}')" class="text-[11px] text-slate-400 hover:text-rose-600 font-bold shrink-0">✕</button>
+                </div>
+              `;
+            }).join("")
+          : `<div class="text-[11px] text-slate-400 py-2 text-center bg-white/60 rounded-lg border border-dashed border-slate-200">등록된 항목 없음</div>`;
+
+        return `
+          <div class="bg-slate-50 border border-slate-200/90 rounded-xl p-2.5 space-y-2">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-1">
+              <span class="text-xs font-extrabold text-slate-800">${escapeHtml(cat)}</span>
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600">${catTasks.filter(x => x.done).length}/${catTasks.length}</span>
+            </div>
+            <div class="space-y-1.5">${itemsHtml}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderTodayBoard() {
+      const todayStr = getTodayDateStr();
+      const allTasks = loadAllScheduleTasks();
+      const todayTasks = Array.isArray(allTasks[todayStr]) ? allTasks[todayStr] : [];
+      const undoneCount = todayTasks.filter(t => !t.done).length;
+
+      const labelEl = document.getElementById("todayDateLabel");
+      if (labelEl) labelEl.textContent = todayStr;
+
+      const badgeEl = document.getElementById("headerTodayCountBadge");
+      if (badgeEl) badgeEl.textContent = `${undoneCount}/${todayTasks.length}`;
+
+      const boardEl = document.getElementById("todayCategoryBoard");
+      if (boardEl) {
+        boardEl.innerHTML = buildCategoryCardsHtml(todayStr, todayTasks);
+      }
+    }
+
+    function renderSelectedDateBoard() {
+      const todayStr = getTodayDateStr();
+      const allTasks = loadAllScheduleTasks();
+      const tasks = Array.isArray(allTasks[selectedCalDateStr]) ? allTasks[selectedCalDateStr] : [];
+
+      const lbl = document.getElementById("selectedCalDateLabel");
+      if (lbl) lbl.textContent = selectedCalDateStr;
+
+      const badge = document.getElementById("selectedCalTodayBadge");
+      if (badge) {
+        if (selectedCalDateStr === todayStr) badge.classList.remove("hidden");
+        else badge.classList.add("hidden");
+      }
+
+      const board = document.getElementById("selectedDateCategoryBoard");
+      if (board) {
+        board.innerHTML = buildCategoryCardsHtml(selectedCalDateStr, tasks);
+      }
+    }
+
+    function renderAllSchedules() {
+      renderCalendarGrid();
+      renderTodayBoard();
+      renderSelectedDateBoard();
+    }
+
+    /* ===== 기존 도구 & 무료/유료 키 분리 로직 ===== */
     function prettifyOutputText(t) { return !t ? "" : "★ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ★\n" + t.replace(/^#{1,6}\s*/gm, "◆ ").replace(/\*\*(.*?)\*\*/g, "[$1]").replace(/^\s*[-*]\s+/gm, "★ ").trim() + "\n★ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ★"; }
     function goHomeView() { selectTool("coupang_check"); window.scrollTo({ top: 0, behavior: "smooth" }); }
     function scrollToZone(z) { if (z === "top") window.scrollTo({ top: 0, behavior: "smooth" }); else if (z === "middle") document.getElementById("workspaceContainer")?.scrollIntoView({ behavior: "smooth" }); else document.getElementById("bottomZone")?.scrollIntoView({ behavior: "smooth" }); }
@@ -535,6 +1006,21 @@
       document.querySelectorAll(".tool-card").forEach(b => { b.classList.remove("active", "border-2", "border-blue-500", "bg-white"); b.classList.add("border", "border-slate-200", "bg-slate-50/70"); });
       const ab = document.getElementById("btn-" + id);
       if (ab) { ab.classList.remove("border", "border-slate-200", "bg-slate-50/70"); ab.classList.add("active", "border-2", "border-blue-500", "bg-white"); }
+    }
+
+    function setDramaKeyMode(mode) {
+      dramaKeyMode = mode === "paid" ? "paid" : "free";
+      const freeBtn = document.getElementById("dramaModeFreeBtn");
+      const paidBtn = document.getElementById("dramaModePaidBtn");
+      if (freeBtn && paidBtn) {
+        if (dramaKeyMode === "free") {
+          freeBtn.className = "px-2.5 py-1 rounded-lg bg-emerald-600 text-white";
+          paidBtn.className = "px-2.5 py-1 rounded-lg text-slate-700";
+        } else {
+          paidBtn.className = "px-2.5 py-1 rounded-lg bg-orange-600 text-white";
+          freeBtn.className = "px-2.5 py-1 rounded-lg text-slate-700";
+        }
+      }
     }
 
     function renderQuickLinks() {
@@ -573,6 +1059,9 @@
           { label: "🌐 표준시(UTC)", tz: "UTC" }, { label: "🇰🇷 서울(KST)", tz: "Asia/Seoul" }, { label: "🇺🇸 뉴욕(EST)", tz: "America/New_York" },
           { label: "🇺🇸 LA(PST)", tz: "America/Los_Angeles" }, { label: "🇬🇧 런던(GMT)", tz: "Europe/London" }, { label: "🇫🇷 파리(CET)", tz: "Europe/Paris" }
         ].map(z => `<div class="bg-slate-800 rounded-lg p-2 border border-slate-700"><div class="text-[11px] font-bold text-slate-300">${z.label}</div><div class="text-xs font-mono font-extrabold text-white mt-0.5">${getFormattedLocalTime(z.tz)}</div><div class="text-[10px] text-amber-300 mt-0.5">${getDiffFromKoreaHours(z.tz)}</div></div>`).join("");
+      }
+      if (getTodayDateStr() !== selectedCalDateStr && document.getElementById("todaySchedulePanel") && !document.getElementById("todaySchedulePanel").classList.contains("hidden")) {
+        renderTodayBoard();
       }
     }
 
@@ -643,18 +1132,18 @@
       else if (step === 2) { const base = cur || dramaHistory.step1; if (!base) return alert("1단계 먼저 진행하세요."); dramaHistory.step1 = base; p = `마크다운 기호 없이 '◆'와 '★'로 초안과 대사를 작성하세요 (${spec}).\n${base}`; }
       else if (step === 3) { const base = cur || dramaHistory.step2; if (!base) return alert("2단계 먼저 진행하세요."); dramaHistory.step2 = base; p = `마크다운 기호 없이 '◆'와 '★'로 복선 5개, 관계 역전, 텐션을 심화하세요.\n${base}`; }
       else if (step === 5) { const base = cur || dramaHistory.step3; if (!base) return alert("3단계 먼저 진행하세요."); dramaHistory.step3 = base; p = `마크다운 기호 없이 '◆'와 '★'로 완성 대본과 고정 캐릭터 영문 프롬프트를 작성하세요.\n${base}`; }
-      const res = await callGemini(p, "dramaOutput"); dramaHistory["step" + step] = res;
+      const res = await callGemini(p, "dramaOutput", dramaKeyMode); dramaHistory["step" + step] = res;
       if (step >= 3) { unlockContiSection(); document.getElementById("dramaStageStatus").textContent = `★ ${step}단계 완료! [4단계. 회차별 콘티]에서 1회차씩 디테일 콘티를 생성하세요.`; }
     }
 
-    async function generateSingleEpisodeConti() {
+    async function generateSingleEpisodeConti(tier = "free") {
       const base = document.getElementById("dramaOutput").value.trim();
       if (!isContiUnlocked && !base) return alert("먼저 3단계 [더 깊이 들어가기]까지 완료해 주세요!");
       unlockContiSection();
       const targetEp = Number(document.getElementById("contiSingleEpSelect").value) || 1;
       const dur = document.getElementById("dramaDurationSelect").value;
       const p = `숏폼 드라마 촬영 감독으로서 오직 [${targetEp}회차] 한 편만 ${dur} 끝까지 5초 단위 디테일 컷 콘티로 작성하세요. 마크다운 기호(#, **, ---) 없이 큰 섹션은 '◆', 컷·항목은 '★'로 구분하고 각 컷마다 [시간대 / 샷 사이즈 / 카메라 무빙·렌즈 / 인물 미세 움직임·표정 / 대사·숨소리 / 조명·효과음]을 세밀하게 적으세요. 마지막에 영문 영상 프롬프트 6컷도 포함하세요.\n[기획안]\n${base.slice(0, 5000)}`;
-      episodeContiMap[targetEp] = prettifyOutputText(await callGemini(p, null));
+      episodeContiMap[targetEp] = prettifyOutputText(await callGemini(p, null, tier));
       refreshEpisodeSelector(targetEp);
     }
 
@@ -720,15 +1209,15 @@
       }).join("");
     }
 
-    async function generateAiBriefing(type) {
+    async function generateAiBriefing(type, tier = "free") {
       if (type === "commons") {
         const cat = activeCommonsCat === "전체" ? "영상·연출" : activeCommonsCat;
-        const lines = (await callGemini(`[${cat}] 상식 3개를 '제목: ...' / '설명: ...'로 작성하세요.`, null)).split("\n").map(l => l.replace(/[★◆*#\[\]]/g, "").trim()).filter(Boolean);
+        const lines = (await callGemini(`[${cat}] 상식 3개를 '제목: ...' / '설명: ...'로 작성하세요.`, null, tier)).split("\n").map(l => l.replace(/[★◆*#\[\]]/g, "").trim()).filter(Boolean);
         for (let i = 0; i < lines.length; i += 2) COMMONS_ITEMS.unshift({ id: "ac_" + Date.now() + "_" + i, cat, title: (lines[i] || "상식").replace(/^제목\s*:\s*/i, ""), body: (lines[i + 1] || "").replace(/^설명\s*:\s*/i, "") });
         commonsPage = 1; renderCommonsList();
       } else {
         const cat = activeNewsCat === "전체" ? "뜨는뉴스" : activeNewsCat;
-        const lines = (await callGemini(`[${cat}] 헤드라인 5개를 한 줄씩 작성하세요.`, null)).split("\n").map(l => l.replace(/^[★◆*\-\d.\s]+/, "").trim()).filter(Boolean).slice(0, 5);
+        const lines = (await callGemini(`[${cat}] 헤드라인 5개를 한 줄씩 작성하세요.`, null, tier)).split("\n").map(l => l.replace(/^[★◆*\-\d.\s]+/, "").trim()).filter(Boolean).slice(0, 5);
         allNewsItems = [...lines.map((title, i) => ({ id: "an_" + Date.now() + "_" + i, cat, title, link: `https://search.naver.com/search.naver?where=news&query=${encodeURIComponent(title)}` })), ...allNewsItems].slice(0, 250);
         newsPage = 1; renderNewsList();
       }
@@ -743,7 +1232,7 @@
       if (!x) return;
       document.getElementById("cpProductName").value = x.title;
       document.getElementById("cpProductMemo").value = x.memo;
-      document.getElementById("cpLinkCheckMsg").textContent = "✅ 추천 아이템이 입력되었습니다. 링크가 없어도 바로 [후킹 카피 생성]을 누르세요.";
+      document.getElementById("cpLinkCheckMsg").textContent = "✅ 추천 아이템이 입력되었습니다. 링크가 없어도 바로 [무료/유료 후킹 카피 생성]을 누르세요.";
     }
 
     function validateCoupangLink() {
@@ -766,7 +1255,7 @@
       }
     }
 
-    async function runCoupangAudit() {
+    async function runCoupangAudit(tier = "free") {
       const u = document.getElementById("cpProductUrl").value.trim();
       let n = document.getElementById("cpProductName").value.trim();
       const m = document.getElementById("cpProductMemo").value.trim();
@@ -777,7 +1266,8 @@
 
       await callGemini(
         `마크다운 기호(#, **, ---) 없이 큰 섹션은 '◆', 항목은 '★'로 구분해 쿠팡 파트너스 구매 전환용 후킹 카피 5종, 핵심 타겟, 비교 포인트, 파트너스 표시 주의사항을 작성하세요.\n상품/키워드: ${n}\n링크: ${u || "미입력(키워드 기반 기획)"}\n메모: ${m || "없음"}`,
-        "cpAuditOutput"
+        "cpAuditOutput",
+        tier
       );
     }
 
@@ -787,16 +1277,16 @@
       selectTool("coupang_5ch");
     }
 
-    async function generateChannelContent(t) {
+    async function generateChannelContent(t, tier = "free") {
       const p = document.getElementById("ch5Product").value.trim() || document.getElementById("ch5Details").value.trim().split("\n")[0]?.trim();
       if (!p) return alert("상품명·키워드 또는 링크를 입력하세요.");
       const m = { blog: "블로그·티스토리 원고", insta: "인스타 카드뉴스", shorts: "틱톡·쇼츠 대본" };
-      await callGemini(`마크다운 기호(#, **, ---) 없이 큰 섹션은 '◆', 항목은 '★'로 구분해 [${m[t]}] 원고를 작성하세요.\n상품/링크: ${p}\n추가정보: ${document.getElementById("ch5Details").value}`, "ch5Output");
+      await callGemini(`마크다운 기호(#, **, ---) 없이 큰 섹션은 '◆', 항목은 '★'로 구분해 [${m[t]}] 원고를 작성하세요.\n상품/링크: ${p}\n추가정보: ${document.getElementById("ch5Details").value}`, "ch5Output", tier);
     }
 
     function openYoutubeChannelDirect() { const t = document.getElementById("ytTargetInput").value.trim(); if (t) window.open(t.startsWith("http") ? t : `https://www.youtube.com/results?search_query=${encodeURIComponent(t)}`, "_blank", "noopener,noreferrer"); }
-    async function runYoutubeAnalysis() { const t = document.getElementById("ytTargetInput").value.trim(); if (!t) return alert("채널명 또는 유튜브 URL을 입력하세요."); await callGemini(`마크다운 기호(#, **, ---) 없이 '◆'와 '★'로 유튜브(${t}) 분석 리포트 작성:\n${document.getElementById("ytExtraContext").value}`, "ytAnalysisOutput"); }
-    async function runSunoGenerator() { const t = document.getElementById("sunoTopic").value.trim(); if (!t) return alert("주제를 입력하세요."); await callGemini(`마크다운 기호(#, **, ---) 없이 '◆'와 '★'로 Suno 태그·가사 작성:\n주제: ${t}\n장르: ${document.getElementById("sunoGenre").value}`, "sunoOutput"); }
+    async function runYoutubeAnalysis(tier = "free") { const t = document.getElementById("ytTargetInput").value.trim(); if (!t) return alert("채널명 또는 유튜브 URL을 입력하세요."); await callGemini(`마크다운 기호(#, **, ---) 없이 '◆'와 '★'로 유튜브(${t}) 분석 리포트 작성:\n${document.getElementById("ytExtraContext").value}`, "ytAnalysisOutput", tier); }
+    async function runSunoGenerator(tier = "free") { const t = document.getElementById("sunoTopic").value.trim(); if (!t) return alert("주제를 입력하세요."); await callGemini(`마크다운 기호(#, **, ---) 없이 '◆'와 '★'로 Suno 태그·가사 작성:\n주제: ${t}\n장르: ${document.getElementById("sunoGenre").value}`, "sunoOutput", tier); }
 
     function calculateScriptMetrics() { const t = document.getElementById("scriptCalcInput").value, ns = t.replace(/\s+/g, "").length; document.getElementById("charWithSpace").textContent = `${t.length.toLocaleString()}자`; document.getElementById("charNoSpace").textContent = `${ns.toLocaleString()}자`; document.getElementById("timeNormal").textContent = `${(ns / 5.5).toFixed(1)}초`; document.getElementById("timeFast").textContent = `${(ns / 6.5).toFixed(1)}초`; }
     function formatSecondsToHms(s) { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60; return h > 0 ? `${h}시간 ${m}분 ${r}초` : (m > 0 ? `${m}분 ${r}초` : `${r}초`); }
@@ -806,14 +1296,28 @@
 
     const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
-    async function callGemini(promptText, targetId) {
-      const k = localStorage.getItem("cp_gemini_key");
-      if (!k) { openApiModal(); throw new Error("API 키 미등록"); }
+    function getApiKeyByTier(tier = "free") {
+      const legacy = (localStorage.getItem("cp_gemini_key") || "").trim();
+      const freeKey = (localStorage.getItem("cp_gemini_free_key") || legacy).trim();
+      const paidKey = (localStorage.getItem("cp_gemini_paid_key") || "").trim();
+      if (tier === "paid") {
+        return paidKey || freeKey;
+      }
+      return freeKey || paidKey;
+    }
+
+    async function callGemini(promptText, targetId, tier = "free") {
+      const k = getApiKeyByTier(tier);
+      if (!k) {
+        openApiModal();
+        throw new Error(tier === "paid" ? "유료 API 키 미등록" : "무료 API 키 미등록");
+      }
 
       const selectEl = document.getElementById("geminiModelSelect");
-      const preferred = selectEl?.value || "gemini-3.5-flash-lite";
-      const candidates = [...new Set([preferred, "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-4-hydrogen"])];
+      const preferred = selectEl?.value || "gemini-2.5-flash";
+      const candidates = [...new Set([preferred, "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.5-flash-lite", "gemini-3.8-flash"])];
       const out = targetId ? document.getElementById(targetId) : null;
+      const tierLabel = tier === "paid" ? "유료 키" : "무료 키";
 
       let lastErr = "오류";
       for (let mIdx = 0; mIdx < candidates.length; mIdx++) {
@@ -821,8 +1325,8 @@
         for (let attempt = 1; attempt <= 2; attempt++) {
           if (out) {
             out.value = attempt === 1 && mIdx === 0
-              ? "★ AI가 생성 중입니다..."
-              : `★ 서버 혼잡으로 재시도 중입니다 (${modelName} · ${attempt}차)...`;
+              ? `★ [${tierLabel}] AI가 생성 중입니다...`
+              : `★ [${tierLabel}] 재시도 중입니다 (${modelName} · ${attempt}차)...`;
           }
           try {
             const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(k)}`, {
@@ -835,10 +1339,6 @@
               const rawText = d?.candidates?.[0]?.content?.parts?.[0]?.text || "";
               const f = prettifyOutputText(rawText);
               if (out) out.value = f;
-              if (selectEl && modelName !== preferred && mIdx === 1) {
-                selectEl.value = modelName;
-                saveModelPreference();
-              }
               const uk = "cp_usage_" + new Date().toISOString().slice(0, 10);
               const st = JSON.parse(localStorage.getItem(uk) || '{"count":0,"chars":0}');
               st.count += 1;
@@ -859,7 +1359,7 @@
       }
 
       if (out) {
-        out.value = "◆ 오류 안내\n★ 현재 Gemini 모델 서버 수요가 몰려 일시 지연되고 있습니다.\n★ 10~20초 뒤 다시 눌러주시거나 상단 [🤖 AI 모델]을 다른 모델로 바꿔 시도해 보세요.\n★ 상세 메시지: " + lastErr;
+        out.value = `◆ 오류 안내 (${tierLabel})\n★ 현재 요청이 실패했거나 한도/혼잡이 발생했습니다.\n★ 무료 버튼이 안 될 때는 [유료 생성] 버튼을 누르시거나 상단 [🤖 AI 모델]을 변경해 보세요.\n★ 상세 메시지: ` + lastErr;
       }
       throw new Error(lastErr);
     }
@@ -870,11 +1370,65 @@
     async function copyText(id) { const el = document.getElementById(id); if (!el?.value?.trim()) return alert("내용 없음"); await navigator.clipboard.writeText(el.value); alert("복사되었습니다!"); }
     async function copyAndOpen(id, url) { const el = document.getElementById(id); if (el?.value?.trim()) await navigator.clipboard.writeText(el.value); window.open(url, "_blank", "noopener,noreferrer"); }
     function downloadTextFile(id, fn) { const t = document.getElementById(id).value; if (!t.trim()) return; const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([t], { type: "text/plain;charset=utf-8" })); a.download = fn; a.click(); }
-    function openApiModal() { document.getElementById("modalGeminiKey").value = localStorage.getItem("cp_gemini_key") || ""; document.getElementById("apiModal").classList.replace("hidden", "flex"); }
+
+    function openApiModal() {
+      const legacy = localStorage.getItem("cp_gemini_key") || "";
+      document.getElementById("modalFreeGeminiKey").value = localStorage.getItem("cp_gemini_free_key") || legacy;
+      document.getElementById("modalPaidGeminiKey").value = localStorage.getItem("cp_gemini_paid_key") || "";
+      document.getElementById("apiModal").classList.replace("hidden", "flex");
+    }
     function closeApiModal() { document.getElementById("apiModal").classList.replace("flex", "hidden"); }
-    function saveApiKeys() { const k = document.getElementById("modalGeminiKey").value.trim(); if (k) localStorage.setItem("cp_gemini_key", k); refreshApiStatus(); closeApiModal(); }
-    function clearAllKeys() { localStorage.removeItem("cp_gemini_key"); refreshApiStatus(); }
-    function refreshApiStatus() { const k = localStorage.getItem("cp_gemini_key"), b = document.getElementById("apiStatusBadge"); if (!b) return; b.textContent = k ? "Gemini API 연결됨 ✓" : "Gemini API 미등록"; b.className = k ? "hidden sm:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700" : "hidden sm:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-700"; }
+    function saveApiKeys() {
+      const fk = document.getElementById("modalFreeGeminiKey").value.trim();
+      const pk = document.getElementById("modalPaidGeminiKey").value.trim();
+      if (fk) {
+        localStorage.setItem("cp_gemini_free_key", fk);
+        localStorage.setItem("cp_gemini_key", fk);
+      } else {
+        localStorage.removeItem("cp_gemini_free_key");
+      }
+      if (pk) {
+        localStorage.setItem("cp_gemini_paid_key", pk);
+      } else {
+        localStorage.removeItem("cp_gemini_paid_key");
+      }
+      refreshApiStatus();
+      closeApiModal();
+    }
+    function clearAllKeys() {
+      localStorage.removeItem("cp_gemini_key");
+      localStorage.removeItem("cp_gemini_free_key");
+      localStorage.removeItem("cp_gemini_paid_key");
+      document.getElementById("modalFreeGeminiKey").value = "";
+      document.getElementById("modalPaidGeminiKey").value = "";
+      refreshApiStatus();
+    }
+    function refreshApiStatus() {
+      const legacy = (localStorage.getItem("cp_gemini_key") || "").trim();
+      const fk = (localStorage.getItem("cp_gemini_free_key") || legacy).trim();
+      const pk = (localStorage.getItem("cp_gemini_paid_key") || "").trim();
+      const b = document.getElementById("apiStatusBadge");
+      const hint = document.getElementById("activeTierHint");
+      if (!b) return;
+      if (fk && pk) {
+        b.textContent = "무료+유료 키 연결됨 ✓";
+        b.className = "hidden xl:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700";
+        if (hint) hint.textContent = "🆓 무료 / 💳 유료(Tier 1) 분리 활성";
+      } else if (fk) {
+        b.textContent = "무료 키 연결됨 ✓";
+        b.className = "hidden xl:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700";
+        if (hint) hint.textContent = "🆓 무료 키 등록됨 (유료 키 미등록)";
+      } else if (pk) {
+        b.textContent = "유료 키 연결됨 ✓";
+        b.className = "hidden xl:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800";
+        if (hint) hint.textContent = "💳 유료 키 등록됨";
+      } else {
+        b.textContent = "API 미등록";
+        b.className = "hidden xl:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-700";
+        if (hint) hint.textContent = "API 키 등록 필요";
+      }
+    }
+
     function saveModelPreference() { localStorage.setItem("cp_gemini_model", document.getElementById("geminiModelSelect").value); }
     function updateArchiveCountBadge() { document.getElementById("archiveCountBadge").textContent = `${Math.min(250, document.getElementById("archiveNotesBox").value.split("\n").filter(Boolean).length)} / 250개`; }
     function saveArchiveFromTextarea() { updateArchiveCountBadge(); localStorage.setItem("cp_materials_archive", document.getElementById("archiveNotesBox").value); }
@@ -888,6 +1442,7 @@
       }
       renderQuickLinks(); refreshDailyCoupangPicks(false); fetchLiveRatesAndWeather(); refreshApiStatus(); updateUsageDisplay();
       initDramaSelectors(); calculateFromTimeInputs(); renderNewsCategories(); fetchLiveNews(); renderCommonsCategories(); renderBookmarkedCommons(); renderCommonsList();
+      syncCategorySelects(); renderAllSchedules();
       setInterval(updateAllWorldClocks, 1000);
       const prev = localStorage.getItem("cp_last_visit_at"), now = new Date().toLocaleString("ko-KR");
       localStorage.setItem("cp_last_visit_at", now);
