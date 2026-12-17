@@ -792,9 +792,9 @@
       const cleaned = [];
       saved.forEach(c => {
         const name = String(c || "").trim();
-        if (name && name !== "개인일" && name !== "AI일" && !cleaned.includes(name)) {
-          cleaned.push(name);
-        }
+        if (name && !cleaned.includes(name)) {
+  cleaned.push(name);
+}
       });
       return cleaned.length > 0 ? cleaned : [...DEFAULT_SCHEDULE_CATEGORIES];
     }
