@@ -3,415 +3,303 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI 크리에이터 · 커머스 통합 작업실</title>
+  <title>크리에이터 · 수익화 통합 워크스페이스</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; background: #f1f5f9; color: #0f172a; }
-    .tool-card.active { border-color: #3b82f6; background: #ffffff; box-shadow: 0 4px 14px rgba(59, 130, 246, 0.14); }
-    .step-btn.active-step { background: #1e293b; color: #ffffff; border-color: #1e293b; }
-    .cat-pill.active-pill { background: #0f172a; color: #ffffff; border-color: #0f172a; }
-    .news-read-item { background: #f8fafc; color: #94a3b8; border-color: #e2e8f0; }
-    .task-done-text { text-decoration: line-through; color: #94a3b8; }
-    .realistic-badge {
-      box-shadow: inset 0 1.5px 2px rgba(255,255,255,0.65), inset 0 -2px 3px rgba(0,0,0,0.22), 0 3px 6px rgba(15,23,42,0.14);
+    .task-done-text {
+      text-decoration: line-through;
+      color: #94a3b8;
     }
-    textarea { resize: vertical; }
+    .step-btn.active-step {
+      background-color: #1e293b;
+      color: #ffffff;
+      border-color: #1e293b;
+    }
+    .cat-pill.active-pill {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .news-read-item {
+      background-color: #f8fafc;
+      color: #94a3b8;
+      border-color: #e2e8f0;
+    }
   </style>
 </head>
-<body class="min-h-screen pb-24">
-
-  <!-- 1. 상단 헤더 -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-3.5 sm:px-4 py-2.5 flex items-center justify-between gap-2">
-      <button type="button" onclick="goHomeView()" class="text-sm sm:text-xl font-extrabold tracking-tight text-slate-900 hover:text-blue-600 transition text-left truncate">
-        🚀 AI 크리에이터 · 커머스 통합 작업실
-      </button>
-
-      <div class="flex items-center justify-end gap-1.5 sm:gap-2 shrink-0">
-        <button type="button" onclick="toggleTodaySchedulePanel()" class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 active:scale-95 text-white text-[11px] sm:text-xs font-extrabold touch-manipulation shrink-0">
-          📅 오늘일정 <span id="headerTodayCountBadge" class="ml-0.5 px-1.5 py-0.2 rounded-full bg-black/20 text-[10px]">0</span>
+<body class="bg-slate-100 text-slate-900 min-h-screen">
+  <!-- 상단 헤더 -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="goHomeView()" class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-1.5">
+          <span>⚡</span>
+          <span>통합 워크스페이스</span>
         </button>
-        <button type="button" onclick="openSyncModal()" id="headerSyncBtn" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-[11px] sm:text-xs font-extrabold touch-manipulation shrink-0">
-          ☁️ 동기화
-        </button>
-        <span id="apiStatusBadge" class="hidden xl:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-700">API 미등록</span>
-        <button type="button" onclick="openApiModal()" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-[11px] sm:text-xs font-extrabold touch-manipulation shrink-0">
-          🔑 API 등록
-        </button>
+        <span id="liveClock" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">한국 --:--</span>
+        <span id="weatherBrief" class="hidden sm:inline-block text-[11px] font-bold px-2 py-0.5 rounded bg-sky-50 text-sky-700">서울 --°C</span>
+        <span id="quickRateBadge" class="hidden md:inline-block text-[11px] font-bold px-2 py-0.5 rounded bg-amber-50 text-amber-800">USD --원</span>
       </div>
-    </div>
-
-    <div class="bg-slate-50/95 border-t border-slate-100">
-      <div class="max-w-7xl mx-auto px-3.5 sm:px-4 py-1.5 flex items-center justify-between gap-2 text-[11px] sm:text-xs">
-        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 min-w-0">
-          <span class="font-bold text-slate-700 shrink-0">📊 오늘 사용량:</span>
-          <span class="shrink-0">호출 <strong id="usageCountText" class="text-blue-700">0회</strong></span>
-          <span class="shrink-0">출력 <strong id="usageCharsText" class="text-slate-800">0자</strong></span>
-          <span class="hidden sm:inline shrink-0">추정 <strong id="usageTokensText" class="text-slate-600">약 0 tokens</strong></span>
-          <div class="w-16 sm:w-28 h-1.5 sm:h-2 bg-slate-200 rounded-full overflow-hidden shrink-0">
-            <div id="usageBar" class="h-full bg-blue-600 transition-all" style="width:0%"></div>
-          </div>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <span id="syncStatusBarText" class="text-[11px] font-bold text-emerald-700 truncate max-w-[160px] sm:max-w-none">☁️ 시트 연동 준비됨</span>
-          <button type="button" onclick="resetUsageStats()" class="text-[11px] font-semibold text-slate-500 hover:text-rose-600 underline shrink-0">초기화</button>
-        </div>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span id="syncStatusBarText" class="text-[11px] font-bold text-emerald-700 truncate max-w-[180px] sm:max-w-none">☁️ 자동 저장 대기</span>
+        <button type="button" onclick="toggleTodaySchedulePanel()" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white">
+          📅 오늘일정 <span id="headerTodayCountBadge" class="ml-0.5 px-1.5 py-0.2 rounded-full bg-white/25">0</span>
+        </button>
+        <button type="button" onclick="scrollToCalendarSection()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200">🗓️ 달력</button>
+        <button type="button" onclick="openSyncModal()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">☁️ 동기화</button>
+        <span id="apiStatusBadge" class="hidden xl:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-700">API 미등록</span>
+        <button type="button" onclick="openApiModal()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-900 text-white">🔑 API 키</button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-3.5 sm:px-4 pt-3.5 space-y-3.5">
-
-    <!-- 첫 페이지 오늘일정 바로보기 패널 -->
-    <section id="todaySchedulePanel" class="hidden bg-amber-50/80 border-2 border-amber-300 rounded-2xl p-4 shadow-sm space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 pb-2.5">
-        <div>
-          <h2 class="text-sm sm:text-base font-extrabold text-amber-950">📅 오늘 할 일 대시보드 (<span id="todayDateLabel"></span>)</h2>
-          <p class="text-[11px] text-amber-800">체크하면 V 표시와 취소선이 그어집니다(자동 삭제 안 됨 · 직접 ✕ 삭제). 체크 안 한 남은 일만 다음날로 이월됩니다.</p>
+  <main class="max-w-7xl mx-auto px-3 sm:px-5 py-4 space-y-4">
+    <!-- 오늘 일정 접이식 패널 -->
+    <section id="todaySchedulePanel" class="hidden bg-amber-50/90 border-2 border-amber-300 rounded-2xl p-4 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 pb-2">
+        <div class="flex items-center gap-2">
+          <span class="text-sm font-extrabold text-amber-950">📅 오늘 일정 보드</span>
+          <span id="todayDateLabel" class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-white text-amber-900 border border-amber-200">----</span>
         </div>
-        <div class="flex items-center gap-1.5">
-          <button type="button" onclick="scrollToCalendarSection()" class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-amber-300 text-amber-900">🗓️ 달력에서 날짜별 등록</button>
-          <button type="button" onclick="toggleTodaySchedulePanel(false)" class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-amber-200/70 text-amber-950">닫기 ✕</button>
-        </div>
+        <button type="button" onclick="toggleTodaySchedulePanel(false)" class="text-xs font-bold text-amber-900 underline">닫기</button>
       </div>
-      <div class="flex flex-wrap items-center gap-2 bg-white/80 border border-amber-200 rounded-xl p-2.5">
-        <span class="text-xs font-extrabold text-amber-950 shrink-0">➕ 새 큰 카테고리:</span>
-        <input id="todayNewCategoryInput" type="text" placeholder="예: 운동, 유튜브편집, 병원예약, 개인일" onkeydown="if(event.key==='Enter') addCustomScheduleCategory('todayNewCategoryInput')" class="flex-1 min-w-[160px] rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
-        <button type="button" onclick="addCustomScheduleCategory('todayNewCategoryInput')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold shrink-0">회색 칸 추가</button>
+      <div class="flex flex-wrap items-center gap-2">
+        <input id="todayNewCategoryInput" type="text" placeholder="새 큰 카테고리 (예: 촬영, 육아)" onkeydown="if(event.key==='Enter') addCustomScheduleCategory('todayNewCategoryInput')" class="rounded-xl border border-amber-300 bg-white px-3 py-1.5 text-xs flex-1 min-w-[140px]" />
+        <button type="button" onclick="addCustomScheduleCategory('todayNewCategoryInput')" class="px-3 py-1.5 rounded-xl bg-slate-800 text-white text-xs font-bold">+ 카테고리 추가</button>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-        <select id="todayQuickCat" class="sm:col-span-3 rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs font-extrabold text-slate-800"></select>
-        <input id="todayQuickInput" type="text" placeholder="선택한 큰 카테고리에 넣을 세부 할 일 입력" onkeydown="if(event.key==='Enter') addScheduleTask('today')" class="sm:col-span-7 rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs sm:text-sm" />
-        <button type="button" onclick="addScheduleTask('today')" class="sm:col-span-2 py-2 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold">+ 세부 항목 추가</button>
+        <select id="todayQuickCat" class="sm:col-span-3 rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs font-extrabold"></select>
+        <input id="todayQuickInput" type="text" placeholder="오늘 할 일 입력" onkeydown="if(event.key==='Enter') addScheduleTask('today')" class="sm:col-span-7 rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs sm:text-sm" />
+        <button type="button" onclick="addScheduleTask('today')" class="sm:col-span-2 py-2 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold">+ 추가</button>
       </div>
-      <div id="todayCategoryBoard" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      <div id="todayCategoryBoard" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
     </section>
 
-    <!-- 2. 한국시간·날씨·환율 + 모델 선택 + 빠른 링크 -->
-    <section class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-3.5 shadow-sm space-y-2">
-      <div class="grid grid-cols-3 gap-1.5 text-center text-[11px] sm:text-xs">
-        <div id="liveClock" class="font-extrabold text-slate-900 bg-slate-100 px-2 py-1.5 rounded-lg truncate">한국 00:00</div>
-        <div id="weatherBrief" class="font-bold text-sky-800 bg-sky-50 border border-sky-100 px-2 py-1.5 rounded-lg truncate">서울 확인중</div>
-        <div id="quickRateBadge" class="font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-1.5 rounded-lg truncate">USD 1,430원</div>
+    <!-- 1. 바로가기 링크 (3행: 기본앱 / AI·커머스 / 블로그 6개) -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm space-y-2">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xs sm:text-sm font-extrabold text-slate-800">🔗 바로가기 & 내 블로그 6개</h2>
+        <span class="text-[11px] text-slate-500">새 탭 열기</span>
       </div>
-
-      <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200/80 rounded-xl px-2.5 py-1.5">
-        <label for="geminiModelSelect" class="text-[11px] sm:text-xs font-extrabold text-slate-700 shrink-0">🤖 AI 모델:</label>
-        <select id="geminiModelSelect" onchange="saveModelPreference()" class="w-full sm:w-auto rounded-lg border border-slate-300 bg-white px-2 py-1 text-[11px] sm:text-xs font-bold text-slate-800">
-          <option value="gemini-2.5-flash">Gemini 2.5 Flash (안정·기본)</option>
-          <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite (빠름·고한도)</option>
-          <option value="gemini-2.5-pro">Gemini 2.5 Pro (고정밀)</option>
-          <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite</option>
-          <option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
-          <option value="gemini-4-hydrogen">Gemini 4 Hydrogen</option>
-        </select>
-      </div>
-
       <div id="quickLinksContainer" class="space-y-1.5"></div>
     </section>
 
-    <!-- 3. 핵심 작업 도구 선택 -->
-    <section class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm space-y-2.5">
-      <div class="flex items-center justify-between">
-        <span class="text-xs font-extrabold text-slate-800">핵심 작업 도구 선택</span>
-        <span class="text-[11px] text-slate-400 hidden sm:inline">버튼을 누르면 아래 작업창이 즉시 전환됩니다</span>
+    <!-- 2. 모델 & 사용량 바 -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <label class="font-extrabold text-slate-700">Gemini 모델:</label>
+        <select id="geminiModelSelect" onchange="saveModelPreference()" class="rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-bold bg-white">
+          <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+          <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+          <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+        </select>
+        <span class="font-bold text-slate-600">오늘 호출: <b id="usageCountText" class="text-slate-900">0회</b></span>
+        <span class="font-bold text-slate-600">출력: <b id="usageCharsText" class="text-slate-900">0자</b></span>
+        <span class="hidden sm:inline text-slate-500" id="usageTokensText">약 0 tokens</span>
       </div>
-
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
-        <button type="button" id="btn-coupang_check" onclick="selectTool('coupang_check')" class="tool-card active flex items-center gap-2 p-2.5 rounded-xl border-2 border-blue-500 bg-white text-left transition min-w-0">
-          <span class="text-base shrink-0">🛒</span>
-          <div class="min-w-0"><div class="text-xs font-extrabold text-slate-900 truncate">쿠팡 링크검수</div><div class="text-[10px] text-slate-500 truncate">상품 분석 · 후킹 카피</div></div>
-        </button>
-        <button type="button" id="btn-coupang_5ch" onclick="selectTool('coupang_5ch')" class="tool-card flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white text-left transition min-w-0">
-          <span class="text-base shrink-0">📦</span>
-          <div class="min-w-0"><div class="text-xs font-extrabold text-slate-900 truncate">5채널 자동원고</div><div class="text-[10px] text-slate-500 truncate">블로그·인스타·쇼츠</div></div>
-        </button>
-        <button type="button" id="btn-shorts_drama" onclick="selectTool('shorts_drama')" class="tool-card flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white text-left transition min-w-0">
-          <span class="text-base shrink-0">🎬</span>
-          <div class="min-w-0"><div class="text-xs font-extrabold text-slate-900 truncate">숏츠 드라마 5단계</div><div class="text-[10px] text-slate-500 truncate">기획·회차별 콘티·완성</div></div>
-        </button>
-        <button type="button" id="btn-yt_analyzer" onclick="selectTool('yt_analyzer')" class="tool-card flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white text-left transition min-w-0">
-          <span class="text-base shrink-0">📺</span>
-          <div class="min-w-0"><div class="text-xs font-extrabold text-slate-900 truncate">유튜브 분석기</div><div class="text-[10px] text-slate-500 truncate">채널/URL 정밀 분석</div></div>
-        </button>
-        <button type="button" id="btn-suno_lyrics" onclick="selectTool('suno_lyrics')" class="tool-card flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white text-left transition min-w-0">
-          <span class="text-base shrink-0">🎵</span>
-          <div class="min-w-0"><div class="text-xs font-extrabold text-slate-900 truncate">Suno 가사·태그</div><div class="text-[10px] text-slate-500 truncate">구조화 가사 & 태그</div></div>
-        </button>
-        <button type="button" id="btn-script_calc" onclick="selectTool('script_calc')" class="tool-card flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white text-left transition min-w-0">
-          <span class="text-base shrink-0">⏱️</span>
-          <div class="min-w-0"><div class="text-xs font-extrabold text-slate-900 truncate">대본시간 계산</div><div class="text-[10px] text-slate-500 truncate">예상 초수 & 글자수</div></div>
-        </button>
-        <button type="button" id="btn-credit_calc" onclick="selectTool('credit_calc')" class="tool-card flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white text-left transition min-w-0">
-          <span class="text-base shrink-0">🧮</span>
-          <div class="min-w-0"><div class="text-xs font-extrabold text-slate-900 truncate">크레딧·완료율</div><div class="text-[10px] text-slate-500 truncate">엔진별 컷·크레딧 계산</div></div>
-        </button>
-        <button type="button" id="btn-exchange_calc" onclick="selectTool('exchange_calc')" class="tool-card flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white text-left transition min-w-0">
-          <span class="text-base shrink-0">💱</span>
-          <div class="min-w-0"><div class="text-xs font-extrabold text-slate-900 truncate">환율·세계시차</div><div class="text-[10px] text-slate-500 truncate">18개국 환산 & 표준시</div></div>
-        </button>
-      </div>
-
-      <!-- 일반 웹 사용량 확인 주소로 한꺼번에 변경된 카드 -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-slate-100">
-        <!-- Gemini -->
-        <a href="https://gemini.google.com/usage?hl=ko" target="_blank" rel="noopener noreferrer"
-          class="group flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border border-blue-200 bg-gradient-to-br from-blue-50 via-indigo-50/60 to-sky-50 hover:from-blue-100 hover:to-indigo-100 transition shadow-xs">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="realistic-badge w-8 h-8 rounded-full bg-gradient-to-tr from-blue-600 via-indigo-500 to-cyan-300 flex items-center justify-center text-white shrink-0">
-              <svg class="w-4 h-4 drop-shadow" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"/>
-              </svg>
-            </span>
-            <div class="min-w-0">
-              <div class="text-xs font-extrabold text-slate-900 truncate">Gemini 사용량</div>
-              <div class="text-[10px] font-semibold text-blue-800 truncate">gemini.google.com/usage</div>
-            </div>
-          </div>
-          <span class="text-xs font-extrabold text-blue-700 group-hover:translate-x-0.5 transition shrink-0">↗</span>
-        </a>
-
-        <!-- Claude -->
-        <a href="https://claude.ai/new#settings/usage" target="_blank" rel="noopener noreferrer"
-          class="group flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border border-amber-300/80 bg-gradient-to-br from-amber-50 via-orange-50/60 to-yellow-50 hover:from-amber-100 hover:to-orange-100 transition shadow-xs">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="realistic-badge w-8 h-8 rounded-full bg-gradient-to-tr from-amber-600 via-orange-500 to-amber-200 flex items-center justify-center text-white shrink-0">
-              <svg class="w-4 h-4 drop-shadow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
-                <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
-                <path d="M12 3v4.5M12 16.5V21M3 12h4.5M16.5 12H21M5.6 5.6l3.2 3.2M15.2 15.2l3.2 3.2M18.4 5.6l-3.2 3.2M8.8 15.2l-3.2 3.2"/>
-              </svg>
-            </span>
-            <div class="min-w-0">
-              <div class="text-xs font-extrabold text-slate-900 truncate">Claude 사용량</div>
-              <div class="text-[10px] font-semibold text-amber-900 truncate">claude.ai/#settings/usage</div>
-            </div>
-          </div>
-          <span class="text-xs font-extrabold text-amber-800 group-hover:translate-x-0.5 transition shrink-0">↗</span>
-        </a>
-
-        <!-- ChatGPT -->
-        <a href="https://chatgpt.com/settings/usage?tab=overview" target="_blank" rel="noopener noreferrer"
-          class="group flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border border-emerald-300/80 bg-gradient-to-br from-emerald-50 via-teal-50/60 to-green-50 hover:from-emerald-100 hover:to-teal-100 transition shadow-xs">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="realistic-badge w-8 h-8 rounded-full bg-gradient-to-tr from-emerald-700 via-emerald-500 to-lime-300 flex items-center justify-center text-white shrink-0">
-              <svg class="w-4 h-4 drop-shadow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-                <circle cx="12" cy="12" r="7.5"/>
-                <path d="M12 6.5v11M7.3 9.2l9.4 5.6M16.7 9.2l-9.4 5.6"/>
-              </svg>
-            </span>
-            <div class="min-w-0">
-              <div class="text-xs font-extrabold text-slate-900 truncate">ChatGPT 사용량</div>
-              <div class="text-[10px] font-semibold text-emerald-900 truncate">chatgpt.com/settings/usage</div>
-            </div>
-          </div>
-          <span class="text-xs font-extrabold text-emerald-800 group-hover:translate-x-0.5 transition shrink-0">↗</span>
-        </a>
+      <div class="flex items-center gap-2 flex-1 max-w-xs">
+        <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+          <div id="usageBar" class="h-full bg-blue-600 transition-all" style="width:0%"></div>
+        </div>
+        <button type="button" onclick="resetUsageStats()" class="text-[11px] font-bold text-slate-500 hover:text-slate-900 shrink-0">초기화</button>
       </div>
     </section>
 
-    <!-- 4. 메인 작업창 -->
-    <section id="workspaceContainer" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
-      <!-- 쿠팡 링크검수 -->
+    <!-- 3. 도구 선택 카드 그리드 (환율·세계시차 / 사용 어플 계산기 동일 규격 포함) -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+        <button id="btn-coupang_check" type="button" onclick="selectTool('coupang_check')" class="tool-card active border-2 border-blue-500 bg-white rounded-xl p-2.5 text-left transition">
+          <div class="text-xs font-extrabold">🛒 쿠팡 검수</div>
+          <div class="text-[10px] text-slate-500">링크·카피 분석</div>
+        </button>
+        <button id="btn-coupang_5ch" type="button" onclick="selectTool('coupang_5ch')" class="tool-card border border-slate-200 bg-slate-50/70 rounded-xl p-2.5 text-left transition">
+          <div class="text-xs font-extrabold">📣 멀티채널</div>
+          <div class="text-[10px] text-slate-500">블로그·인스타·쇼츠</div>
+        </button>
+        <button id="btn-drama_studio" type="button" onclick="selectTool('drama_studio')" class="tool-card border border-slate-200 bg-slate-50/70 rounded-xl p-2.5 text-left transition">
+          <div class="text-xs font-extrabold">🎬 숏폼 드라마</div>
+          <div class="text-[10px] text-slate-500">시놉시스·회차 콘티</div>
+        </button>
+        <button id="btn-yt_analyzer" type="button" onclick="selectTool('yt_analyzer')" class="tool-card border border-slate-200 bg-slate-50/70 rounded-xl p-2.5 text-left transition">
+          <div class="text-xs font-extrabold">📺 유튜브 분석</div>
+          <div class="text-[10px] text-slate-500">채널·벤치마킹</div>
+        </button>
+        <button id="btn-suno_maker" type="button" onclick="selectTool('suno_maker')" class="tool-card border border-slate-200 bg-slate-50/70 rounded-xl p-2.5 text-left transition">
+          <div class="text-xs font-extrabold">🎵 Suno 작사</div>
+          <div class="text-[10px] text-slate-500">태그·가사 생성</div>
+        </button>
+        <button id="btn-script_calc" type="button" onclick="selectTool('script_calc')" class="tool-card border border-slate-200 bg-slate-50/70 rounded-xl p-2.5 text-left transition">
+          <div class="text-xs font-extrabold">⏱️ 대본·크레딧</div>
+          <div class="text-[10px] text-slate-500">글자수·컷 계산</div>
+        </button>
+        <button id="btn-exchange_calc" type="button" onclick="selectTool('exchange_calc')" class="tool-card border border-slate-200 bg-slate-50/70 rounded-xl p-2.5 text-left transition">
+          <div class="text-xs font-extrabold">💱 환율·세계시차</div>
+          <div class="text-[10px] text-slate-500">실시간 환율·UTC</div>
+        </button>
+        <button id="btn-sub_manager" type="button" onclick="selectTool('sub_manager')" class="tool-card border border-slate-200 bg-slate-50/70 rounded-xl p-2.5 text-left transition">
+          <div class="text-xs font-extrabold">💳 사용 어플 계산기</div>
+          <div class="text-[10px] text-slate-500">연·월 구독 환산</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. 작업 패널 컨테이너 -->
+    <section id="workspaceContainer" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+      <!-- 쿠팡 검수 -->
       <div id="panel-coupang_check" class="tool-panel space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-          <div>
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">🛒 쿠팡 파트너스 링크 검수 & AI 후킹 카피 생성</h3>
-            <p class="text-xs text-slate-500">무료 버튼으로 먼저 생성하고, 안 될 때만 유료(workshop-paid) 버튼을 누르세요.</p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="refreshDailyCoupangPicks(true)" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-orange-50 text-orange-800 border border-orange-200">🔄 오늘 추천 갱신</button>
-            <button type="button" onclick="sendTo5Channels()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-blue-600 text-white">📣 5채널 원고로 보내기 →</button>
-          </div>
+        <div class="border-b border-slate-100 pb-2.5">
+          <h3 class="text-base sm:text-lg font-extrabold">🛒 쿠팡 파트너스 검수 & 카피</h3>
+          <p class="text-xs text-slate-500">링크 또는 상품명을 입력해 전환 카피를 만들고 멀티채널 패널로 넘길 수 있습니다.</p>
         </div>
         <div class="bg-orange-50/70 border border-orange-200 rounded-xl p-3 space-y-2">
-          <div id="dailyCoupangDateBadge" class="text-xs font-extrabold text-orange-900">📌 오늘의 추천 아이템 (넣기 누른 뒤 바로 후킹 카피 생성 가능)</div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-orange-950">🔥 오늘의 추천 아이템</span>
+            <button type="button" onclick="refreshDailyCoupangPicks(true)" class="text-[11px] font-bold text-orange-700 underline">섞기</button>
+          </div>
           <div id="dailyCoupangPicksList" class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs"></div>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-          <div class="md:col-span-5">
-            <label class="block text-xs font-bold text-slate-700 mb-1">쿠팡 파트너스 링크 (선택 · link.coupang.com)</label>
-            <div class="flex gap-1.5">
-              <input id="cpProductUrl" type="text" placeholder="파트너스 링크 또는 키워드만 입력해도 가능" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-              <button type="button" onclick="validateCoupangLink()" class="px-3 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold shrink-0">검수</button>
-            </div>
-            <p id="cpLinkCheckMsg" class="text-xs mt-1 text-slate-600">링크 또는 키워드·상품명을 입력하고 검수를 누르세요.</p>
-          </div>
-          <div class="md:col-span-4">
-            <label class="block text-xs font-bold text-slate-700 mb-1">상품명 / 일부 키워드</label>
-            <input id="cpProductName" type="text" placeholder="예: 겨울 핫팩, 차량용 충전기, 엠프" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          </div>
-          <div class="md:col-span-3 flex flex-col sm:flex-row md:flex-col gap-1.5 justify-end">
-            <button type="button" onclick="runCoupangAudit('free')" class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs">🆓 무료 후킹 카피 생성</button>
-            <button type="button" onclick="runCoupangAudit('paid')" class="w-full py-2 px-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-xs">💳 유료 후킹 카피 생성</button>
-          </div>
-          <div class="md:col-span-12">
-            <input id="cpProductMemo" type="text" placeholder="추가 메모 (선택 · 강조할 장점, 가격대, 타겟 등)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <input id="cpProductName" type="text" placeholder="상품명 또는 키워드" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
+          <input id="cpProductUrl" type="text" placeholder="쿠팡 파트너스 링크 (link.coupang.com/...)" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
+          <input id="cpProductMemo" type="text" placeholder="강조 포인트 / 가격 메모" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
         </div>
-        <div>
-          <div class="flex justify-between mb-1"><span class="text-xs font-bold">결과</span><button type="button" onclick="copyText('cpAuditOutput')" class="text-xs font-bold text-blue-600">📋 복사</button></div>
-          <textarea id="cpAuditOutput" rows="9" readonly class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm"></textarea>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="validateCoupangLink()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold">링크 확인</button>
+          <button type="button" onclick="runCoupangAudit('free')" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">🆓 검수 생성</button>
+          <button type="button" onclick="runCoupangAudit('paid')" class="px-3.5 py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold">💳 검수 생성</button>
+          <button type="button" onclick="sendTo5Channels()" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold">📣 멀티채널로 보내기</button>
+          <span id="cpLinkCheckMsg" class="text-xs font-bold text-slate-600"></span>
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="copyText('cpAuditOutput')" class="text-xs font-bold text-blue-600">📋 복사</button>
+            <button type="button" onclick="downloadTextFile('cpAuditOutput', 'coupang_audit.txt')" class="text-xs font-bold text-slate-600">💾 저장</button>
+          </div>
+          <textarea id="cpAuditOutput" rows="8" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs sm:text-sm"></textarea>
         </div>
       </div>
 
-      <!-- 5채널 자동원고 -->
+      <!-- 멀티채널 -->
       <div id="panel-coupang_5ch" class="tool-panel hidden space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-          <div>
-            <h3 class="text-base sm:text-lg font-extrabold">📣 5채널 자동 원고 변환</h3>
-            <p class="text-xs text-slate-500">채널별 무료 생성 / 유료 생성 버튼을 각각 제공합니다.</p>
-          </div>
-          <button type="button" onclick="goHomeView()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100">🏠 홈으로</button>
+        <div class="border-b border-slate-100 pb-2.5">
+          <h3 class="text-base sm:text-lg font-extrabold">📣 멀티채널 원고 생성</h3>
         </div>
-        <div class="space-y-3">
-          <input id="ch5Product" type="text" placeholder="상품명 또는 키워드 (링크만 넣어도 가능)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          <textarea id="ch5Details" rows="2" placeholder="파트너스 링크 및 특징 (비워두어도 상품명/링크만으로 생성)" class="w-full rounded-xl border border-slate-300 p-2.5 text-sm"></textarea>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-            <div class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-2.5 space-y-1.5">
-              <div class="text-xs font-extrabold text-emerald-900">🟢 블로그·티스토리</div>
-              <div class="grid grid-cols-2 gap-1.5">
-                <button type="button" onclick="generateChannelContent('blog', 'free')" class="py-2 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">🆓 무료 생성</button>
-                <button type="button" onclick="generateChannelContent('blog', 'paid')" class="py-2 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">💳 유료 생성</button>
-              </div>
-            </div>
-            <div class="bg-purple-50/60 border border-purple-200 rounded-xl p-2.5 space-y-1.5">
-              <div class="text-xs font-extrabold text-purple-900">🟣 인스타 카드뉴스</div>
-              <div class="grid grid-cols-2 gap-1.5">
-                <button type="button" onclick="generateChannelContent('insta', 'free')" class="py-2 px-2 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-extrabold">🆓 무료 생성</button>
-                <button type="button" onclick="generateChannelContent('insta', 'paid')" class="py-2 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">💳 유료 생성</button>
-              </div>
-            </div>
-            <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-2.5 space-y-1.5">
-              <div class="text-xs font-extrabold text-rose-900">🔴 틱톡·쇼츠 대본</div>
-              <div class="grid grid-cols-2 gap-1.5">
-                <button type="button" onclick="generateChannelContent('shorts', 'free')" class="py-2 px-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold">🆓 무료 생성</button>
-                <button type="button" onclick="generateChannelContent('shorts', 'paid')" class="py-2 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">💳 유료 생성</button>
-              </div>
-            </div>
-          </div>
+        <input id="ch5Product" type="text" placeholder="상품명 또는 링크" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
+        <textarea id="ch5Details" rows="3" placeholder="추가 스펙·타겟·주의사항" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm"></textarea>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="generateChannelContent('blog', 'free')" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">🆓 블로그 원고</button>
+          <button type="button" onclick="generateChannelContent('insta', 'free')" class="px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">🆓 인스타 카드뉴스</button>
+          <button type="button" onclick="generateChannelContent('shorts', 'paid')" class="px-3 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">💳 틱톡·쇼츠 대본</button>
         </div>
-        <div>
-          <div class="flex justify-between mb-1"><span class="text-xs font-bold">원고 결과</span><button type="button" onclick="copyText('ch5Output')" class="text-xs font-bold text-blue-600">📋 복사</button></div>
-          <textarea id="ch5Output" rows="10" readonly class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm"></textarea>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="copyText('ch5Output')" class="text-xs font-bold text-blue-600">📋 복사</button>
+          <button type="button" onclick="copyAndOpen('ch5Output', 'https://blog.naver.com/')" class="text-xs font-bold text-emerald-700">복사 후 블로그 열기 ↗</button>
         </div>
+        <textarea id="ch5Output" rows="9" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs sm:text-sm"></textarea>
       </div>
 
-      <!-- 숏츠 드라마 5단계 -->
-      <div id="panel-shorts_drama" class="tool-panel hidden space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+      <!-- 숏폼 드라마 -->
+      <div id="panel-drama_studio" class="tool-panel hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
           <div>
-            <h3 class="text-base sm:text-lg font-extrabold">🎬 AI 숏츠 드라마 단계별 기획 & 회차별 디테일 콘티</h3>
-            <p class="text-xs text-slate-500">무료/유료 모드를 선택한 뒤 1~5단계 및 4단계 콘티를 실행하세요.</p>
+            <h3 class="text-base sm:text-lg font-extrabold">🎬 숏폼 드라마 스튜디오</h3>
+            <span id="selectedDramaSpecBadge" class="text-xs font-bold text-indigo-700"></span>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="inline-flex rounded-xl border border-slate-300 bg-slate-100 p-0.5 text-xs font-extrabold">
-              <button type="button" id="dramaModeFreeBtn" onclick="setDramaKeyMode('free')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white">🆓 무료 키</button>
-              <button type="button" id="dramaModePaidBtn" onclick="setDramaKeyMode('paid')" class="px-2.5 py-1 rounded-lg text-slate-700">💳 유료 키</button>
-            </div>
-            <span id="selectedDramaSpecBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800">총 24부작 · 1분 15초</span>
-            <button type="button" onclick="resetDramaPipeline()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200">초기화</button>
+          <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl text-xs font-bold">
+            <button id="dramaModeFreeBtn" type="button" onclick="setDramaKeyMode('free')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white">무료 키</button>
+            <button id="dramaModePaidBtn" type="button" onclick="setDramaKeyMode('paid')" class="px-2.5 py-1 rounded-lg text-slate-700">유료 키</button>
           </div>
-        </div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <div><label class="block text-[11px] font-bold text-slate-600 mb-1">1~50부작</label><select id="dramaEpisodes1to50" onchange="handleEpisodeRangeSelect('1to50')" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-bold bg-white"></select></div>
-          <div><label class="block text-[11px] font-bold text-slate-600 mb-1">51~100부작</label><select id="dramaEpisodes51to100" onchange="handleEpisodeRangeSelect('51to100')" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-bold bg-white"><option value="">51~100부작 선택</option></select></div>
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">회당 길이</label>
-            <select id="dramaDurationSelect" onchange="handleDurationSelectChange()" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-bold bg-white">
-              <option value="10초">10초</option><option value="15초">15초</option><option value="20초">20초</option><option value="30초">30초</option><option value="45초">45초</option><option value="50초">50초</option><option value="1분">1분</option><option value="1분 15초" selected>1분 15초</option><option value="1분 30초">1분 30초</option><option value="2분">2분</option><option value="3분">3분</option><option value="5분">5분</option><option value="custom">직접 입력</option>
-            </select>
-            <input id="dramaDurationCustom" type="text" placeholder="예: 40초, 2분 30초" oninput="updateDramaSpecBadge()" class="hidden mt-1.5 w-full rounded-xl border border-blue-300 bg-blue-50/40 px-2.5 py-1.5 text-xs font-bold" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">장르</label>
-            <select id="dramaGenreSelect" onchange="syncGenreInput()" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-bold bg-white">
-              <optgroup label="🔥 스릴러 · 미스터리 · 반전"><option value="미스터리 스릴러 반전극">미스터리 스릴러 반전극</option><option value="심리 서스펜스 추적극">심리 서스펜스 추적극</option><option value="범죄 누아르 복수극">범죄 누아르 복수극</option><option value="밀실 생존 서바이벌">밀실 생존 서바이벌</option><option value="오컬트 호러 괴담">오컬트 호러 괴담</option></optgroup>
-              <optgroup label="💼 현대 · 막장 · 치정 · 사이다"><option value="재벌가 복수 치정극">재벌가 복수 치정극</option><option value="막장 불륜 사이다 참교육">막장 불륜 사이다 참교육</option><option value="직장 오피스 권력 암투">직장 오피스 권력 암투</option><option value="법정 의학 두뇌 싸움">법정 의학 두뇌 싸움</option><option value="가족 갈등 휴먼 감동극">가족 갈등 휴먼 감동극</option></optgroup>
-              <optgroup label="🚀 SF · 판타지 · 회귀 · 타임루프"><option value="타임루프 SF 서스펜스" selected>타임루프 SF 서스펜스</option><option value="회귀·빙의·환생 복수극">회귀·빙의·환생 복수극</option><option value="디스토피아 포스트 아포칼립스">디스토피아 포스트 아포칼립스</option><option value="사이버펑크 근미래 AI 스릴러">사이버펑크 근미래 AI 스릴러</option><option value="다크 판타지 초능력 액션">다크 판타지 초능력 액션</option></optgroup>
-              <optgroup label="📜 역사 · 시대극 · 로맨스 · 코미디"><option value="역사 실화 감동 시대극">역사 실화 감동 시대극</option><option value="가상 역사 팩션 사극">가상 역사 팩션 사극</option><option value="일제강점기 첩보 독립투쟁극">일제강점기 첩보 독립투쟁극</option><option value="로맨스 스릴러 집착 멜로">로맨스 스릴러 집착 멜로</option><option value="청춘 로맨틱 코미디">청춘 로맨틱 코미디</option><option value="블랙 코미디 풍자극">블랙 코미디 풍자극</option></optgroup>
-              <option value="custom">✍️ 직접 입력 (아래 칸에 자유 작성)</option>
-            </select>
-          </div>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-          <input id="dramaGenreCustom" type="text" value="타임루프 SF 서스펜스" oninput="updateDramaSpecBadge()" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" placeholder="장르 직접 입력 가능" />
-          <input id="dramaConcept" type="text" placeholder="핵심 스토리 아이디어 입력" class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-          <button type="button" id="dramaStepBtn1" onclick="runDramaStep(1)" class="step-btn py-2.5 px-3 rounded-xl border border-slate-300 bg-white text-xs font-extrabold">1단계. 시놉시스</button>
-          <button type="button" id="dramaStepBtn2" onclick="runDramaStep(2)" class="step-btn py-2.5 px-3 rounded-xl border border-slate-300 bg-white text-xs font-extrabold">2단계. 초안</button>
-          <button type="button" id="dramaStepBtn3" onclick="runDramaStep(3)" class="step-btn py-2.5 px-3 rounded-xl border border-slate-300 bg-white text-xs font-extrabold">3단계. 더 깊이 들어가기</button>
-          <button type="button" id="dramaStepBtn4" onclick="unlockAndScrollConti()" class="step-btn py-2.5 px-3 rounded-xl border-2 border-indigo-400 bg-indigo-50 text-indigo-900 text-xs font-extrabold">4단계. 회차별 콘티</button>
-          <button type="button" id="dramaStepBtn5" onclick="runDramaStep(5)" class="step-btn py-2.5 px-3 rounded-xl border border-slate-300 bg-white text-xs font-extrabold">5단계. 완성단계</button>
+          <select id="dramaEpisodes1to50" onchange="handleEpisodeRangeSelect('1to50')" class="rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-bold bg-white"></select>
+          <select id="dramaEpisodes51to100" onchange="handleEpisodeRangeSelect('51to100')" class="rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-bold bg-white"><option value="">51~100부작</option></select>
+          <select id="dramaDurationSelect" onchange="handleDurationSelectChange()" class="rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-bold bg-white">
+            <option value="1분">1분</option>
+            <option value="1분 15초" selected>1분 15초</option>
+            <option value="1분 30초">1분 30초</option>
+            <option value="custom">직접 입력</option>
+          </select>
+          <input id="dramaDurationCustom" type="text" placeholder="예: 2분" oninput="updateDramaSpecBadge()" class="hidden rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-bold" />
+          <select id="dramaGenreSelect" onchange="syncGenreInput()" class="rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-bold bg-white">
+            <option value="미스터리 스릴러">미스터리 스릴러</option>
+            <option value="역사 휴먼">역사 휴먼</option>
+            <option value="SF 판타지">SF 판타지</option>
+            <option value="custom">직접 입력</option>
+          </select>
+          <input id="dramaGenreCustom" type="text" value="미스터리 스릴러" oninput="updateDramaSpecBadge()" class="rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-bold" />
         </div>
-        <div id="dramaStageStatus" class="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1.5 rounded-lg">1단계 [시놉시스]부터 차례로 진행하세요.</div>
-        <div><div class="flex justify-between mb-1"><span class="text-xs font-bold">누적 기획안 · 대본</span><button type="button" onclick="copyText('dramaOutput')" class="text-xs font-bold text-blue-600">📋 복사</button></div><textarea id="dramaOutput" rows="9" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm"></textarea></div>
-        <div id="episodeContiSection" class="bg-indigo-50/60 border-2 border-indigo-200 rounded-2xl p-4 space-y-3">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-sm font-extrabold text-indigo-950">◆ 4단계. 회차별 디테일 장면 콘티 & 움직임 (1회차씩 생성)</span>
-            <span id="contiLockBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">🔒 3단계 후 활성화</span>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <select id="contiSingleEpSelect" class="rounded-xl border border-indigo-300 bg-white px-3 py-2 text-xs font-extrabold"></select>
-            <button type="button" onclick="generateSingleEpisodeConti('free')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">🆓 무료 1회차 콘티 생성</button>
-            <button type="button" onclick="generateSingleEpisodeConti('paid')" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">💳 유료 1회차 콘티 생성</button>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-indigo-100 rounded-xl px-3 py-2">
-            <div class="flex items-center gap-1.5">
-              <select id="episodeSelector" onchange="renderSelectedEpisodeConti()" class="rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-bold"><option value="">생성된 회차 없음</option></select>
-              <button type="button" onclick="stepEpisodeSelector(-1)" class="px-2 py-1 rounded bg-slate-100 text-xs font-bold">◀ 이전화</button>
-              <button type="button" onclick="stepEpisodeSelector(1)" class="px-2 py-1 rounded bg-slate-100 text-xs font-bold">다음화 ▶</button>
+        <textarea id="dramaConcept" rows="2" placeholder="스토리 아이디어·핵심 반전" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm"></textarea>
+        <div class="flex flex-wrap gap-1.5">
+          <button id="dramaStepBtn1" type="button" onclick="runDramaStep(1)" class="step-btn px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold">1단계 시놉시스</button>
+          <button id="dramaStepBtn2" type="button" onclick="runDramaStep(2)" class="step-btn px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold">2단계 초안</button>
+          <button id="dramaStepBtn3" type="button" onclick="runDramaStep(3)" class="step-btn px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold">3단계 심화</button>
+          <button id="dramaStepBtn4" type="button" onclick="unlockAndScrollConti()" class="step-btn px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold">4단계 콘티 이동</button>
+          <button id="dramaStepBtn5" type="button" onclick="runDramaStep(5)" class="step-btn px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold">5단계 완성대본</button>
+          <button type="button" onclick="resetDramaPipeline()" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold">초기화</button>
+        </div>
+        <div id="dramaStageStatus" class="text-xs font-bold text-slate-600"></div>
+        <textarea id="dramaOutput" rows="8" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs sm:text-sm"></textarea>
+        <div id="episodeContiSection" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-extrabold">회차별 컷 콘티</span>
+              <span id="contiLockBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">3단계 후 권장</span>
             </div>
-            <div class="flex items-center gap-1.5">
-              <button type="button" onclick="copyText('episodeContiViewer')" class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-bold">📋 복사</button>
-              <a href="https://higgsfield.ai/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-indigo-900 text-white text-xs font-bold">힉스필드 ↗</a>
-              <a href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold">Flow ↗</a>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="contiSingleEpSelect" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold"></select>
+              <button type="button" onclick="generateSingleEpisodeConti('free')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">🆓 생성</button>
+              <button type="button" onclick="generateSingleEpisodeConti('paid')" class="px-3 py-1.5 rounded-lg bg-orange-600 text-white text-xs font-bold">💳 생성</button>
             </div>
           </div>
-          <textarea id="episodeContiViewer" rows="12" readonly class="w-full rounded-xl border border-indigo-200 bg-white p-3.5 text-sm"></textarea>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="stepEpisodeSelector(-1)" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold">◀</button>
+            <select id="episodeSelector" onchange="renderSelectedEpisodeConti()" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold"><option value="">생성된 회차 없음</option></select>
+            <button type="button" onclick="stepEpisodeSelector(1)" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold">▶</button>
+            <button type="button" onclick="copyText('episodeContiViewer')" class="ml-auto text-xs font-bold text-blue-600">📋 콘티 복사</button>
+          </div>
+          <textarea id="episodeContiViewer" rows="8" class="w-full rounded-xl border border-slate-200 bg-white p-3 text-xs sm:text-sm"></textarea>
         </div>
       </div>
 
       <!-- 유튜브 분석 -->
-      <div id="panel-yt_analyzer" class="tool-panel hidden space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-3"><h3 class="text-base sm:text-lg font-extrabold">📊 유튜브 분석</h3><button type="button" onclick="openYoutubeChannelDirect()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-red-50 text-red-700 border border-red-200">▶️ 열기 ↗</button></div>
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-          <input id="ytTargetInput" type="text" placeholder="채널명 또는 URL" class="md:col-span-5 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          <select id="ytFocusSelect" class="md:col-span-3 rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"><option value="all">종합 정밀 분석</option><option value="shorts">숏폼 연출 분석</option><option value="commerce">리뷰 전환 분석</option></select>
-          <button type="button" onclick="runYoutubeAnalysis('free')" class="md:col-span-2 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs">🆓 무료 분석</button>
-          <button type="button" onclick="runYoutubeAnalysis('paid')" class="md:col-span-2 py-2 px-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs">💳 유료 분석</button>
-          <textarea id="ytExtraContext" rows="2" placeholder="메모 (선택)" class="md:col-span-12 rounded-xl border border-slate-300 p-2.5 text-sm"></textarea>
+      <div id="panel-yt_analyzer" class="tool-panel hidden space-y-3">
+        <h3 class="text-base sm:text-lg font-extrabold border-b border-slate-100 pb-2.5">📺 유튜브 채널 분석</h3>
+        <div class="flex gap-2">
+          <input id="ytTargetInput" type="text" placeholder="채널명 또는 URL" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
+          <button type="button" onclick="openYoutubeChannelDirect()" class="px-3 py-2 rounded-xl bg-slate-100 text-xs font-bold">열기 ↗</button>
+          <button type="button" onclick="runYoutubeAnalysis('free')" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">🆓 분석</button>
+          <button type="button" onclick="runYoutubeAnalysis('paid')" class="px-3 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">💳 분석</button>
         </div>
-        <textarea id="ytAnalysisOutput" rows="10" readonly class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm"></textarea>
+        <textarea id="ytExtraContext" rows="2" placeholder="추가 메모 (조회수 추이, 타겟)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm"></textarea>
+        <textarea id="ytAnalysisOutput" rows="8" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs sm:text-sm"></textarea>
       </div>
 
-      <!-- Suno 가사 -->
-      <div id="panel-suno_lyrics" class="tool-panel hidden space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-3"><h3 class="text-base sm:text-lg font-extrabold">🎵 Suno 가사 & 태그</h3><button type="button" onclick="copyAndOpen('sunoOutput', 'https://suno.com/create')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-purple-600 text-white">🎧 복사 후 Suno 열기 ↗</button></div>
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-          <input id="sunoTopic" type="text" placeholder="주제" class="md:col-span-4 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          <input id="sunoGenre" type="text" value="K-Ballad, Emotional Female Vocal, Piano & Strings" class="md:col-span-4 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          <button type="button" onclick="runSunoGenerator('free')" class="md:col-span-2 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs">🆓 무료 생성</button>
-          <button type="button" onclick="runSunoGenerator('paid')" class="md:col-span-2 py-2 px-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-xs">💳 유료 생성</button>
+      <!-- Suno 작사 -->
+      <div id="panel-suno_maker" class="tool-panel hidden space-y-3">
+        <h3 class="text-base sm:text-lg font-extrabold border-b border-slate-100 pb-2.5">🎵 Suno 태그·가사 생성</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <input id="sunoTopic" type="text" placeholder="곡 주제" class="sm:col-span-2 rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
+          <input id="sunoGenre" type="text" value="Cinematic Orchestral Pop" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
         </div>
-        <textarea id="sunoOutput" rows="10" readonly class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm"></textarea>
+        <div class="flex gap-2">
+          <button type="button" onclick="runSunoGenerator('free')" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">🆓 생성</button>
+          <button type="button" onclick="runSunoGenerator('paid')" class="px-3.5 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">💳 생성</button>
+          <button type="button" onclick="copyText('sunoOutput')" class="ml-auto text-xs font-bold text-blue-600">📋 복사</button>
+        </div>
+        <textarea id="sunoOutput" rows="8" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs sm:text-sm"></textarea>
       </div>
 
-      <!-- 대본시간 계산 -->
+      <!-- 대본·크레딧 계산기 -->
       <div id="panel-script_calc" class="tool-panel hidden space-y-4">
-        <h3 class="text-base sm:text-lg font-extrabold border-b border-slate-100 pb-3">⏱️ 대본 예상시간 & 글자수 계산기</h3>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div class="bg-cyan-50 border border-cyan-200 rounded-xl p-3"><div class="text-xs font-bold text-cyan-800">표준 (5.5자/초)</div><div id="timeNormal" class="text-2xl font-extrabold mt-0.5">0.0초</div></div>
-          <div class="bg-blue-50 border border-blue-200 rounded-xl p-3"><div class="text-xs font-bold text-blue-800">빠름 (6.5자/초)</div><div id="timeFast" class="text-2xl font-extrabold mt-0.5">0.0초</div></div>
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><div class="text-xs font-bold text-slate-600">공백 포함</div><div id="charWithSpace" class="text-2xl font-extrabold mt-0.5">0자</div></div>
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><div class="text-xs font-bold text-slate-600">공백 제외</div><div id="charNoSpace" class="text-2xl font-extrabold mt-0.5">0자</div></div>
+        <h3 class="text-base sm:text-lg font-extrabold border-b border-slate-100 pb-2.5">⏱️ 대본 시간·크레딧 계산기</h3>
+        <textarea id="scriptCalcInput" rows="3" oninput="calculateScriptMetrics()" placeholder="대본을 붙여넣으면 예상 나레이션 길이가 계산됩니다." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm"></textarea>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><div class="text-slate-500 font-bold">공백 포함</div><div id="charWithSpace" class="text-base font-extrabold mt-0.5">0자</div></div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><div class="text-slate-500 font-bold">공백 제외</div><div id="charNoSpace" class="text-base font-extrabold mt-0.5">0자</div></div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><div class="text-slate-500 font-bold">보통 속도</div><div id="timeNormal" class="text-base font-extrabold mt-0.5">0.0초</div></div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><div class="text-slate-500 font-bold">빠른 속도</div><div id="timeFast" class="text-base font-extrabold mt-0.5">0.0초</div></div>
         </div>
-        <textarea id="scriptCalcInput" oninput="calculateScriptMetrics()" rows="8" class="w-full rounded-xl border border-slate-300 p-3.5 text-sm"></textarea>
-      </div>
-
-      <!-- 크레딧 & 완료율 -->
-      <div id="panel-credit_calc" class="tool-panel hidden space-y-4">
-        <h3 class="text-base sm:text-lg font-extrabold border-b border-slate-100 pb-3">🧮 크레딧 & 시·분·초·완료율 계산기</h3>
         <div class="grid grid-cols-4 gap-2 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
           <div><label class="text-[11px] font-bold">시</label><input id="inputHours" type="number" value="0" min="0" oninput="calculateFromTimeInputs()" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-sm font-bold" /></div>
           <div><label class="text-[11px] font-bold">분</label><input id="inputMinutes" type="number" value="1" min="0" oninput="calculateFromTimeInputs()" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-sm font-bold" /></div>
@@ -455,6 +343,115 @@
           <div id="worldTimeSummaryGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs"></div>
         </div>
       </div>
+
+      <!-- 사용 어플 계산기 (월간/연간 결제 관리 & 환산) -->
+      <div id="panel-sub_manager" class="tool-panel hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">💳 사용 어플 계산기 (월간 · 연간 구독 관리)</h3>
+            <p class="text-xs text-slate-500">결제한 어플을 추가·삭제하면 연간 결제의 월 환산액과 총 월/연 지출이 자동 계산되며 구글 시트에 자동 저장됩니다.</p>
+          </div>
+          <button type="button" onclick="resetSubscriptionsToDefault()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">기본 내역 복원</button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5">
+            <div class="text-[11px] font-bold text-emerald-800">실제 월간 결제액</div>
+            <div id="subActualMonthly" class="text-xl sm:text-2xl font-extrabold text-emerald-900 mt-0.5">0원</div>
+            <div class="text-[10px] text-emerald-700 mt-0.5">매월 나가는 금액</div>
+          </div>
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-3.5">
+            <div class="text-[11px] font-bold text-blue-800">연간 결제 → 월 환산</div>
+            <div id="subAnnualToMonthly" class="text-xl sm:text-2xl font-extrabold text-blue-900 mt-0.5">0원</div>
+            <div id="subAnnualRawHint" class="text-[10px] text-blue-700 mt-0.5">연 선결제 총 0원 ÷ 12</div>
+          </div>
+          <div class="bg-indigo-600 text-white rounded-xl p-3.5 shadow-sm">
+            <div class="text-[11px] font-bold text-indigo-100">총 월 평균 지출 (전체)</div>
+            <div id="subTotalMonthlyAvg" class="text-xl sm:text-2xl font-extrabold mt-0.5">0원</div>
+            <div class="text-[10px] text-indigo-200 mt-0.5">월간 + 연간(월 환산)</div>
+          </div>
+          <div class="bg-slate-900 text-white rounded-xl p-3.5 shadow-sm">
+            <div class="text-[11px] font-bold text-slate-300">연간 총 유지비 (전체)</div>
+            <div id="subTotalYearlyAll" class="text-xl sm:text-2xl font-extrabold text-amber-300 mt-0.5">0원</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">연 결제 + 월 결제(×12)</div>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+          <div class="text-xs font-extrabold text-slate-800">➕ 새 결제 어플 추가</div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <input id="subNameInput" type="text" placeholder="어플 이름 (예: CapCut Pro)" class="sm:col-span-3 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold" />
+            <select id="subCycleInput" class="sm:col-span-2 rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold">
+              <option value="annual">① 연간 결제</option>
+              <option value="monthly">② 월간 결제</option>
+            </select>
+            <input id="subBuyDateInput" type="text" placeholder="가입·구매일 (예: 2026.12.19)" class="sm:col-span-2 rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs" />
+            <input id="subRenewInput" type="text" placeholder="만료·결제일 (예: 23일)" class="sm:col-span-2 rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs" />
+            <input id="subPriceInput" type="number" placeholder="결제금액(원)" class="sm:col-span-2 rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold" />
+            <button type="button" onclick="addSubscriptionItem()" class="sm:col-span-1 py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold">추가</button>
+          </div>
+        </div>
+
+        <div class="border border-blue-200 rounded-2xl overflow-hidden">
+          <div class="bg-blue-50 px-4 py-2.5 flex items-center justify-between border-b border-blue-200">
+            <span class="text-xs sm:text-sm font-extrabold text-blue-950">① 연간 결제 목록</span>
+            <span id="subAnnualCountBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-blue-800 border border-blue-200">0개</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+                <tr>
+                  <th class="px-3 py-2">어플</th>
+                  <th class="px-3 py-2">구매일</th>
+                  <th class="px-3 py-2">만료·갱신 예정일</th>
+                  <th class="px-3 py-2 text-right">연 결제금액</th>
+                  <th class="px-3 py-2 text-right">월 환산 비용</th>
+                  <th class="px-3 py-2 text-center w-14">삭제</th>
+                </tr>
+              </thead>
+              <tbody id="subAnnualTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+              <tfoot class="bg-blue-50/60 font-extrabold text-blue-950 border-t border-blue-200">
+                <tr>
+                  <td colspan="3" class="px-3 py-2.5">연간 결제 합계</td>
+                  <td id="subAnnualSumFoot" class="px-3 py-2.5 text-right">0원</td>
+                  <td id="subAnnualMonthlyFoot" class="px-3 py-2.5 text-right">0원/월</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <div class="border border-emerald-200 rounded-2xl overflow-hidden">
+          <div class="bg-emerald-50 px-4 py-2.5 flex items-center justify-between border-b border-emerald-200">
+            <span class="text-xs sm:text-sm font-extrabold text-emerald-950">② 월간 결제 목록</span>
+            <span id="subMonthlyCountBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-emerald-800 border border-emerald-200">0개</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+                <tr>
+                  <th class="px-3 py-2">어플</th>
+                  <th class="px-3 py-2">구매일</th>
+                  <th class="px-3 py-2">매월 결제일</th>
+                  <th class="px-3 py-2 text-right">월 결제금액</th>
+                  <th class="px-3 py-2 text-right">연간 환산</th>
+                  <th class="px-3 py-2 text-center w-14">삭제</th>
+                </tr>
+              </thead>
+              <tbody id="subMonthlyTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+              <tfoot class="bg-emerald-50/60 font-extrabold text-emerald-950 border-t border-emerald-200">
+                <tr>
+                  <td colspan="3" class="px-3 py-2.5">월간 결제 합계</td>
+                  <td id="subMonthlySumFoot" class="px-3 py-2.5 text-right">0원/월</td>
+                  <td id="subMonthlyAnnualFoot" class="px-3 py-2.5 text-right">0원/년</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- 5. 달력 펼침 일정 등록 -->
@@ -462,7 +459,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div>
           <h2 class="text-sm sm:text-base font-extrabold text-slate-900">🗓️ 달력 & 날짜별 카테고리 일정 등록</h2>
-          <p class="text-xs text-slate-500">날짜를 선택해 오늘 또는 미래 날짜에 카테고리/할 일을 추가하세요. 체크하면 V 표시와 취소선이 그어지며, 미완료 항목만 다음날로 이월됩니다.</p>
+          <p class="text-xs text-slate-500">날짜를 선택해 오늘 또는 미래 날짜에 카테고리/할 일을 추가하세요. 체크하면 취소선이 그어지며, 미완료 항목만 다음날로 이월됩니다.</p>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" onclick="jumpToTodayInCalendar()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200">오늘 날짜로 이동</button>
@@ -485,7 +482,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
             <div>
               <span class="text-xs font-extrabold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-md">선택 날짜</span>
-              <strong id="selectedCalDateLabel" class="text-sm font-extrabold text-slate-900 ml-1.5">2026-12-18</strong>
+              <strong id="selectedCalDateLabel" class="text-sm font-extrabold text-slate-900 ml-1.5">2026-12-19</strong>
               <span id="selectedCalTodayBadge" class="hidden ml-1.5 text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">오늘</span>
             </div>
             <button type="button" onclick="toggleCalendarDrawer()" class="text-xs font-bold text-slate-600 hover:text-slate-900 underline">등록창 접기/펼치기</button>
@@ -594,7 +591,7 @@
         <button type="button" onclick="closeSyncModal()" class="text-slate-400 font-bold">✕</button>
       </div>
       <p class="text-xs text-slate-600 leading-relaxed">
-        일정·카테고리·체크 상태·자료 모아놓기·즐겨찾기가 구글 시트에 저장됩니다. (보안을 위해 <strong>API 키는 시트에 저장하지 않고</strong> 각 기기 브라우저에만 보관합니다.)
+        일정·카테고리·체크 상태·자료 모아놓기·즐겨찾기·<strong>사용 어플 결제 내역</strong>이 변경 후 자동으로 구글 시트에 저장됩니다. (보안을 위해 <strong>API 키는 각 기기 브라우저에만</strong> 보관합니다.)
       </p>
       <div class="space-y-1">
         <label class="block text-xs font-extrabold text-slate-800">Apps Script 웹 앱 URL</label>
@@ -619,14 +616,14 @@
         <button type="button" onclick="closeApiModal()" class="text-slate-400 font-bold">✕</button>
       </div>
       <p class="text-xs text-slate-600">
-        <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline font-bold">Google AI Studio</a>에서 발급한 무료 키와 유료 키(workshop-paid · Tier 1)를 각각 저장할 수 있습니다.
+        <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline font-bold">Google AI Studio</a>에서 발급한 무료 키와 유료 키를 각각 저장할 수 있습니다.
       </p>
       <div class="space-y-1">
         <label class="block text-xs font-extrabold text-emerald-800">🆓 무료 API 키 (기본 사용)</label>
         <input id="modalFreeGeminiKey" type="password" placeholder="무료 프로젝트 AIzaSy... 키 입력" class="w-full rounded-xl border border-emerald-300 px-3.5 py-2 text-sm" />
       </div>
       <div class="space-y-1">
-        <label class="block text-xs font-extrabold text-orange-800">💳 유료 API 키 (workshop-paid · Tier 1)</label>
+        <label class="block text-xs font-extrabold text-orange-800">💳 유료 API 키 (Tier 1)</label>
         <input id="modalPaidGeminiKey" type="password" placeholder="유료 프로젝트 AIzaSy... 키 입력" class="w-full rounded-xl border border-orange-300 px-3.5 py-2 text-sm" />
       </div>
       <div class="flex justify-end gap-2 pt-1">
@@ -638,6 +635,7 @@
 
   <script>
     const DEFAULT_SYNC_URL = "https://script.google.com/macros/s/AKfycbwpSvwFYtEHqHQ-HCLZpgOvsQRa8f-yBqLxypKMx0vxnMfAOqrrPTQw1LuQiPELvMUy/exec";
+    let autoSyncTimer = null;
 
     function getSyncUrl() {
       const saved = (localStorage.getItem("cp_sheet_sync_url") || "").trim();
@@ -651,6 +649,29 @@
         ? "text-[11px] font-bold text-rose-600 truncate max-w-[180px] sm:max-w-none"
         : "text-[11px] font-bold text-emerald-700 truncate max-w-[180px] sm:max-w-none";
     }
+    function scheduleAutoSaveToSheet() {
+      if (!getSyncUrl()) return;
+      clearTimeout(autoSyncTimer);
+      setSyncStatusText("☁️ 자동 저장 대기 중...");
+      autoSyncTimer = setTimeout(() => { pushDataToSheet(false); }, 2000);
+    }
+    function flushAutoSaveOnExit() {
+      if (!getSyncUrl()) return;
+      clearTimeout(autoSyncTimer);
+      try {
+        const body = JSON.stringify({ payload: JSON.stringify(buildSyncSnapshot()) });
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon(getSyncUrl(), new Blob([body], { type: "text/plain;charset=utf-8" }));
+        } else {
+          pushDataToSheet(false);
+        }
+      } catch (_) {}
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") flushAutoSaveOnExit();
+    });
+    window.addEventListener("pagehide", flushAutoSaveOnExit);
+
     function openSyncModal() { document.getElementById("modalSyncUrl").value = getSyncUrl(); document.getElementById("syncModal").classList.replace("hidden", "flex"); }
     function closeSyncModal() { document.getElementById("syncModal").classList.replace("flex", "hidden"); }
     function saveSyncUrlOnly() {
@@ -665,6 +686,104 @@
       document.getElementById("modalSyncUrl").value = DEFAULT_SYNC_URL;
       setSyncStatusText("☁️ 기본 시트 URL 복원됨");
     }
+
+    const DEFAULT_SUBSCRIPTIONS = [
+      { id: "sub_a1", name: "PixVerse 메인폰", cycle: "annual", buyDate: "2026.10.03", renewDate: "2027.10.03", price: 65000 },
+      { id: "sub_a2", name: "Gemini", cycle: "annual", buyDate: "2026.11.08", renewDate: "2027.11.08", price: 50000 },
+      { id: "sub_a3", name: "리틀리", cycle: "annual", buyDate: "2026.11.16", renewDate: "2027.11.16", price: 29400 },
+      { id: "sub_a4", name: "Higgsfield Ultra", cycle: "annual", buyDate: "2026.11.27", renewDate: "2027.11.27", price: 680000 },
+      { id: "sub_a5", name: "Suno Pro", cycle: "annual", buyDate: "2026.11.29", renewDate: "2027.11.29", price: 110880 },
+      { id: "sub_a6", name: "PixVerse 서브폰", cycle: "annual", buyDate: "2026.12.02", renewDate: "2027.12.02", price: 54000 },
+      { id: "sub_m1", name: "ChatGPT Plus", cycle: "monthly", buyDate: "2026.08.23", renewDate: "23일", price: 29000 },
+      { id: "sub_m2", name: "Claude", cycle: "monthly", buyDate: "2026.12.02", renewDate: "2일", price: 30000 }
+    ];
+    function loadSubscriptions() {
+      try {
+        const raw = localStorage.getItem("cp_subscriptions_list");
+        if (!raw) return DEFAULT_SUBSCRIPTIONS.map(x => ({ ...x }));
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : DEFAULT_SUBSCRIPTIONS.map(x => ({ ...x }));
+      } catch (e) {
+        return DEFAULT_SUBSCRIPTIONS.map(x => ({ ...x }));
+      }
+    }
+    function saveSubscriptions(list, triggerAuto = true) {
+      localStorage.setItem("cp_subscriptions_list", JSON.stringify(list));
+      if (triggerAuto) scheduleAutoSaveToSheet();
+    }
+    function addSubscriptionItem() {
+      const name = (document.getElementById("subNameInput")?.value || "").trim();
+      const cycle = document.getElementById("subCycleInput")?.value || "annual";
+      const buyDate = (document.getElementById("subBuyDateInput")?.value || "").trim() || "-";
+      const renewDate = (document.getElementById("subRenewInput")?.value || "").trim() || "-";
+      const price = Number(document.getElementById("subPriceInput")?.value || 0);
+      if (!name) return alert("어플 이름을 입력하세요.");
+      if (!price || price <= 0) return alert("결제 금액(원)을 올바르게 입력하세요.");
+      const list = loadSubscriptions();
+      list.push({ id: "sub_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), name, cycle, buyDate, renewDate, price });
+      saveSubscriptions(list, true);
+      document.getElementById("subNameInput").value = "";
+      document.getElementById("subBuyDateInput").value = "";
+      document.getElementById("subRenewInput").value = "";
+      document.getElementById("subPriceInput").value = "";
+      renderSubscriptions();
+    }
+    function deleteSubscriptionItem(id) {
+      const list = loadSubscriptions().filter(item => item.id !== id);
+      saveSubscriptions(list, true);
+      renderSubscriptions();
+    }
+    function resetSubscriptionsToDefault() {
+      if (!confirm("어플 결제 목록을 처음 기본 내역으로 되돌릴까요?")) return;
+      saveSubscriptions(DEFAULT_SUBSCRIPTIONS.map(x => ({ ...x })), true);
+      renderSubscriptions();
+    }
+    function formatWon(n) { return `${Math.round(Number(n) || 0).toLocaleString("ko-KR")}원`; }
+    function renderSubscriptions() {
+      const list = loadSubscriptions();
+      const annuals = list.filter(x => x.cycle === "annual");
+      const monthlies = list.filter(x => x.cycle === "monthly");
+      const annualTotal = annuals.reduce((s, x) => s + (Number(x.price) || 0), 0);
+      const annualToMonthly = Math.round(annualTotal / 12);
+      const monthlyTotal = monthlies.reduce((s, x) => s + (Number(x.price) || 0), 0);
+      const monthlyAnnualized = monthlyTotal * 12;
+
+      document.getElementById("subActualMonthly").textContent = formatWon(monthlyTotal);
+      document.getElementById("subAnnualToMonthly").textContent = formatWon(annualToMonthly);
+      document.getElementById("subAnnualRawHint").textContent = `연 선결제 총 ${formatWon(annualTotal)} ÷ 12`;
+      document.getElementById("subTotalMonthlyAvg").textContent = formatWon(monthlyTotal + annualToMonthly);
+      document.getElementById("subTotalYearlyAll").textContent = formatWon(annualTotal + monthlyAnnualized);
+
+      document.getElementById("subAnnualCountBadge").textContent = `${annuals.length}개`;
+      document.getElementById("subMonthlyCountBadge").textContent = `${monthlies.length}개`;
+      document.getElementById("subAnnualSumFoot").textContent = formatWon(annualTotal);
+      document.getElementById("subAnnualMonthlyFoot").textContent = `${formatWon(annualToMonthly)}/월`;
+      document.getElementById("subMonthlySumFoot").textContent = `${formatWon(monthlyTotal)}/월`;
+      document.getElementById("subMonthlyAnnualFoot").textContent = `${formatWon(monthlyAnnualized)}/년`;
+
+      const aBody = document.getElementById("subAnnualTableBody");
+      aBody.innerHTML = annuals.length ? annuals.map(x => `
+        <tr class="hover:bg-blue-50/40">
+          <td class="px-3 py-2 font-extrabold text-slate-900">${escapeHtml(x.name)}</td>
+          <td class="px-3 py-2 text-slate-600">${escapeHtml(x.buyDate)}</td>
+          <td class="px-3 py-2 text-slate-600">${escapeHtml(x.renewDate)}</td>
+          <td class="px-3 py-2 text-right font-bold text-slate-900">${formatWon(x.price)}</td>
+          <td class="px-3 py-2 text-right font-bold text-blue-700">${formatWon(x.price / 12)}/월</td>
+          <td class="px-3 py-2 text-center"><button type="button" onclick="deleteSubscriptionItem('${x.id}')" class="text-xs font-bold text-slate-400 hover:text-rose-600">✕</button></td>
+        </tr>`).join("") : `<tr><td colspan="6" class="px-3 py-4 text-center text-slate-400">등록된 연간 결제 어플이 없습니다.</td></tr>`;
+
+      const mBody = document.getElementById("subMonthlyTableBody");
+      mBody.innerHTML = monthlies.length ? monthlies.map(x => `
+        <tr class="hover:bg-emerald-50/40">
+          <td class="px-3 py-2 font-extrabold text-slate-900">${escapeHtml(x.name)}</td>
+          <td class="px-3 py-2 text-slate-600">${escapeHtml(x.buyDate)}</td>
+          <td class="px-3 py-2 text-slate-600">${escapeHtml(x.renewDate)}</td>
+          <td class="px-3 py-2 text-right font-bold text-emerald-700">${formatWon(x.price)}</td>
+          <td class="px-3 py-2 text-right font-bold text-slate-700">${formatWon(x.price * 12)}/년</td>
+          <td class="px-3 py-2 text-center"><button type="button" onclick="deleteSubscriptionItem('${x.id}')" class="text-xs font-bold text-slate-400 hover:text-rose-600">✕</button></td>
+        </tr>`).join("") : `<tr><td colspan="6" class="px-3 py-4 text-center text-slate-400">등록된 월간 결제 어플이 없습니다.</td></tr>`;
+    }
+
     function buildSyncSnapshot() {
       return {
         updatedAt: new Date().toISOString(),
@@ -673,13 +792,14 @@
         archiveNotes: localStorage.getItem("cp_materials_archive") || "",
         newsBookmarks: JSON.parse(localStorage.getItem("cp_news_bookmarks") || "[]"),
         commonsBookmarks: JSON.parse(localStorage.getItem("cp_commons_bookmarks") || "[]"),
-        readNewsIds: JSON.parse(localStorage.getItem("cp_read_news_ids") || "[]")
+        readNewsIds: JSON.parse(localStorage.getItem("cp_read_news_ids") || "[]"),
+        subscriptions: loadSubscriptions()
       };
     }
     function applySyncSnapshot(snap) {
       if (!snap || typeof snap !== "object") return false;
-      if (Array.isArray(snap.scheduleCategories) && snap.scheduleCategories.length > 0) saveScheduleCategories(snap.scheduleCategories);
-      if (snap.scheduleTasksByDate && typeof snap.scheduleTasksByDate === "object") saveAllScheduleTasks(snap.scheduleTasksByDate);
+      if (Array.isArray(snap.scheduleCategories) && snap.scheduleCategories.length > 0) saveScheduleCategories(snap.scheduleCategories, false);
+      if (snap.scheduleTasksByDate && typeof snap.scheduleTasksByDate === "object") saveAllScheduleTasks(snap.scheduleTasksByDate, false);
       if (typeof snap.archiveNotes === "string") {
         localStorage.setItem("cp_materials_archive", snap.archiveNotes);
         const archBox = document.getElementById("archiveNotesBox");
@@ -689,6 +809,7 @@
       if (Array.isArray(snap.newsBookmarks)) localStorage.setItem("cp_news_bookmarks", JSON.stringify(snap.newsBookmarks));
       if (Array.isArray(snap.commonsBookmarks)) localStorage.setItem("cp_commons_bookmarks", JSON.stringify(snap.commonsBookmarks));
       if (Array.isArray(snap.readNewsIds)) localStorage.setItem("cp_read_news_ids", JSON.stringify(snap.readNewsIds));
+      if (Array.isArray(snap.subscriptions)) { saveSubscriptions(snap.subscriptions, false); renderSubscriptions(); }
       syncCategorySelects(); renderAllSchedules(); renderBookmarkedNews(); renderBookmarkedCommons();
       return true;
     }
@@ -706,7 +827,7 @@
         });
         const stamp = formatKoreanShortDateTime();
         localStorage.setItem("cp_last_sheet_sync", stamp);
-        setSyncStatusText(`☁️ 시트 저장 완료 (${stamp})`);
+        setSyncStatusText(`☁️ 자동 저장 완료 (${stamp})`);
         if (showAlert) { closeSyncModal(); alert("구글 시트에 저장 요청을 보냈습니다!"); }
       } catch (e) {
         setSyncStatusText("☁️ 시트 저장 오류", true);
@@ -724,7 +845,7 @@
         if (!data || !data.ok) throw new Error("시트 응답 오류");
         if (!data.payload) {
           const lastSync = localStorage.getItem("cp_last_sheet_sync");
-          setSyncStatusText(lastSync ? `☁️ 시트 연결됨 (${lastSync})` : "☁️ 시트 연결됨 (저장 데이터 없음)");
+          setSyncStatusText(lastSync ? `☁️ 자동 저장 켜짐 (${lastSync})` : "☁️ 자동 저장 켜짐 (새 데이터 대기)");
           if (showAlert) alert("구글 시트에 아직 저장된 백업 데이터가 없습니다.");
           return;
         }
@@ -748,8 +869,17 @@
 
     const QUICK_LINKS = [
       [{ name: "카카오톡", icon: "💬", url: "https://accounts.kakao.com/" }, { name: "네이버", icon: "🟢", url: "https://www.naver.com/" }, { name: "유튜브", icon: "▶️", url: "https://www.youtube.com/" }, { name: "틱톡", icon: "🎵", url: "https://www.tiktok.com/" }, { name: "네이버지도", icon: "🗺️", url: "https://map.naver.com/" }, { name: "일정보기", icon: "📅", url: "https://calendar.google.com/" }],
-      [{ name: "힉스필드", icon: "🎞️", url: "https://higgsfield.ai/" }, { name: "Suno AI", icon: "🎧", url: "https://suno.com/" }, { name: "파트너스", icon: "🛒", url: "https://partners.coupang.com/" }, { name: "인스타", icon: "📸", url: "https://www.instagram.com/" }, { name: "드라이브", icon: "☁️", url: "https://drive.google.com/" }, { name: "캡컷", icon: "✂️", url: "https://www.capcut.com/" }]
+      [{ name: "힉스필드", icon: "🎞️", url: "https://higgsfield.ai/" }, { name: "Suno AI", icon: "🎧", url: "https://suno.com/" }, { name: "파트너스", icon: "🛒", url: "https://partners.coupang.com/" }, { name: "인스타", icon: "📸", url: "https://www.instagram.com/" }, { name: "드라이브", icon: "☁️", url: "https://drive.google.com/" }, { name: "캡컷", icon: "✂️", url: "https://www.capcut.com/" }],
+      [
+        { name: "넥스트엑스", icon: "🟢", url: "https://blog.naver.com/nextx500" },
+        { name: "넥스트픽", icon: "🟢", url: "https://blog.naver.com/nextx5000" },
+        { name: "84sanga", icon: "🟢", url: "https://blog.naver.com/84sanga" },
+        { name: "넥스트 이슈", icon: "🟠", url: "https://nextx500.blogspot.com" },
+        { name: "넥스트 라이프", icon: "📝", url: "https://nextxlife.tistory.com" },
+        { name: "넥스트 테크", icon: "📝", url: "https://nextxtech.tistory.com" }
+      ]
     ];
+
     const DAILY_COUPANG_PICKS = [
       { title: "겨울 방한·출퇴근 핫팩 대용량 묶음", tag: "시즌 고전환", memo: "지속시간·개당 단가 비교 강조", url: "" },
       { title: "주방·욕실 수납 정리템 베스트", tag: "생활 필수", memo: "전후 비교 배치 시 클릭률 상승", url: "" },
@@ -818,11 +948,17 @@
       saved.forEach(c => { const name = String(c || "").trim(); if (name && !cleaned.includes(name)) cleaned.push(name); });
       return cleaned.length > 0 ? cleaned : [...DEFAULT_SCHEDULE_CATEGORIES];
     }
-    function saveScheduleCategories(cats) { localStorage.setItem("cp_schedule_cats", JSON.stringify(cats)); }
+    function saveScheduleCategories(cats, triggerAuto = true) {
+      localStorage.setItem("cp_schedule_cats", JSON.stringify(cats));
+      if (triggerAuto) scheduleAutoSaveToSheet();
+    }
     function loadAllScheduleTasks() {
       try { const p = JSON.parse(localStorage.getItem("cp_schedule_tasks_by_date") || "{}"); return p && typeof p === "object" ? p : {}; } catch (e) { return {}; }
     }
-    function saveAllScheduleTasks(map) { localStorage.setItem("cp_schedule_tasks_by_date", JSON.stringify(map)); }
+    function saveAllScheduleTasks(map, triggerAuto = true) {
+      localStorage.setItem("cp_schedule_tasks_by_date", JSON.stringify(map));
+      if (triggerAuto) scheduleAutoSaveToSheet();
+    }
     function rolloverUnfinishedPastTasks() {
       const todayStr = getTodayDateStr(), map = loadAllScheduleTasks(), cats = loadScheduleCategories(), fallbackCat = cats[0] || "할일";
       let changed = false;
@@ -840,7 +976,7 @@
           changed = true;
         }
       });
-      if (changed) saveAllScheduleTasks(map);
+      if (changed) saveAllScheduleTasks(map, false);
     }
     function syncCategorySelects(preferSelect = "") {
       const cats = loadScheduleCategories(), optsHtml = cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
@@ -853,7 +989,7 @@
       const inp = document.getElementById(inputId), name = (inp?.value || "").trim();
       if (!name) { alert("추가할 큰 카테고리 이름을 입력하세요."); inp?.focus(); return; }
       const cats = loadScheduleCategories();
-      if (!cats.includes(name)) { cats.push(name); saveScheduleCategories(cats); } else alert(`'${name}' 카테고리가 이미 있습니다.`);
+      if (!cats.includes(name)) { cats.push(name); saveScheduleCategories(cats, true); } else alert(`'${name}' 카테고리가 이미 있습니다.`);
       if (inp) inp.value = "";
       syncCategorySelects(name); renderAllSchedules();
     }
@@ -866,17 +1002,17 @@
       const cats = loadScheduleCategories();
       if (cats.includes(nextName)) return alert("이미 같은 이름의 카테고리가 있습니다.");
       const updatedCats = cats.map(c => (c === oldName ? nextName : c));
-      saveScheduleCategories(updatedCats);
+      saveScheduleCategories(updatedCats, false);
       const map = loadAllScheduleTasks();
       Object.keys(map).forEach(d => { if (Array.isArray(map[d])) map[d].forEach(t => { if ((t.cat || updatedCats[0]) === oldName) t.cat = nextName; }); });
-      saveAllScheduleTasks(map); syncCategorySelects(nextName); renderAllSchedules();
+      saveAllScheduleTasks(map, true); syncCategorySelects(nextName); renderAllSchedules();
     }
     function deleteScheduleCategory(catName) {
       const cats = loadScheduleCategories();
       if (cats.length <= 1) return alert("카테고리는 최소 1개 이상 남겨두어야 합니다.");
       if (!confirm(`'${catName}' 회색 칸을 삭제할까요?`)) return;
       const nextCats = cats.filter(c => c !== catName);
-      saveScheduleCategories(nextCats); syncCategorySelects(nextCats[0] || ""); renderAllSchedules();
+      saveScheduleCategories(nextCats, true); syncCategorySelects(nextCats[0] || ""); renderAllSchedules();
     }
     function addScheduleTask(source) {
       rolloverUnfinishedPastTasks();
@@ -894,21 +1030,21 @@
       const map = loadAllScheduleTasks();
       if (!Array.isArray(map[targetDate])) map[targetDate] = [];
       map[targetDate].push({ id: "tsk_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7), cat, title, done: false });
-      saveAllScheduleTasks(map); renderAllSchedules();
+      saveAllScheduleTasks(map, true); renderAllSchedules();
     }
     function toggleScheduleTaskDone(dateStr, taskId) {
       const map = loadAllScheduleTasks(), list = map[dateStr];
       if (!Array.isArray(list)) return;
       const target = list.find(t => t.id === taskId);
       if (!target) return;
-      target.done = !target.done; saveAllScheduleTasks(map); renderAllSchedules();
+      target.done = !target.done; saveAllScheduleTasks(map, true); renderAllSchedules();
     }
     function deleteScheduleTask(dateStr, taskId) {
       const map = loadAllScheduleTasks();
       if (!Array.isArray(map[dateStr])) return;
       map[dateStr] = map[dateStr].filter(t => t.id !== taskId);
       if (map[dateStr].length === 0) delete map[dateStr];
-      saveAllScheduleTasks(map); renderAllSchedules();
+      saveAllScheduleTasks(map, true); renderAllSchedules();
     }
     function toggleTodaySchedulePanel(forceOpen = null) {
       rolloverUnfinishedPastTasks();
@@ -989,6 +1125,7 @@
       document.querySelectorAll(".tool-card").forEach(b => { b.classList.remove("active", "border-2", "border-blue-500", "bg-white"); b.classList.add("border", "border-slate-200", "bg-slate-50/70"); });
       const ab = document.getElementById("btn-" + id);
       if (ab) { ab.classList.remove("border", "border-slate-200", "bg-slate-50/70"); ab.classList.add("active", "border-2", "border-blue-500", "bg-white"); }
+      if (id === "sub_manager") renderSubscriptions();
     }
     function setDramaKeyMode(mode) {
       dramaKeyMode = mode === "paid" ? "paid" : "free";
@@ -1119,7 +1256,7 @@
     function selectNewsCategory(c) { activeNewsCat = c; newsPage = 1; renderNewsCategories(); renderNewsList(); }
     function getFilteredNews() { return activeNewsCat === "전체" ? allNewsItems : allNewsItems.filter(i => i.cat === activeNewsCat); }
     function getReadNewsSet() { return new Set(JSON.parse(localStorage.getItem("cp_read_news_ids") || "[]")); }
-    function markSingleNewsRead(id) { const s = getReadNewsSet(); s.add(String(id)); localStorage.setItem("cp_read_news_ids", JSON.stringify([...s].slice(-250))); renderNewsList(); }
+    function markSingleNewsRead(id) { const s = getReadNewsSet(); s.add(String(id)); localStorage.setItem("cp_read_news_ids", JSON.stringify([...s].slice(-250))); renderNewsList(); scheduleAutoSaveToSheet(); }
     function changeNewsPage(d) { newsPage = Math.min(Math.max(1, Math.ceil(getFilteredNews().length / NEWS_PER_PAGE)), Math.max(1, newsPage + d)); renderNewsList(); }
     function getBookmarkedNews() { return JSON.parse(localStorage.getItem("cp_news_bookmarks") || "[]"); }
     function renderBookmarkedNews() {
@@ -1132,9 +1269,9 @@
       const item = allNewsItems.find(x => x.id === id); if (!item) return;
       const l = getBookmarkedNews(), idx = l.findIndex(x => x.title === item.title);
       if (idx >= 0) l.splice(idx, 1); else l.unshift({ cat: item.cat, title: item.title, link: item.link, pubAt: item.pubAt || formatKoreanShortDateTime() });
-      localStorage.setItem("cp_news_bookmarks", JSON.stringify(l.slice(0, 80))); renderBookmarkedNews();
+      localStorage.setItem("cp_news_bookmarks", JSON.stringify(l.slice(0, 80))); renderBookmarkedNews(); scheduleAutoSaveToSheet();
     }
-    function removeNewsBookmark(i) { const l = getBookmarkedNews(); l.splice(i, 1); localStorage.setItem("cp_news_bookmarks", JSON.stringify(l)); renderBookmarkedNews(); }
+    function removeNewsBookmark(i) { const l = getBookmarkedNews(); l.splice(i, 1); localStorage.setItem("cp_news_bookmarks", JSON.stringify(l)); renderBookmarkedNews(); scheduleAutoSaveToSheet(); }
     function renderNewsList() {
       const box = document.getElementById("newsListContainer"), read = getReadNewsSet(), bm = getBookmarkedNews(), f = getFilteredNews(), tp = Math.max(1, Math.ceil(f.length / NEWS_PER_PAGE));
       if (newsPage > tp) newsPage = tp;
@@ -1172,9 +1309,9 @@
       const item = COMMONS_ITEMS.find(x => x.id === id); if (!item) return;
       const l = getBookmarkedCommons(), idx = l.findIndex(x => x.title === item.title);
       if (idx >= 0) l.splice(idx, 1); else l.unshift({ cat: item.cat, title: item.title, body: item.body, createdAt: item.createdAt || formatKoreanShortDateTime() });
-      localStorage.setItem("cp_commons_bookmarks", JSON.stringify(l.slice(0, 80))); renderBookmarkedCommons();
+      localStorage.setItem("cp_commons_bookmarks", JSON.stringify(l.slice(0, 80))); renderBookmarkedCommons(); scheduleAutoSaveToSheet();
     }
-    function removeCommonsBookmark(i) { const l = getBookmarkedCommons(); l.splice(i, 1); localStorage.setItem("cp_commons_bookmarks", JSON.stringify(l)); renderBookmarkedCommons(); }
+    function removeCommonsBookmark(i) { const l = getBookmarkedCommons(); l.splice(i, 1); localStorage.setItem("cp_commons_bookmarks", JSON.stringify(l)); renderBookmarkedCommons(); scheduleAutoSaveToSheet(); }
     function changeCommonsPage(d) { commonsPage = Math.min(Math.max(1, Math.ceil(getFilteredCommons().length / COMMONS_PER_PAGE)), Math.max(1, commonsPage + d)); renderCommonsList(); }
     function renderCommonsList() {
       const f = getFilteredCommons(), tp = Math.max(1, Math.ceil(f.length / COMMONS_PER_PAGE)); if (commonsPage > tp) commonsPage = tp;
@@ -1318,7 +1455,7 @@
     }
     function saveModelPreference() { localStorage.setItem("cp_gemini_model", document.getElementById("geminiModelSelect").value); }
     function updateArchiveCountBadge() { document.getElementById("archiveCountBadge").textContent = `${Math.min(250, document.getElementById("archiveNotesBox").value.split("\n").filter(Boolean).length)} / 250개`; }
-    function saveArchiveFromTextarea() { updateArchiveCountBadge(); localStorage.setItem("cp_materials_archive", document.getElementById("archiveNotesBox").value); }
+    function saveArchiveFromTextarea() { updateArchiveCountBadge(); localStorage.setItem("cp_materials_archive", document.getElementById("archiveNotesBox").value); scheduleAutoSaveToSheet(); }
     function appendArchiveItem() { const t = document.getElementById("archiveTitleInput").value.trim(), l = document.getElementById("archiveLinkInput").value.trim(); if (!t && !l) return; const b = document.getElementById("archiveNotesBox"); b.value = `★ [${new Date().toLocaleDateString("ko-KR")}] ${t ? t + " - " : ""}${l}\n` + b.value; saveArchiveFromTextarea(); document.getElementById("archiveTitleInput").value = ""; document.getElementById("archiveLinkInput").value = ""; }
 
     window.addEventListener("DOMContentLoaded", () => {
@@ -1329,7 +1466,7 @@
       }
       renderQuickLinks(); refreshDailyCoupangPicks(false); fetchLiveRatesAndWeather(); refreshApiStatus(); updateUsageDisplay();
       initDramaSelectors(); calculateFromTimeInputs(); renderNewsCategories(); renderBookmarkedNews(); fetchLiveNews(); renderCommonsCategories(); renderBookmarkedCommons(); renderCommonsList();
-      syncCategorySelects(); renderAllSchedules();
+      syncCategorySelects(); renderAllSchedules(); renderSubscriptions();
       setInterval(updateAllWorldClocks, 1000);
       setInterval(renderAllSchedules, 60000);
       const prev = localStorage.getItem("cp_last_visit_at"), now = new Date().toLocaleString("ko-KR");
