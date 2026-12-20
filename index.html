@@ -40,12 +40,7 @@
         <span id="weatherBrief" class="hidden sm:inline-block text-[11px] font-bold px-2 py-0.5 rounded bg-sky-50 text-sky-700">서울 --°C</span>
         <span id="quickRateBadge" class="hidden md:inline-block text-[11px] font-bold px-2 py-0.5 rounded bg-amber-50 text-amber-800">USD --원</span>
       </div>
-      <div class="flex flex-wrap items-center gap-1.5">
-        <!-- ChatGPT · Gemini · Claude 사용량 직행 버튼 3개 -->
-        <a href="https://platform.openai.com/usage" target="_blank" rel="noopener noreferrer" class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white">ChatGPT 사용량 ↗</a>
-        <a href="https://aistudio.google.com/plan_information" target="_blank" rel="noopener noreferrer" class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white">Gemini 사용량 ↗</a>
-        <a href="https://console.anthropic.com/settings/billing" target="_blank" rel="noopener noreferrer" class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white">Claude 사용량 ↗</a>
-
+      <div class="flex flex-wrap items-center justify-end gap-1.5">
         <span id="syncStatusBarText" class="text-[11px] font-bold text-emerald-700 truncate max-w-[180px] sm:max-w-none">☁️ 자동 저장 대기</span>
         <button type="button" onclick="toggleTodaySchedulePanel()" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white">
           📅 오늘일정 <span id="headerTodayCountBadge" class="ml-0.5 px-1.5 py-0.2 rounded-full bg-white/25">0</span>
@@ -80,11 +75,11 @@
       <div id="todayCategoryBoard" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
     </section>
 
-    <!-- 1. 바로가기 링크 (3행: 기본앱 / AI·커머스 / 블로그 6개) -->
+    <!-- 1. 바로가기 링크 (기본앱 / AI·커머스 / 블로그 6개 / 인스타 3 + 스레드 3) -->
     <section class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm space-y-2">
       <div class="flex items-center justify-between">
-        <h2 class="text-xs sm:text-sm font-extrabold text-slate-800">🔗 바로가기 & 내 블로그 6개</h2>
-        <span class="text-[11px] text-slate-500">새 탭 열기</span>
+        <h2 class="text-xs sm:text-sm font-extrabold text-slate-800">🔗 바로가기 · 블로그 6개 · 인스타/스레드</h2>
+        <span class="text-[11px] text-slate-500 text-right">새 탭 열기</span>
       </div>
       <div id="quickLinksContainer" class="space-y-1.5"></div>
     </section>
@@ -111,152 +106,51 @@
       </div>
     </section>
 
-    <!-- 3. 도구 선택 카드 그리드 (요청한 9개 순서·이름 적용) -->
+    <!-- 3. 도구 선택 카드 그리드 -->
     <section class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm">
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
-        <button id="btn-yt_link" type="button" onclick="selectTool('yt_link')" class="tool-card active border-2 border-blue-500 bg-white rounded-xl p-2.5 text-left transition">
-          <div class="text-xs font-extrabold">📺 유튜브링크분석</div>
-          <div class="text-[10px] text-slate-500">영상 링크 1개 해부</div>
-        </button>
-        <button id="btn-yt_analyzer" type="button" onclick="selectTool('yt_analyzer')" class="tool-card border border-slate-200 bg-slate-50/70 rounded-xl p-2.5 text-left transition">
-          <div class="text-xs font-extrabold">🔎 유튜브·틱톡·인스타 키워드 검색</div>
-          <div class="text-[10px] text-slate-500">계정 검수 · 영상 발굴</div>
-        </button>
-        <button id="btn-coupang_5ch" type="button" onclick="selectTool('coupang_5ch')" class="tool-card border border-slate-200 bg-slate-50/70 rounded-xl p-2.5 text-left transition">
-          <div class="text-xs font-extrabold">🛒 쿠팡상품추출</div>
-          <div class="text-[10px] text-slate-500">링크 → 5채널 광고 원고</div>
-        </button>
-        <button id="btn-coupang_check" type="button" onclick="selectTool('coupang_check')" class="tool-card border border-slate-200 bg-slate-50/70 rounded-xl p-2.5 text-left transition">
-          <div class="text-xs font-extrabold">🛍️ 쿠팡 검수</div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+        <button id="btn-coupang_check" type="button" onclick="selectTool('coupang_check')" class="tool-card active border-2 border-blue-500 bg-white rounded-xl p-2.5 text-right transition">
+          <div class="text-xs font-extrabold">🛒 쿠팡 검수</div>
           <div class="text-[10px] text-slate-500">링크·카피 분석</div>
         </button>
-        <button id="btn-drama_studio" type="button" onclick="selectTool('drama_studio')" class="tool-card border border-slate-200 bg-slate-50/70 rounded-xl p-2.5 text-left transition">
+        <button id="btn-coupang_5ch" type="button" onclick="selectTool('coupang_5ch')" class="tool-card border border-slate-200 bg-slate-50/70 rounded-xl p-2.5 text-right transition">
+          <div class="text-xs font-extrabold">📣 멀티채널</div>
+          <div class="text-[10px] text-slate-500">블로그·인스타·쇼츠</div>
+        </button>
+        <button id="btn-drama_studio" type="button" onclick="selectTool('drama_studio')" class="tool-card border border-slate-200 bg-slate-50/70 rounded-xl p-2.5 text-right transition">
           <div class="text-xs font-extrabold">🎬 숏폼 드라마</div>
           <div class="text-[10px] text-slate-500">시놉시스·회차 콘티</div>
         </button>
-        <button id="btn-suno_maker" type="button" onclick="selectTool('suno_maker')" class="tool-card border border-slate-200 bg-slate-50/70 rounded-xl p-2.5 text-left transition">
+        <button id="btn-yt_analyzer" type="button" onclick="selectTool('yt_analyzer')" class="tool-card border border-slate-200 bg-slate-50/70 rounded-xl p-2.5 text-right transition">
+          <div class="text-xs font-extrabold">📺 유튜브 분석</div>
+          <div class="text-[10px] text-slate-500">채널·벤치마킹</div>
+        </button>
+        <button id="btn-suno_maker" type="button" onclick="selectTool('suno_maker')" class="tool-card border border-slate-200 bg-slate-50/70 rounded-xl p-2.5 text-right transition">
           <div class="text-xs font-extrabold">🎵 Suno 작사</div>
           <div class="text-[10px] text-slate-500">태그·가사 생성</div>
         </button>
-        <button id="btn-script_calc" type="button" onclick="selectTool('script_calc')" class="tool-card border border-slate-200 bg-slate-50/70 rounded-xl p-2.5 text-left transition">
+        <button id="btn-script_calc" type="button" onclick="selectTool('script_calc')" class="tool-card border border-slate-200 bg-slate-50/70 rounded-xl p-2.5 text-right transition">
           <div class="text-xs font-extrabold">⏱️ 대본·크레딧</div>
           <div class="text-[10px] text-slate-500">글자수·컷 계산</div>
         </button>
-        <button id="btn-sub_manager" type="button" onclick="selectTool('sub_manager')" class="tool-card border border-slate-200 bg-slate-50/70 rounded-xl p-2.5 text-left transition">
+        <button id="btn-exchange_calc" type="button" onclick="selectTool('exchange_calc')" class="tool-card border border-slate-200 bg-slate-50/70 rounded-xl p-2.5 text-right transition">
+          <div class="text-xs font-extrabold">💱 환율·세계시차</div>
+          <div class="text-[10px] text-slate-500">10,000 단위·UTC</div>
+        </button>
+        <button id="btn-sub_manager" type="button" onclick="selectTool('sub_manager')" class="tool-card border border-slate-200 bg-slate-50/70 rounded-xl p-2.5 text-right transition">
           <div class="text-xs font-extrabold">💳 사용 어플 계산기</div>
           <div class="text-[10px] text-slate-500">연·월 구독 환산</div>
-        </button>
-        <button id="btn-exchange_calc" type="button" onclick="selectTool('exchange_calc')" class="tool-card border border-slate-200 bg-slate-50/70 rounded-xl p-2.5 text-left transition">
-          <div class="text-xs font-extrabold">💱 환율·세계시차</div>
-          <div class="text-[10px] text-slate-500">실시간 환율·UTC</div>
         </button>
       </div>
     </section>
 
     <!-- 4. 작업 패널 컨테이너 -->
     <section id="workspaceContainer" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-      <!-- 1. 유튜브링크분석 -->
-      <div id="panel-yt_link" class="tool-panel space-y-4">
+      <!-- 쿠팡 검수 -->
+      <div id="panel-coupang_check" class="tool-panel space-y-4">
         <div class="border-b border-slate-100 pb-2.5">
-          <h3 class="text-base sm:text-lg font-extrabold">📺 유튜브링크분석 (단일 영상 정밀 해부)</h3>
-          <p class="text-xs text-slate-500">유튜브 영상 링크 1개를 넣으면 내용 요약, 판매 제품, 떡상 이유, 벤치마킹 포인트를 정리합니다.</p>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <input id="ytLinkUrl" type="url" placeholder="https://www.youtube.com/watch?v=... 또는 shorts/..." class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
-          <input id="ytLinkApiKey" type="password" placeholder="YouTube Data API v3 키 (선택 · 제목/설명 자동 조회)" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
-        </div>
-        <textarea id="ytLinkNote" rows="3" placeholder="자막·대본 또는 추가로 궁금한 내용을 붙여넣으세요" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm"></textarea>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="analyzeSingleYoutube('free')" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">🆓 영상 분석</button>
-          <button type="button" onclick="analyzeSingleYoutube('paid')" class="px-3.5 py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold">💳 영상 분석</button>
-          <button type="button" onclick="sendSingleToCoupang5Ch()" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold">🛒 쿠팡상품추출로 보내기</button>
-        </div>
-        <textarea id="ytLinkResult" rows="8" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs sm:text-sm"></textarea>
-      </div>
-
-      <!-- 2. 유튜브·틱톡·인스타 키워드 검색 -->
-      <div id="panel-yt_analyzer" class="tool-panel hidden space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-          <div>
-            <h3 class="text-base sm:text-lg font-extrabold">🔎 유튜브·틱톡·인스타 키워드 검색</h3>
-            <p class="text-xs text-slate-500">키워드·조건으로 쿠팡 파트너스 홍보 계정·고조회수 영상을 발굴하고 제품 추출 후 쿠팡상품추출로 넘깁니다.</p>
-          </div>
-          <span id="collectedCount" class="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1 rounded-full">수집 영상: 0개</span>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
-          <div>
-            <label class="text-[11px] font-bold text-slate-600">YouTube Data API v3 키</label>
-            <input id="ytSearchApiKey" type="password" placeholder="AIzaSy..." class="w-full mt-1 rounded-lg border border-slate-300 px-3 py-2 text-xs bg-white" />
-          </div>
-          <div>
-            <label class="text-[11px] font-bold text-slate-600">Apify / 외부 스크래퍼 URL (선택)</label>
-            <input id="apifyWebhookUrl" type="url" placeholder="https://..." class="w-full mt-1 rounded-lg border border-slate-300 px-3 py-2 text-xs bg-white" />
-          </div>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <input id="ytTargetInput" type="text" placeholder="채널명, URL 또는 쿠팡 꿀템 키워드" class="flex-1 min-w-[220px] rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
-          <button type="button" onclick="openYoutubeChannelDirect()" class="px-3 py-2 rounded-xl bg-slate-100 text-xs font-bold">열기 ↗</button>
-          <button type="button" onclick="searchYouTubeChannels()" class="px-3 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold">YT 채널 검수</button>
-          <button type="button" onclick="openExternalSearch('ig')" class="px-3 py-2 rounded-xl bg-pink-600 text-white text-xs font-extrabold">IG 검색 ↗</button>
-          <button type="button" onclick="openExternalSearch('tt')" class="px-3 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold">TT 검색 ↗</button>
-          <button type="button" onclick="runYoutubeAnalysis('free')" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">🆓 분석</button>
-          <button type="button" onclick="runYoutubeAnalysis('paid')" class="px-3 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">💳 분석</button>
-        </div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          <div><label class="text-[11px] font-bold text-slate-600">구독/팔로워 (이상)</label><input id="minSubs" type="number" value="1000" class="w-full mt-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs" /></div>
-          <div><label class="text-[11px] font-bold text-slate-600">영상/게시물 (이상)</label><input id="minVideos" type="number" value="10" class="w-full mt-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs" /></div>
-          <div><label class="text-[11px] font-bold text-slate-600">조회수 (이상 · OR)</label><input id="minViews" type="number" value="1000" class="w-full mt-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs" /></div>
-          <div><label class="text-[11px] font-bold text-slate-600">좋아요 (이상 · OR)</label><input id="minLikes" type="number" value="100" class="w-full mt-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs" /></div>
-        </div>
-        <div id="channelList" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
-        <button type="button" onclick="fetchSelectedChannelVideos()" class="w-full py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold">선택한 계정 고조회수 영상 수집</button>
-        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
-          <select id="manualPlatform" class="rounded-lg border border-slate-300 px-2.5 py-2 text-xs"><option value="Instagram">Instagram</option><option value="TikTok">TikTok</option><option value="YouTube">YouTube</option></select>
-          <input id="manualAccount" type="text" placeholder="@계정명" class="rounded-lg border border-slate-300 px-2.5 py-2 text-xs" />
-          <input id="manualTitle" type="text" placeholder="제목/캡션" class="rounded-lg border border-slate-300 px-2.5 py-2 text-xs" />
-          <input id="manualUrl" type="url" placeholder="URL" class="rounded-lg border border-slate-300 px-2.5 py-2 text-xs" />
-          <button type="button" onclick="addManualVideo()" class="rounded-lg bg-slate-200 hover:bg-slate-300 text-xs font-extrabold py-2">+ 목록 추가</button>
-        </div>
-        <div class="overflow-x-auto border border-slate-200 rounded-xl">
-          <table class="w-full text-xs">
-            <thead class="bg-slate-100 text-slate-600">
-              <tr><th class="p-2 text-center w-12">선택</th><th class="p-2 text-left w-24">플랫폼</th><th class="p-2 text-left w-36">계정</th><th class="p-2 text-left">제목</th><th class="p-2 text-right w-20">조회수</th><th class="p-2 text-right w-16">좋아요</th><th class="p-2 text-center w-16">URL</th></tr>
-            </thead>
-            <tbody id="videoTableBody" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
-        <textarea id="ytExtraContext" rows="2" placeholder="자막·음성 대본 또는 추가 메모 (선택 영상 최대 5개와 함께 제품 추출에 사용)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm"></textarea>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="extractProductsFromSelected('free')" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">🆓 선택 영상 제품 추출</button>
-          <button type="button" onclick="sendExtractedToCoupang5Ch()" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold">🛒 분석 결과 → 쿠팡상품추출로 보내기</button>
-        </div>
-        <textarea id="ytAnalysisOutput" rows="8" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs sm:text-sm"></textarea>
-      </div>
-
-      <!-- 3. 쿠팡상품추출 (구 멀티채널) -->
-      <div id="panel-coupang_5ch" class="tool-panel hidden space-y-4">
-        <div class="border-b border-slate-100 pb-2.5">
-          <h3 class="text-base sm:text-lg font-extrabold">🛒 쿠팡상품추출 (쿠팡 링크 → 5채널 광고 원고)</h3>
-        </div>
-        <input id="ch5Product" type="text" placeholder="상품명 또는 링크" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
-        <textarea id="ch5Details" rows="3" placeholder="추가 스펙·타겟·주의사항" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm"></textarea>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="generateChannelContent('blog', 'free')" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">🆓 블로그 원고</button>
-          <button type="button" onclick="generateChannelContent('insta', 'free')" class="px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">🆓 인스타 카드뉴스</button>
-          <button type="button" onclick="generateChannelContent('shorts', 'paid')" class="px-3 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">💳 틱톡·쇼츠 대본</button>
-        </div>
-        <div class="flex justify-end gap-2">
-          <button type="button" onclick="copyText('ch5Output')" class="text-xs font-bold text-blue-600">📋 복사</button>
-          <button type="button" onclick="copyAndOpen('ch5Output', 'https://blog.naver.com/')" class="text-xs font-bold text-emerald-700">복사 후 블로그 열기 ↗</button>
-        </div>
-        <textarea id="ch5Output" rows="9" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs sm:text-sm"></textarea>
-      </div>
-
-      <!-- 4. 쿠팡 검수 -->
-      <div id="panel-coupang_check" class="tool-panel hidden space-y-4">
-        <div class="border-b border-slate-100 pb-2.5">
-          <h3 class="text-base sm:text-lg font-extrabold">🛍️ 쿠팡 파트너스 검수 & 카피</h3>
-          <p class="text-xs text-slate-500">링크 또는 상품명을 입력해 전환 카피를 만들고 쿠팡상품추출 패널로 넘길 수 있습니다.</p>
+          <h3 class="text-base sm:text-lg font-extrabold">🛒 쿠팡 파트너스 검수 & 카피</h3>
+          <p class="text-xs text-slate-500">링크 또는 상품명을 입력해 전환 카피를 만들고 멀티채널 패널로 넘길 수 있습니다.</p>
         </div>
         <div class="bg-orange-50/70 border border-orange-200 rounded-xl p-3 space-y-2">
           <div class="flex items-center justify-between">
@@ -274,7 +168,7 @@
           <button type="button" onclick="validateCoupangLink()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold">링크 확인</button>
           <button type="button" onclick="runCoupangAudit('free')" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">🆓 검수 생성</button>
           <button type="button" onclick="runCoupangAudit('paid')" class="px-3.5 py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold">💳 검수 생성</button>
-          <button type="button" onclick="sendTo5Channels()" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold">🛒 쿠팡상품추출로 보내기</button>
+          <button type="button" onclick="sendTo5Channels()" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold">📣 멀티채널로 보내기</button>
           <span id="cpLinkCheckMsg" class="text-xs font-bold text-slate-600"></span>
         </div>
         <div class="space-y-1.5">
@@ -286,7 +180,26 @@
         </div>
       </div>
 
-      <!-- 5. 숏폼 드라마 -->
+      <!-- 멀티채널 -->
+      <div id="panel-coupang_5ch" class="tool-panel hidden space-y-4">
+        <div class="border-b border-slate-100 pb-2.5">
+          <h3 class="text-base sm:text-lg font-extrabold">📣 멀티채널 원고 생성</h3>
+        </div>
+        <input id="ch5Product" type="text" placeholder="상품명 또는 링크" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
+        <textarea id="ch5Details" rows="3" placeholder="추가 스펙·타겟·주의사항" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm"></textarea>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="generateChannelContent('blog', 'free')" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">🆓 블로그 원고</button>
+          <button type="button" onclick="generateChannelContent('insta', 'free')" class="px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">🆓 인스타 카드뉴스</button>
+          <button type="button" onclick="generateChannelContent('shorts', 'paid')" class="px-3 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">💳 틱톡·쇼츠 대본</button>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="copyText('ch5Output')" class="text-xs font-bold text-blue-600">📋 복사</button>
+          <button type="button" onclick="copyAndOpen('ch5Output', 'https://blog.naver.com/')" class="text-xs font-bold text-emerald-700">복사 후 블로그 열기 ↗</button>
+        </div>
+        <textarea id="ch5Output" rows="9" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs sm:text-sm"></textarea>
+      </div>
+
+      <!-- 숏폼 드라마 -->
       <div id="panel-drama_studio" class="tool-panel hidden space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
           <div>
@@ -349,7 +262,20 @@
         </div>
       </div>
 
-      <!-- 6. Suno 작사 -->
+      <!-- 유튜브 분석 -->
+      <div id="panel-yt_analyzer" class="tool-panel hidden space-y-3">
+        <h3 class="text-base sm:text-lg font-extrabold border-b border-slate-100 pb-2.5">📺 유튜브 채널 분석</h3>
+        <div class="flex gap-2">
+          <input id="ytTargetInput" type="text" placeholder="채널명 또는 URL" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
+          <button type="button" onclick="openYoutubeChannelDirect()" class="px-3 py-2 rounded-xl bg-slate-100 text-xs font-bold">열기 ↗</button>
+          <button type="button" onclick="runYoutubeAnalysis('free')" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">🆓 분석</button>
+          <button type="button" onclick="runYoutubeAnalysis('paid')" class="px-3 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">💳 분석</button>
+        </div>
+        <textarea id="ytExtraContext" rows="2" placeholder="추가 메모 (조회수 추이, 타겟)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm"></textarea>
+        <textarea id="ytAnalysisOutput" rows="8" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs sm:text-sm"></textarea>
+      </div>
+
+      <!-- Suno 작사 -->
       <div id="panel-suno_maker" class="tool-panel hidden space-y-3">
         <h3 class="text-base sm:text-lg font-extrabold border-b border-slate-100 pb-2.5">🎵 Suno 태그·가사 생성</h3>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -364,81 +290,45 @@
         <textarea id="sunoOutput" rows="8" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs sm:text-sm"></textarea>
       </div>
 
-      <!-- 7. 대본·크레딧 계산기 -->
+      <!-- 대본·크레딧 계산기 -->
       <div id="panel-script_calc" class="tool-panel hidden space-y-4">
         <h3 class="text-base sm:text-lg font-extrabold border-b border-slate-100 pb-2.5">⏱️ 대본 시간·크레딧 계산기</h3>
         <textarea id="scriptCalcInput" rows="3" oninput="calculateScriptMetrics()" placeholder="대본을 붙여넣으면 예상 나레이션 길이가 계산됩니다." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm"></textarea>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><div class="text-slate-500 font-bold">공백 포함</div><div id="charWithSpace" class="text-base font-extrabold mt-0.5">0자</div></div>
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><div class="text-slate-500 font-bold">공백 제외</div><div id="charNoSpace" class="text-base font-extrabold mt-0.5">0자</div></div>
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><div class="text-slate-500 font-bold">보통 속도</div><div id="timeNormal" class="text-base font-extrabold mt-0.5">0.0초</div></div>
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><div class="text-slate-500 font-bold">빠른 속도</div><div id="timeFast" class="text-base font-extrabold mt-0.5">0.0초</div></div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-right"><div class="text-slate-500 font-bold">공백 포함</div><div id="charWithSpace" class="text-base font-extrabold mt-0.5">0자</div></div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-right"><div class="text-slate-500 font-bold">공백 제외</div><div id="charNoSpace" class="text-base font-extrabold mt-0.5">0자</div></div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-right"><div class="text-slate-500 font-bold">보통 속도</div><div id="timeNormal" class="text-base font-extrabold mt-0.5">0.0초</div></div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-right"><div class="text-slate-500 font-bold">빠른 속도</div><div id="timeFast" class="text-base font-extrabold mt-0.5">0.0초</div></div>
         </div>
         <div class="grid grid-cols-4 gap-2 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-          <div><label class="text-[11px] font-bold">시</label><input id="inputHours" type="number" value="0" min="0" oninput="calculateFromTimeInputs()" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-sm font-bold" /></div>
-          <div><label class="text-[11px] font-bold">분</label><input id="inputMinutes" type="number" value="1" min="0" oninput="calculateFromTimeInputs()" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-sm font-bold" /></div>
-          <div><label class="text-[11px] font-bold">초</label><input id="inputSeconds" type="number" value="40" min="0" oninput="calculateFromTimeInputs()" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-sm font-bold" /></div>
-          <div><label class="text-[11px] font-bold">1컷(초)</label><input id="secPerCutInput" type="number" value="5" min="1" oninput="calculateFromTimeInputs()" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-sm font-bold" /></div>
-          <div id="timeToCutSummary" class="col-span-4 text-xs font-bold text-indigo-700 pt-1">총 100초 → 약 20컷 필요</div>
+          <div><label class="text-[11px] font-bold">시</label><input id="inputHours" type="number" value="0" min="0" oninput="calculateFromTimeInputs()" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-sm font-bold text-right" /></div>
+          <div><label class="text-[11px] font-bold">분</label><input id="inputMinutes" type="number" value="1" min="0" oninput="calculateFromTimeInputs()" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-sm font-bold text-right" /></div>
+          <div><label class="text-[11px] font-bold">초</label><input id="inputSeconds" type="number" value="40" min="0" oninput="calculateFromTimeInputs()" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-sm font-bold text-right" /></div>
+          <div><label class="text-[11px] font-bold">1컷(초)</label><input id="secPerCutInput" type="number" value="5" min="1" oninput="calculateFromTimeInputs()" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-sm font-bold text-right" /></div>
+          <div id="timeToCutSummary" class="col-span-4 text-xs font-bold text-indigo-700 pt-1 text-right">총 100초 → 약 20컷 필요</div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-          <div><label class="text-xs font-bold">보유 크레딧</label><input id="totalCredits" type="number" value="1000" oninput="calculateCredits()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold" /></div>
+          <div><label class="text-xs font-bold">보유 크레딧</label><input id="totalCredits" type="number" value="1000" oninput="calculateCredits()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-right" /></div>
           <div>
             <label class="text-xs font-bold">엔진</label>
             <select id="engineCreditCost" onchange="handleEngineSelectChange()" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-bold bg-white">
               <option value="15">Seedance 2.5 (15)</option><option value="20">MAGI-2 (20)</option><option value="25">Wan 2.5 Speak (25)</option><option value="25">Kling 1.6 Pro (25)</option><option value="28">Kling 2.0 (28)</option><option value="30">Kling 2.1 (30)</option><option value="35">Veo 2 (35)</option><option value="40">Veo 3 (40)</option><option value="18">Minimax Hailuo (18)</option><option value="22">Luma Ray 2 (22)</option><option value="16">PixVerse v4 (16)</option><option value="25">Runway Gen-3 (25)</option><option value="35">Runway Gen-4 (35)</option><option value="custom">직접 입력</option>
             </select>
           </div>
-          <div><label class="text-xs font-bold">1회 크레딧</label><input id="customCostInput" type="number" value="15" oninput="calculateCredits()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold" /></div>
-          <div><label class="text-xs font-bold">목표 / 완료 컷</label><div class="flex gap-1"><input id="targetCuts" type="number" value="20" oninput="calculateCredits()" class="w-1/2 rounded-xl border border-slate-300 px-2 py-2 text-sm text-center font-bold" /><input id="doneCuts" type="number" value="6" oninput="calculateCredits()" class="w-1/2 rounded-xl border border-slate-300 px-2 py-2 text-sm text-center font-bold text-blue-600" /></div></div>
+          <div><label class="text-xs font-bold">1회 크레딧</label><input id="customCostInput" type="number" value="15" oninput="calculateCredits()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-right" /></div>
+          <div><label class="text-xs font-bold">목표 / 완료 컷</label><div class="flex gap-1"><input id="targetCuts" type="number" value="20" oninput="calculateCredits()" class="w-1/2 rounded-xl border border-slate-300 px-2 py-2 text-sm text-right font-bold" /><input id="doneCuts" type="number" value="6" oninput="calculateCredits()" class="w-1/2 rounded-xl border border-slate-300 px-2 py-2 text-sm text-right font-bold text-blue-600" /></div></div>
         </div>
-        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-4 text-right">
           <div><div class="text-xs text-emerald-800 font-bold">최대 제작</div><div id="maxPossibleCuts" class="text-xl font-extrabold">66컷 (5분 30초)</div></div>
           <div><div class="text-xs text-emerald-800 font-bold">필요 크레딧</div><div id="neededCredits" class="text-xl font-extrabold">300 (여유 700)</div></div>
           <div><div class="text-xs text-emerald-800 font-bold">완료율</div><div id="completionRateText" class="text-xl font-extrabold text-blue-700">30.0%</div></div>
         </div>
       </div>
 
-      <!-- 8. 사용 어플 계산기 -->
-      <div id="panel-sub_manager" class="tool-panel hidden space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-          <div>
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">💳 사용 어플 계산기 (월간 · 연간 구독 관리)</h3>
-            <p class="text-xs text-slate-500">결제한 어플을 추가·삭제하면 연간 결제의 월 환산액과 총 월/연 지출이 자동 계산되며 구글 시트에 자동 저장됩니다.</p>
-          </div>
-          <button type="button" onclick="resetSubscriptionsToDefault()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">기본 내역 복원</button>
-        </div>
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5"><div class="text-[11px] font-bold text-emerald-800">실제 월간 결제액</div><div id="subActualMonthly" class="text-xl sm:text-2xl font-extrabold text-emerald-900 mt-0.5">0원</div><div class="text-[10px] text-emerald-700 mt-0.5">매월 나가는 금액</div></div>
-          <div class="bg-blue-50 border border-blue-200 rounded-xl p-3.5"><div class="text-[11px] font-bold text-blue-800">연간 결제 → 월 환산</div><div id="subAnnualToMonthly" class="text-xl sm:text-2xl font-extrabold text-blue-900 mt-0.5">0원</div><div id="subAnnualRawHint" class="text-[10px] text-blue-700 mt-0.5">연 선결제 총 0원 ÷ 12</div></div>
-          <div class="bg-indigo-600 text-white rounded-xl p-3.5 shadow-sm"><div class="text-[11px] font-bold text-indigo-100">총 월 평균 지출 (전체)</div><div id="subTotalMonthlyAvg" class="text-xl sm:text-2xl font-extrabold mt-0.5">0원</div><div class="text-[10px] text-indigo-200 mt-0.5">월간 + 연간(월 환산)</div></div>
-          <div class="bg-slate-900 text-white rounded-xl p-3.5 shadow-sm"><div class="text-[11px] font-bold text-slate-300">연간 총 유지비 (전체)</div><div id="subTotalYearlyAll" class="text-xl sm:text-2xl font-extrabold text-amber-300 mt-0.5">0원</div><div class="text-[10px] text-slate-400 mt-0.5">연 결제 + 월 결제(×12)</div></div>
-        </div>
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
-          <div class="text-xs font-extrabold text-slate-800">➕ 새 결제 어플 추가</div>
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-            <input id="subNameInput" type="text" placeholder="어플 이름 (예: CapCut Pro)" class="sm:col-span-3 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold" />
-            <select id="subCycleInput" class="sm:col-span-2 rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold"><option value="annual">① 연간 결제</option><option value="monthly">② 월간 결제</option></select>
-            <input id="subBuyDateInput" type="text" placeholder="가입·구매일 (예: 2026.12.19)" class="sm:col-span-2 rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs" />
-            <input id="subRenewInput" type="text" placeholder="만료·결제일 (예: 23일)" class="sm:col-span-2 rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs" />
-            <input id="subPriceInput" type="number" placeholder="결제금액(원)" class="sm:col-span-2 rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold" />
-            <button type="button" onclick="addSubscriptionItem()" class="sm:col-span-1 py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold">추가</button>
-          </div>
-        </div>
-        <div class="border border-blue-200 rounded-2xl overflow-hidden">
-          <div class="bg-blue-50 px-4 py-2.5 flex items-center justify-between border-b border-blue-200"><span class="text-xs sm:text-sm font-extrabold text-blue-950">① 연간 결제 목록</span><span id="subAnnualCountBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-blue-800 border border-blue-200">0개</span></div>
-          <div class="overflow-x-auto"><table class="w-full text-xs text-left"><thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200"><tr><th class="px-3 py-2">어플</th><th class="px-3 py-2">구매일</th><th class="px-3 py-2">만료·갱신 예정일</th><th class="px-3 py-2 text-right">연 결제금액</th><th class="px-3 py-2 text-right">월 환산 비용</th><th class="px-3 py-2 text-center w-14">삭제</th></tr></thead><tbody id="subAnnualTableBody" class="divide-y divide-slate-100 bg-white"></tbody><tfoot class="bg-blue-50/60 font-extrabold text-blue-950 border-t border-blue-200"><tr><td colspan="3" class="px-3 py-2.5">연간 결제 합계</td><td id="subAnnualSumFoot" class="px-3 py-2.5 text-right">0원</td><td id="subAnnualMonthlyFoot" class="px-3 py-2.5 text-right">0원/월</td><td></td></tr></tfoot></table></div>
-        </div>
-        <div class="border border-emerald-200 rounded-2xl overflow-hidden">
-          <div class="bg-emerald-50 px-4 py-2.5 flex items-center justify-between border-b border-emerald-200"><span class="text-xs sm:text-sm font-extrabold text-emerald-950">② 월간 결제 목록</span><span id="subMonthlyCountBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-emerald-800 border border-emerald-200">0개</span></div>
-          <div class="overflow-x-auto"><table class="w-full text-xs text-left"><thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200"><tr><th class="px-3 py-2">어플</th><th class="px-3 py-2">구매일</th><th class="px-3 py-2">매월 결제일</th><th class="px-3 py-2 text-right">월 결제금액</th><th class="px-3 py-2 text-right">연간 환산</th><th class="px-3 py-2 text-center w-14">삭제</th></tr></thead><tbody id="subMonthlyTableBody" class="divide-y divide-slate-100 bg-white"></tbody><tfoot class="bg-emerald-50/60 font-extrabold text-emerald-950 border-t border-emerald-200"><tr><td colspan="3" class="px-3 py-2.5">월간 결제 합계</td><td id="subMonthlySumFoot" class="px-3 py-2.5 text-right">0원/월</td><td id="subMonthlyAnnualFoot" class="px-3 py-2.5 text-right">0원/년</td><td></td></tr></tfoot></table></div>
-        </div>
-      </div>
-
-      <!-- 9. 환율·세계시차 -->
+      <!-- 환율 계산기 -->
       <div id="panel-exchange_calc" class="tool-panel hidden space-y-4">
         <div class="border-b border-slate-100 pb-3 flex flex-wrap items-center justify-between gap-2">
-          <div><h3 class="text-base sm:text-lg font-extrabold">💱 실시간 다국가 환율 계산기 & 세계 표준시간·시차</h3><p class="text-xs text-slate-500">국가 칸 입력 시 동시 환산 및 현지 시각·표준시(UTC)·한국 시차 표시</p></div>
+          <div><h3 class="text-base sm:text-lg font-extrabold">💱 실시간 다국가 환율 계산기 & 세계 표준시간·시차</h3><p class="text-xs text-slate-500">10,000 단위 천단위 콤마 지원 · 국가 칸 입력 시 동시 환산 및 현지 시각·표준시(UTC)·한국 시차 표시</p></div>
           <div class="flex items-center gap-2">
             <span id="rateUpdatedLabel" class="text-xs text-emerald-700 font-bold bg-emerald-50 px-2.5 py-1 rounded-lg">실시간 환율 반영됨</span>
             <button type="button" onclick="resetFxInputs()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">초기화</button>
@@ -453,14 +343,123 @@
           <div id="worldTimeSummaryGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs"></div>
         </div>
       </div>
+
+      <!-- 사용 어플 계산기 (월간/연간 결제 관리 & 환산) -->
+      <div id="panel-sub_manager" class="tool-panel hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">💳 사용 어플 계산기 (월간 · 연간 구독 관리)</h3>
+            <p class="text-xs text-slate-500">결제한 어플을 추가·삭제하면 연간 결제의 월 환산액과 총 월/연 지출이 자동 계산되며 구글 시트에 자동 저장됩니다.</p>
+          </div>
+          <button type="button" onclick="resetSubscriptionsToDefault()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">기본 내역 복원</button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-right">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5">
+            <div class="text-[11px] font-bold text-emerald-800">실제 월간 결제액</div>
+            <div id="subActualMonthly" class="text-xl sm:text-2xl font-extrabold text-emerald-900 mt-0.5">0원</div>
+            <div class="text-[10px] text-emerald-700 mt-0.5">매월 나가는 금액</div>
+          </div>
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-3.5">
+            <div class="text-[11px] font-bold text-blue-800">연간 결제 → 월 환산</div>
+            <div id="subAnnualToMonthly" class="text-xl sm:text-2xl font-extrabold text-blue-900 mt-0.5">0원</div>
+            <div id="subAnnualRawHint" class="text-[10px] text-blue-700 mt-0.5">연 선결제 총 0원 ÷ 12</div>
+          </div>
+          <div class="bg-indigo-600 text-white rounded-xl p-3.5 shadow-sm">
+            <div class="text-[11px] font-bold text-indigo-100">총 월 평균 지출 (전체)</div>
+            <div id="subTotalMonthlyAvg" class="text-xl sm:text-2xl font-extrabold mt-0.5">0원</div>
+            <div class="text-[10px] text-indigo-200 mt-0.5">월간 + 연간(월 환산)</div>
+          </div>
+          <div class="bg-slate-900 text-white rounded-xl p-3.5 shadow-sm">
+            <div class="text-[11px] font-bold text-slate-300">연간 총 유지비 (전체)</div>
+            <div id="subTotalYearlyAll" class="text-xl sm:text-2xl font-extrabold text-amber-300 mt-0.5">0원</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">연 결제 + 월 결제(×12)</div>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+          <div class="text-xs font-extrabold text-slate-800">➕ 새 결제 어플 추가</div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <input id="subNameInput" type="text" placeholder="어플 이름 (예: CapCut Pro)" class="sm:col-span-3 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold" />
+            <select id="subCycleInput" class="sm:col-span-2 rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold">
+              <option value="annual">① 연간 결제</option>
+              <option value="monthly">② 월간 결제</option>
+            </select>
+            <input id="subBuyDateInput" type="text" placeholder="가입·구매일 (예: 2026.12.19)" class="sm:col-span-2 rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs" />
+            <input id="subRenewInput" type="text" placeholder="만료·결제일 (예: 23일)" class="sm:col-span-2 rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs" />
+            <input id="subPriceInput" type="number" placeholder="결제금액(원)" class="sm:col-span-2 rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-right" />
+            <button type="button" onclick="addSubscriptionItem()" class="sm:col-span-1 py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold">추가</button>
+          </div>
+        </div>
+
+        <div class="border border-blue-200 rounded-2xl overflow-hidden">
+          <div class="bg-blue-50 px-4 py-2.5 flex items-center justify-between border-b border-blue-200">
+            <span class="text-xs sm:text-sm font-extrabold text-blue-950">① 연간 결제 목록</span>
+            <span id="subAnnualCountBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-blue-800 border border-blue-200">0개</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+                <tr>
+                  <th class="px-3 py-2">어플</th>
+                  <th class="px-3 py-2">구매일</th>
+                  <th class="px-3 py-2">만료·갱신 예정일</th>
+                  <th class="px-3 py-2 text-right">연 결제금액</th>
+                  <th class="px-3 py-2 text-right">월 환산 비용</th>
+                  <th class="px-3 py-2 text-center w-14">삭제</th>
+                </tr>
+              </thead>
+              <tbody id="subAnnualTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+              <tfoot class="bg-blue-50/60 font-extrabold text-blue-950 border-t border-blue-200">
+                <tr>
+                  <td colspan="3" class="px-3 py-2.5">연간 결제 합계</td>
+                  <td id="subAnnualSumFoot" class="px-3 py-2.5 text-right">0원</td>
+                  <td id="subAnnualMonthlyFoot" class="px-3 py-2.5 text-right">0원/월</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <div class="border border-emerald-200 rounded-2xl overflow-hidden">
+          <div class="bg-emerald-50 px-4 py-2.5 flex items-center justify-between border-b border-emerald-200">
+            <span class="text-xs sm:text-sm font-extrabold text-emerald-950">② 월간 결제 목록</span>
+            <span id="subMonthlyCountBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-emerald-800 border border-emerald-200">0개</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+                <tr>
+                  <th class="px-3 py-2">어플</th>
+                  <th class="px-3 py-2">구매일</th>
+                  <th class="px-3 py-2">매월 결제일</th>
+                  <th class="px-3 py-2 text-right">월 결제금액</th>
+                  <th class="px-3 py-2 text-right">연간 환산</th>
+                  <th class="px-3 py-2 text-center w-14">삭제</th>
+                </tr>
+              </thead>
+              <tbody id="subMonthlyTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+              <tfoot class="bg-emerald-50/60 font-extrabold text-emerald-950 border-t border-emerald-200">
+                <tr>
+                  <td colspan="3" class="px-3 py-2.5">월간 결제 합계</td>
+                  <td id="subMonthlySumFoot" class="px-3 py-2.5 text-right">0원/월</td>
+                  <td id="subMonthlyAnnualFoot" class="px-3 py-2.5 text-right">0원/년</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- 5. 달력 펼침 일정 등록 -->
+    <!-- 5. 달력 펼침 일정 등록 (대한민국 휴일 표시) -->
     <section id="calendarScheduleSection" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div>
-          <h2 class="text-sm sm:text-base font-extrabold text-slate-900">🗓️ 달력 & 날짜별 카테고리 일정 등록</h2>
-          <p class="text-xs text-slate-500">날짜를 선택해 오늘 또는 미래 날짜에 카테고리/할 일을 추가하세요. 체크하면 취소선이 그어지며, 미완료 항목만 다음날로 이월됩니다.</p>
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-900">🗓️ 달력 & 날짜별 카테고리 일정 등록 (대한민국 휴일 표시)</h2>
+          <p class="text-xs text-slate-500">대한민국 법정공휴일·대체공휴일이 빨간색으로 표시됩니다. 체크하면 취소선이 그어지며 미완료 항목만 다음날로 이월됩니다.</p>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" onclick="jumpToTodayInCalendar()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200">오늘 날짜로 이동</button>
@@ -474,12 +473,19 @@
             <div id="calendarMonthTitle" class="text-sm font-extrabold text-slate-900">2026년 12월</div>
             <button type="button" onclick="shiftCalendarMonth(1)" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-extrabold">다음달 ▶</button>
           </div>
-          <div class="grid grid-cols-7 text-center text-[11px] font-extrabold text-slate-500 py-1"><div class="text-rose-600">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="text-blue-600">토</div></div>
+          <div class="grid grid-cols-7 text-center text-[11px] font-extrabold text-slate-500 py-1">
+            <div class="text-rose-600">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="text-blue-600">토</div>
+          </div>
           <div id="calendarDaysGrid" class="grid grid-cols-7 gap-1 text-xs"></div>
         </div>
         <div id="calendarDrawerBox" class="lg:col-span-7 bg-slate-50/70 border-2 border-blue-200 rounded-2xl p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
-            <div><span class="text-xs font-extrabold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-md">선택 날짜</span><strong id="selectedCalDateLabel" class="text-sm font-extrabold text-slate-900 ml-1.5">2026-12-19</strong><span id="selectedCalTodayBadge" class="hidden ml-1.5 text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">오늘</span></div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs font-extrabold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-md">선택 날짜</span>
+              <strong id="selectedCalDateLabel" class="text-sm font-extrabold text-slate-900">2026-12-21</strong>
+              <span id="selectedCalTodayBadge" class="hidden text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">오늘</span>
+              <span id="selectedCalHolidayBadge" class="hidden text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700"></span>
+            </div>
             <button type="button" onclick="toggleCalendarDrawer()" class="text-xs font-bold text-slate-600 hover:text-slate-900 underline">등록창 접기/펼치기</button>
           </div>
           <div id="calendarRegisterForm" class="bg-white border border-slate-200 rounded-xl p-3 space-y-2.5">
@@ -489,9 +495,17 @@
               <button type="button" onclick="addCustomScheduleCategory('newCustomCategoryInput')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-bold shrink-0">회색 칸 추가</button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-              <div class="sm:col-span-3"><label class="block text-[11px] font-bold text-slate-600 mb-1">큰 카테고리</label><select id="calTaskCategory" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-extrabold"></select></div>
-              <div class="sm:col-span-6"><label class="block text-[11px] font-bold text-slate-600 mb-1">세부 일정 / 할 일 내용</label><input id="calTaskTitle" type="text" placeholder="해당 날짜에 할 일이나 구매 목록을 입력하세요" onkeydown="if(event.key==='Enter') addScheduleTask('calendar')" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" /></div>
-              <div class="sm:col-span-3 flex items-end"><button type="button" onclick="addScheduleTask('calendar')" class="w-full py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold">+ 일정 등록</button></div>
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">큰 카테고리</label>
+                <select id="calTaskCategory" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-extrabold"></select>
+              </div>
+              <div class="sm:col-span-6">
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">세부 일정 / 할 일 내용</label>
+                <input id="calTaskTitle" type="text" placeholder="해당 날짜에 할 일이나 구매 목록을 입력하세요" onkeydown="if(event.key==='Enter') addScheduleTask('calendar')" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
+              </div>
+              <div class="sm:col-span-3 flex items-end">
+                <button type="button" onclick="addScheduleTask('calendar')" class="w-full py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold">+ 일정 등록</button>
+              </div>
             </div>
           </div>
           <div id="selectedDateCategoryBoard" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
@@ -573,37 +587,68 @@
   <!-- 구글 시트 동기화 모달 -->
   <div id="syncModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b pb-3"><h3 class="text-base font-extrabold">☁️ 구글 시트 PC·핸드폰 동기화</h3><button type="button" onclick="closeSyncModal()" class="text-slate-400 font-bold">✕</button></div>
-      <p class="text-xs text-slate-600 leading-relaxed">일정·카테고리·체크 상태·자료 모아놓기·즐겨찾기·<strong>사용 어플 결제 내역</strong>이 변경 후 자동으로 구글 시트에 저장됩니다. (보안을 위해 <strong>API 키는 각 기기 브라우저에만</strong> 보관합니다.)</p>
-      <div class="space-y-1"><label class="block text-xs font-extrabold text-slate-800">Apps Script 웹 앱 URL</label><input id="modalSyncUrl" type="text" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono" /></div>
-      <div class="grid grid-cols-2 gap-2 pt-1"><button type="button" onclick="pushDataToSheet(true)" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">⬆️ 지금 시트에 저장</button><button type="button" onclick="pullDataFromSheet(true)" class="py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold">⬇️ 시트에서 불러오기</button></div>
-      <div class="flex items-center justify-between pt-2 border-t border-slate-100"><button type="button" onclick="resetDefaultSyncUrl()" class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline">기본 URL로 복원</button><button type="button" onclick="saveSyncUrlOnly()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">URL 저장</button></div>
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 class="text-base font-extrabold">☁️ 구글 시트 PC·핸드폰 동기화</h3>
+        <button type="button" onclick="closeSyncModal()" class="text-slate-400 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        일정·카테고리·체크 상태·자료 모아놓기·즐겨찾기·<strong>사용 어플 결제 내역</strong>이 변경 후 자동으로 구글 시트에 저장됩니다.
+      </p>
+      <div class="space-y-1">
+        <label class="block text-xs font-extrabold text-slate-800">Apps Script 웹 앱 URL</label>
+        <input id="modalSyncUrl" type="text" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono" />
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button type="button" onclick="pushDataToSheet(true)" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">⬆️ 지금 시트에 저장</button>
+        <button type="button" onclick="pullDataFromSheet(true)" class="py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold">⬇️ 시트에서 불러오기</button>
+      </div>
+      <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+        <button type="button" onclick="resetDefaultSyncUrl()" class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline">기본 URL로 복원</button>
+        <button type="button" onclick="saveSyncUrlOnly()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">URL 저장</button>
+      </div>
     </div>
   </div>
 
   <!-- 무료 키 / 유료 키 분리 저장 모달 -->
   <div id="apiModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b pb-3"><h3 class="text-base font-extrabold">🔑 무료 / 유료 API 키 설정</h3><button type="button" onclick="closeApiModal()" class="text-slate-400 font-bold">✕</button></div>
-      <p class="text-xs text-slate-600"><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline font-bold">Google AI Studio</a>에서 발급한 무료 키와 유료 키를 각각 저장할 수 있습니다.</p>
-      <div class="space-y-1"><label class="block text-xs font-extrabold text-emerald-800">🆓 무료 API 키 (기본 사용)</label><input id="modalFreeGeminiKey" type="password" placeholder="무료 프로젝트 AIzaSy... 키 입력" class="w-full rounded-xl border border-emerald-300 px-3.5 py-2 text-sm" /></div>
-      <div class="space-y-1"><label class="block text-xs font-extrabold text-orange-800">💳 유료 API 키 (Tier 1)</label><input id="modalPaidGeminiKey" type="password" placeholder="유료 프로젝트 AIzaSy... 키 입력" class="w-full rounded-xl border border-orange-300 px-3.5 py-2 text-sm" /></div>
-      <div class="flex justify-end gap-2 pt-1"><button type="button" onclick="clearAllKeys()" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold">전체 삭제</button><button type="button" onclick="saveApiKeys()" class="px-5 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">저장하기</button></div>
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 class="text-base font-extrabold">🔑 무료 / 유료 API 키 설정</h3>
+        <button type="button" onclick="closeApiModal()" class="text-slate-400 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-600">
+        <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline font-bold">Google AI Studio</a>에서 발급한 무료 키와 유료 키를 각각 저장할 수 있습니다.
+      </p>
+      <div class="space-y-1">
+        <label class="block text-xs font-extrabold text-emerald-800">🆓 무료 API 키 (기본 사용)</label>
+        <input id="modalFreeGeminiKey" type="password" placeholder="무료 프로젝트 AIzaSy... 키 입력" class="w-full rounded-xl border border-emerald-300 px-3.5 py-2 text-sm" />
+      </div>
+      <div class="space-y-1">
+        <label class="block text-xs font-extrabold text-orange-800">💳 유료 API 키 (Tier 1)</label>
+        <input id="modalPaidGeminiKey" type="password" placeholder="유료 프로젝트 AIzaSy... 키 입력" class="w-full rounded-xl border border-orange-300 px-3.5 py-2 text-sm" />
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" onclick="clearAllKeys()" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold">전체 삭제</button>
+        <button type="button" onclick="saveApiKeys()" class="px-5 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">저장하기</button>
+      </div>
     </div>
   </div>
 
   <script>
     const DEFAULT_SYNC_URL = "https://script.google.com/macros/s/AKfycbwpSvwFYtEHqHQ-HCLZpgOvsQRa8f-yBqLxypKMx0vxnMfAOqrrPTQw1LuQiPELvMUy/exec";
     let autoSyncTimer = null;
-    let foundChannels = [];
-    let collectedVideos = [];
 
-    function getSyncUrl() { return (localStorage.getItem("cp_sheet_sync_url") || "").trim() || DEFAULT_SYNC_URL; }
+    function getSyncUrl() {
+      const saved = (localStorage.getItem("cp_sheet_sync_url") || "").trim();
+      return saved || DEFAULT_SYNC_URL;
+    }
     function setSyncStatusText(msg, isError = false) {
       const el = document.getElementById("syncStatusBarText");
       if (!el) return;
       el.textContent = msg;
-      el.className = isError ? "text-[11px] font-bold text-rose-600 truncate max-w-[180px] sm:max-w-none" : "text-[11px] font-bold text-emerald-700 truncate max-w-[180px] sm:max-w-none";
+      el.className = isError
+        ? "text-[11px] font-bold text-rose-600 truncate max-w-[180px] sm:max-w-none"
+        : "text-[11px] font-bold text-emerald-700 truncate max-w-[180px] sm:max-w-none";
     }
     function scheduleAutoSaveToSheet() {
       if (!getSyncUrl()) return;
@@ -616,17 +661,32 @@
       clearTimeout(autoSyncTimer);
       try {
         const body = JSON.stringify({ payload: JSON.stringify(buildSyncSnapshot()) });
-        if (navigator.sendBeacon) navigator.sendBeacon(getSyncUrl(), new Blob([body], { type: "text/plain;charset=utf-8" }));
-        else pushDataToSheet(false);
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon(getSyncUrl(), new Blob([body], { type: "text/plain;charset=utf-8" }));
+        } else {
+          pushDataToSheet(false);
+        }
       } catch (_) {}
     }
-    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushAutoSaveOnExit(); });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") flushAutoSaveOnExit();
+    });
     window.addEventListener("pagehide", flushAutoSaveOnExit);
 
     function openSyncModal() { document.getElementById("modalSyncUrl").value = getSyncUrl(); document.getElementById("syncModal").classList.replace("hidden", "flex"); }
     function closeSyncModal() { document.getElementById("syncModal").classList.replace("flex", "hidden"); }
-    function saveSyncUrlOnly() { const val = (document.getElementById("modalSyncUrl").value || "").trim(); if (!val) return alert("웹 앱 URL을 입력하세요."); localStorage.setItem("cp_sheet_sync_url", val); setSyncStatusText("☁️ 시트 URL 저장됨"); closeSyncModal(); }
-    function resetDefaultSyncUrl() { localStorage.removeItem("cp_sheet_sync_url"); document.getElementById("modalSyncUrl").value = DEFAULT_SYNC_URL; setSyncStatusText("☁️ 기본 시트 URL 복원됨"); }
+    function saveSyncUrlOnly() {
+      const val = (document.getElementById("modalSyncUrl").value || "").trim();
+      if (!val) return alert("웹 앱 URL을 입력하세요.");
+      localStorage.setItem("cp_sheet_sync_url", val);
+      setSyncStatusText("☁️ 시트 URL 저장됨");
+      closeSyncModal();
+    }
+    function resetDefaultSyncUrl() {
+      localStorage.removeItem("cp_sheet_sync_url");
+      document.getElementById("modalSyncUrl").value = DEFAULT_SYNC_URL;
+      setSyncStatusText("☁️ 기본 시트 URL 복원됨");
+    }
 
     const DEFAULT_SUBSCRIPTIONS = [
       { id: "sub_a1", name: "PixVerse 메인폰", cycle: "annual", buyDate: "2026.10.03", renewDate: "2027.10.03", price: 65000 },
@@ -639,43 +699,114 @@
       { id: "sub_m2", name: "Claude", cycle: "monthly", buyDate: "2026.12.02", renewDate: "2일", price: 30000 }
     ];
     function loadSubscriptions() {
-      try { const raw = localStorage.getItem("cp_subscriptions_list"); if (!raw) return DEFAULT_SUBSCRIPTIONS.map(x => ({ ...x })); const parsed = JSON.parse(raw); return Array.isArray(parsed) ? parsed : DEFAULT_SUBSCRIPTIONS.map(x => ({ ...x })); } catch (e) { return DEFAULT_SUBSCRIPTIONS.map(x => ({ ...x })); }
+      try {
+        const raw = localStorage.getItem("cp_subscriptions_list");
+        if (!raw) return DEFAULT_SUBSCRIPTIONS.map(x => ({ ...x }));
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : DEFAULT_SUBSCRIPTIONS.map(x => ({ ...x }));
+      } catch (e) {
+        return DEFAULT_SUBSCRIPTIONS.map(x => ({ ...x }));
+      }
     }
-    function saveSubscriptions(list, triggerAuto = true) { localStorage.setItem("cp_subscriptions_list", JSON.stringify(list)); if (triggerAuto) scheduleAutoSaveToSheet(); }
+    function saveSubscriptions(list, triggerAuto = true) {
+      localStorage.setItem("cp_subscriptions_list", JSON.stringify(list));
+      if (triggerAuto) scheduleAutoSaveToSheet();
+    }
     function addSubscriptionItem() {
-      const name = (document.getElementById("subNameInput")?.value || "").trim(), cycle = document.getElementById("subCycleInput")?.value || "annual", buyDate = (document.getElementById("subBuyDateInput")?.value || "").trim() || "-", renewDate = (document.getElementById("subRenewInput")?.value || "").trim() || "-", price = Number(document.getElementById("subPriceInput")?.value || 0);
-      if (!name) return alert("어플 이름을 입력하세요."); if (!price || price <= 0) return alert("결제 금액(원)을 올바르게 입력하세요.");
-      const list = loadSubscriptions(); list.push({ id: "sub_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), name, cycle, buyDate, renewDate, price });
+      const name = (document.getElementById("subNameInput")?.value || "").trim();
+      const cycle = document.getElementById("subCycleInput")?.value || "annual";
+      const buyDate = (document.getElementById("subBuyDateInput")?.value || "").trim() || "-";
+      const renewDate = (document.getElementById("subRenewInput")?.value || "").trim() || "-";
+      const price = Number(document.getElementById("subPriceInput")?.value || 0);
+      if (!name) return alert("어플 이름을 입력하세요.");
+      if (!price || price <= 0) return alert("결제 금액(원)을 올바르게 입력하세요.");
+      const list = loadSubscriptions();
+      list.push({ id: "sub_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), name, cycle, buyDate, renewDate, price });
       saveSubscriptions(list, true);
-      ["subNameInput", "subBuyDateInput", "subRenewInput", "subPriceInput"].forEach(id => { document.getElementById(id).value = ""; });
+      document.getElementById("subNameInput").value = "";
+      document.getElementById("subBuyDateInput").value = "";
+      document.getElementById("subRenewInput").value = "";
+      document.getElementById("subPriceInput").value = "";
       renderSubscriptions();
     }
-    function deleteSubscriptionItem(id) { saveSubscriptions(loadSubscriptions().filter(item => item.id !== id), true); renderSubscriptions(); }
-    function resetSubscriptionsToDefault() { if (!confirm("어플 결제 목록을 처음 기본 내역으로 되돌릴까요?")) return; saveSubscriptions(DEFAULT_SUBSCRIPTIONS.map(x => ({ ...x })), true); renderSubscriptions(); }
+    function deleteSubscriptionItem(id) {
+      const list = loadSubscriptions().filter(item => item.id !== id);
+      saveSubscriptions(list, true);
+      renderSubscriptions();
+    }
+    function resetSubscriptionsToDefault() {
+      if (!confirm("어플 결제 목록을 처음 기본 내역으로 되돌릴까요?")) return;
+      saveSubscriptions(DEFAULT_SUBSCRIPTIONS.map(x => ({ ...x })), true);
+      renderSubscriptions();
+    }
     function formatWon(n) { return `${Math.round(Number(n) || 0).toLocaleString("ko-KR")}원`; }
     function renderSubscriptions() {
-      const list = loadSubscriptions(), annuals = list.filter(x => x.cycle === "annual"), monthlies = list.filter(x => x.cycle === "monthly");
-      const annualTotal = annuals.reduce((s, x) => s + (Number(x.price) || 0), 0), annualToMonthly = Math.round(annualTotal / 12), monthlyTotal = monthlies.reduce((s, x) => s + (Number(x.price) || 0), 0), monthlyAnnualized = monthlyTotal * 12;
+      const list = loadSubscriptions();
+      const annuals = list.filter(x => x.cycle === "annual");
+      const monthlies = list.filter(x => x.cycle === "monthly");
+      const annualTotal = annuals.reduce((s, x) => s + (Number(x.price) || 0), 0);
+      const annualToMonthly = Math.round(annualTotal / 12);
+      const monthlyTotal = monthlies.reduce((s, x) => s + (Number(x.price) || 0), 0);
+      const monthlyAnnualized = monthlyTotal * 12;
+
       document.getElementById("subActualMonthly").textContent = formatWon(monthlyTotal);
       document.getElementById("subAnnualToMonthly").textContent = formatWon(annualToMonthly);
       document.getElementById("subAnnualRawHint").textContent = `연 선결제 총 ${formatWon(annualTotal)} ÷ 12`;
       document.getElementById("subTotalMonthlyAvg").textContent = formatWon(monthlyTotal + annualToMonthly);
       document.getElementById("subTotalYearlyAll").textContent = formatWon(annualTotal + monthlyAnnualized);
-      document.getElementById("subAnnualCountBadge").textContent = `${annuals.length}개`; document.getElementById("subMonthlyCountBadge").textContent = `${monthlies.length}개`;
-      document.getElementById("subAnnualSumFoot").textContent = formatWon(annualTotal); document.getElementById("subAnnualMonthlyFoot").textContent = `${formatWon(annualToMonthly)}/월`;
-      document.getElementById("subMonthlySumFoot").textContent = `${formatWon(monthlyTotal)}/월`; document.getElementById("subMonthlyAnnualFoot").textContent = `${formatWon(monthlyAnnualized)}/년`;
-      document.getElementById("subAnnualTableBody").innerHTML = annuals.length ? annuals.map(x => `<tr class="hover:bg-blue-50/40"><td class="px-3 py-2 font-extrabold text-slate-900">${escapeHtml(x.name)}</td><td class="px-3 py-2 text-slate-600">${escapeHtml(x.buyDate)}</td><td class="px-3 py-2 text-slate-600">${escapeHtml(x.renewDate)}</td><td class="px-3 py-2 text-right font-bold text-slate-900">${formatWon(x.price)}</td><td class="px-3 py-2 text-right font-bold text-blue-700">${formatWon(x.price / 12)}/월</td><td class="px-3 py-2 text-center"><button type="button" onclick="deleteSubscriptionItem('${x.id}')" class="text-xs font-bold text-slate-400 hover:text-rose-600">✕</button></td></tr>`).join("") : `<tr><td colspan="6" class="px-3 py-4 text-center text-slate-400">등록된 연간 결제 어플이 없습니다.</td></tr>`;
-      document.getElementById("subMonthlyTableBody").innerHTML = monthlies.length ? monthlies.map(x => `<tr class="hover:bg-emerald-50/40"><td class="px-3 py-2 font-extrabold text-slate-900">${escapeHtml(x.name)}</td><td class="px-3 py-2 text-slate-600">${escapeHtml(x.buyDate)}</td><td class="px-3 py-2 text-slate-600">${escapeHtml(x.renewDate)}</td><td class="px-3 py-2 text-right font-bold text-emerald-700">${formatWon(x.price)}</td><td class="px-3 py-2 text-right font-bold text-slate-700">${formatWon(x.price * 12)}/년</td><td class="px-3 py-2 text-center"><button type="button" onclick="deleteSubscriptionItem('${x.id}')" class="text-xs font-bold text-slate-400 hover:text-rose-600">✕</button></td></tr>`).join("") : `<tr><td colspan="6" class="px-3 py-4 text-center text-slate-400">등록된 월간 결제 어플이 없습니다.</td></tr>`;
+
+      document.getElementById("subAnnualCountBadge").textContent = `${annuals.length}개`;
+      document.getElementById("subMonthlyCountBadge").textContent = `${monthlies.length}개`;
+      document.getElementById("subAnnualSumFoot").textContent = formatWon(annualTotal);
+      document.getElementById("subAnnualMonthlyFoot").textContent = `${formatWon(annualToMonthly)}/월`;
+      document.getElementById("subMonthlySumFoot").textContent = `${formatWon(monthlyTotal)}/월`;
+      document.getElementById("subMonthlyAnnualFoot").textContent = `${formatWon(monthlyAnnualized)}/년`;
+
+      const aBody = document.getElementById("subAnnualTableBody");
+      aBody.innerHTML = annuals.length ? annuals.map(x => `
+        <tr class="hover:bg-blue-50/40">
+          <td class="px-3 py-2 font-extrabold text-slate-900">${escapeHtml(x.name)}</td>
+          <td class="px-3 py-2 text-slate-600">${escapeHtml(x.buyDate)}</td>
+          <td class="px-3 py-2 text-slate-600">${escapeHtml(x.renewDate)}</td>
+          <td class="px-3 py-2 text-right font-bold text-slate-900">${formatWon(x.price)}</td>
+          <td class="px-3 py-2 text-right font-bold text-blue-700">${formatWon(x.price / 12)}/월</td>
+          <td class="px-3 py-2 text-center"><button type="button" onclick="deleteSubscriptionItem('${x.id}')" class="text-xs font-bold text-slate-400 hover:text-rose-600">✕</button></td>
+        </tr>`).join("") : `<tr><td colspan="6" class="px-3 py-4 text-center text-slate-400">등록된 연간 결제 어플이 없습니다.</td></tr>`;
+
+      const mBody = document.getElementById("subMonthlyTableBody");
+      mBody.innerHTML = monthlies.length ? monthlies.map(x => `
+        <tr class="hover:bg-emerald-50/40">
+          <td class="px-3 py-2 font-extrabold text-slate-900">${escapeHtml(x.name)}</td>
+          <td class="px-3 py-2 text-slate-600">${escapeHtml(x.buyDate)}</td>
+          <td class="px-3 py-2 text-slate-600">${escapeHtml(x.renewDate)}</td>
+          <td class="px-3 py-2 text-right font-bold text-emerald-700">${formatWon(x.price)}</td>
+          <td class="px-3 py-2 text-right font-bold text-slate-700">${formatWon(x.price * 12)}/년</td>
+          <td class="px-3 py-2 text-center"><button type="button" onclick="deleteSubscriptionItem('${x.id}')" class="text-xs font-bold text-slate-400 hover:text-rose-600">✕</button></td>
+        </tr>`).join("") : `<tr><td colspan="6" class="px-3 py-4 text-center text-slate-400">등록된 월간 결제 어플이 없습니다.</td></tr>`;
     }
 
     function buildSyncSnapshot() {
-      return { updatedAt: new Date().toISOString(), scheduleCategories: loadScheduleCategories(), scheduleTasksByDate: loadAllScheduleTasks(), archiveNotes: localStorage.getItem("cp_materials_archive") || "", newsBookmarks: JSON.parse(localStorage.getItem("cp_news_bookmarks") || "[]"), commonsBookmarks: JSON.parse(localStorage.getItem("cp_commons_bookmarks") || "[]"), readNewsIds: JSON.parse(localStorage.getItem("cp_read_news_ids") || "[]"), subscriptions: loadSubscriptions() };
+      return {
+        updatedAt: new Date().toISOString(),
+        scheduleCategories: loadScheduleCategories(),
+        scheduleTasksByDate: loadAllScheduleTasks(),
+        archiveNotes: localStorage.getItem("cp_materials_archive") || "",
+        newsBookmarks: JSON.parse(localStorage.getItem("cp_news_bookmarks") || "[]"),
+        commonsBookmarks: JSON.parse(localStorage.getItem("cp_commons_bookmarks") || "[]"),
+        readNewsIds: JSON.parse(localStorage.getItem("cp_read_news_ids") || "[]"),
+        subscriptions: loadSubscriptions()
+      };
     }
     function applySyncSnapshot(snap) {
       if (!snap || typeof snap !== "object") return false;
       if (Array.isArray(snap.scheduleCategories) && snap.scheduleCategories.length > 0) saveScheduleCategories(snap.scheduleCategories, false);
       if (snap.scheduleTasksByDate && typeof snap.scheduleTasksByDate === "object") saveAllScheduleTasks(snap.scheduleTasksByDate, false);
-      if (typeof snap.archiveNotes === "string") { localStorage.setItem("cp_materials_archive", snap.archiveNotes); const archBox = document.getElementById("archiveNotesBox"); if (archBox) archBox.value = snap.archiveNotes; updateArchiveCountBadge(); }
+      if (typeof snap.archiveNotes === "string") {
+        localStorage.setItem("cp_materials_archive", snap.archiveNotes);
+        const archBox = document.getElementById("archiveNotesBox");
+        if (archBox) archBox.value = snap.archiveNotes;
+        updateArchiveCountBadge();
+      }
       if (Array.isArray(snap.newsBookmarks)) localStorage.setItem("cp_news_bookmarks", JSON.stringify(snap.newsBookmarks));
       if (Array.isArray(snap.commonsBookmarks)) localStorage.setItem("cp_commons_bookmarks", JSON.stringify(snap.commonsBookmarks));
       if (Array.isArray(snap.readNewsIds)) localStorage.setItem("cp_read_news_ids", JSON.stringify(snap.readNewsIds));
@@ -684,27 +815,51 @@
       return true;
     }
     async function pushDataToSheet(showAlert = false) {
-      const url = getSyncUrl(); if (!url) return;
-      const inputUrl = document.getElementById("modalSyncUrl")?.value?.trim(); if (inputUrl) localStorage.setItem("cp_sheet_sync_url", inputUrl);
+      const url = getSyncUrl();
+      if (!url) { if (showAlert) alert("동기화 URL이 없습니다."); return; }
+      const inputUrl = document.getElementById("modalSyncUrl")?.value?.trim();
+      if (inputUrl) localStorage.setItem("cp_sheet_sync_url", inputUrl);
       setSyncStatusText("☁️ 시트에 저장 중...");
       try {
-        await fetch(getSyncUrl(), { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ payload: JSON.stringify(buildSyncSnapshot()) }) });
-        const stamp = formatKoreanShortDateTime(); localStorage.setItem("cp_last_sheet_sync", stamp); setSyncStatusText(`☁️ 자동 저장 완료 (${stamp})`);
+        await fetch(getSyncUrl(), {
+          method: "POST", mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ payload: JSON.stringify(buildSyncSnapshot()) })
+        });
+        const stamp = formatKoreanShortDateTime();
+        localStorage.setItem("cp_last_sheet_sync", stamp);
+        setSyncStatusText(`☁️ 자동 저장 완료 (${stamp})`);
         if (showAlert) { closeSyncModal(); alert("구글 시트에 저장 요청을 보냈습니다!"); }
-      } catch (e) { setSyncStatusText("☁️ 시트 저장 오류", true); if (showAlert) alert("저장 오류: " + (e?.message || e)); }
+      } catch (e) {
+        setSyncStatusText("☁️ 시트 저장 오류", true);
+        if (showAlert) alert("저장 중 오류가 발생했습니다: " + (e?.message || e));
+      }
     }
     async function pullDataFromSheet(showAlert = false) {
-      const url = getSyncUrl(); if (!url) return;
-      const inputUrl = document.getElementById("modalSyncUrl")?.value?.trim(); if (inputUrl) localStorage.setItem("cp_sheet_sync_url", inputUrl);
+      const url = getSyncUrl();
+      if (!url) { if (showAlert) alert("동기화 URL이 없습니다."); return; }
+      const inputUrl = document.getElementById("modalSyncUrl")?.value?.trim();
+      if (inputUrl) localStorage.setItem("cp_sheet_sync_url", inputUrl);
       setSyncStatusText("☁️ 시트에서 불러오는 중...");
       try {
         const data = await (await fetch(`${getSyncUrl()}?t=${Date.now()}`, { method: "GET" })).json();
         if (!data || !data.ok) throw new Error("시트 응답 오류");
-        if (!data.payload) { const lastSync = localStorage.getItem("cp_last_sheet_sync"); setSyncStatusText(lastSync ? `☁️ 자동 저장 켜짐 (${lastSync})` : "☁️ 자동 저장 켜짐 (새 데이터 대기)"); if (showAlert) alert("저장된 백업 데이터가 없습니다."); return; }
+        if (!data.payload) {
+          const lastSync = localStorage.getItem("cp_last_sheet_sync");
+          setSyncStatusText(lastSync ? `☁️ 자동 저장 켜짐 (${lastSync})` : "☁️ 자동 저장 켜짐 (새 데이터 대기)");
+          if (showAlert) alert("구글 시트에 아직 저장된 백업 데이터가 없습니다.");
+          return;
+        }
         applySyncSnapshot(typeof data.payload === "string" ? JSON.parse(data.payload) : data.payload);
-        const stamp = formatKoreanShortDateTime(); localStorage.setItem("cp_last_sheet_sync", stamp); setSyncStatusText(`☁️ 동기화됨 (${stamp})`);
+        const stamp = formatKoreanShortDateTime();
+        localStorage.setItem("cp_last_sheet_sync", stamp);
+        setSyncStatusText(`☁️ 동기화됨 (${stamp})`);
         if (showAlert) { closeSyncModal(); alert("구글 시트에서 데이터를 불러왔습니다!"); }
-      } catch (e) { const lastSync = localStorage.getItem("cp_last_sheet_sync"); setSyncStatusText(lastSync ? `☁️ 시트 대기 (${lastSync})` : "☁️ 시트 연결 확인 필요", true); if (showAlert) alert("불러오기 오류: " + (e?.message || e)); }
+      } catch (e) {
+        const lastSync = localStorage.getItem("cp_last_sheet_sync");
+        setSyncStatusText(lastSync ? `☁️ 시트 대기 (${lastSync})` : "☁️ 시트 연결 확인 필요", true);
+        if (showAlert) alert("불러오기 중 오류가 발생했습니다: " + (e?.message || e));
+      }
     }
 
     function formatKoreanShortDateTime(inputDate = new Date()) {
@@ -714,10 +869,81 @@
     }
 
     const QUICK_LINKS = [
-      [{ name: "카카오톡", icon: "💬", url: "https://accounts.kakao.com/" }, { name: "네이버", icon: "🟢", url: "https://www.naver.com/" }, { name: "유튜브", icon: "▶️", url: "https://www.youtube.com/" }, { name: "틱톡", icon: "🎵", url: "https://www.tiktok.com/" }, { name: "네이버지도", icon: "🗺️", url: "https://map.naver.com/" }, { name: "일정보기", icon: "📅", url: "https://calendar.google.com/" }],
-      [{ name: "힉스필드", icon: "🎞️", url: "https://higgsfield.ai/" }, { name: "Suno AI", icon: "🎧", url: "https://suno.com/" }, { name: "파트너스", icon: "🛒", url: "https://partners.coupang.com/" }, { name: "인스타", icon: "📸", url: "https://www.instagram.com/" }, { name: "드라이브", icon: "☁️", url: "https://drive.google.com/" }, { name: "캡컷", icon: "✂️", url: "https://www.capcut.com/" }],
-      [{ name: "넥스트엑스", icon: "🟢", url: "https://blog.naver.com/nextx500" }, { name: "넥스트픽", icon: "🟢", url: "https://blog.naver.com/nextx5000" }, { name: "84sanga", icon: "🟢", url: "https://blog.naver.com/84sanga" }, { name: "넥스트 이슈", icon: "🟠", url: "https://nextx500.blogspot.com" }, { name: "넥스트 라이프", icon: "📝", url: "https://nextxlife.tistory.com" }, { name: "넥스트 테크", icon: "📝", url: "https://nextxtech.tistory.com" }]
+      [
+        { name: "카카오톡", icon: "💬", url: "https://accounts.kakao.com/" },
+        { name: "네이버", icon: "🟢", url: "https://www.naver.com/" },
+        { name: "유튜브", icon: "▶️", url: "https://www.youtube.com/" },
+        { name: "틱톡", icon: "🎵", url: "https://www.tiktok.com/" },
+        { name: "네이버지도", icon: "🗺️", url: "https://map.naver.com/" },
+        { name: "일정보기", icon: "📅", url: "https://calendar.google.com/" }
+      ],
+      [
+        { name: "힉스필드", icon: "🎞️", url: "https://higgsfield.ai/" },
+        { name: "Suno AI", icon: "🎧", url: "https://suno.com/" },
+        { name: "파트너스", icon: "🛒", url: "https://partners.coupang.com/" },
+        { name: "인스타", icon: "📸", url: "https://www.instagram.com/" },
+        { name: "드라이브", icon: "☁️", url: "https://drive.google.com/" },
+        { name: "캡컷", icon: "✂️", url: "https://www.capcut.com/" }
+      ],
+      [
+        { name: "넥스트엑스", icon: "🟢", url: "https://blog.naver.com/nextx500" },
+        { name: "넥스트픽", icon: "🟢", url: "https://blog.naver.com/nextx5000" },
+        { name: "84sanga", icon: "🟢", url: "https://blog.naver.com/84sanga" },
+        { name: "넥스트 이슈", icon: "🟠", url: "https://nextx500.blogspot.com" },
+        { name: "넥스트 라이프", icon: "📝", url: "https://nextxlife.tistory.com" },
+        { name: "넥스트 테크", icon: "📝", url: "https://nextxtech.tistory.com" }
+      ],
+      [
+        { name: "IG 84sanga", icon: "📸", url: "https://www.instagram.com/84sanga/" },
+        { name: "IG nextx500", icon: "📸", url: "https://www.instagram.com/nextx500/" },
+        { name: "IG onbox_shop", icon: "📸", url: "https://www.instagram.com/onbox_shop/" },
+        { name: "TH @84sanga", icon: "🧵", url: "https://www.threads.com/@84sanga" },
+        { name: "TH @nextx500", icon: "🧵", url: "https://www.threads.com/@nextx500" },
+        { name: "TH @onbox_shop", icon: "🧵", url: "https://www.threads.com/@onbox_shop" }
+      ]
     ];
+
+    const KR_HOLIDAYS = {
+      "2026-01-01": "신정",
+      "2026-02-16": "설날 연휴",
+      "2026-02-17": "설날",
+      "2026-02-18": "설날 연휴",
+      "2026-03-01": "삼일절",
+      "2026-03-02": "대체공휴일",
+      "2026-05-05": "어린이날",
+      "2026-05-24": "부처님오신날",
+      "2026-05-25": "대체공휴일",
+      "2026-06-06": "현충일",
+      "2026-08-15": "광복절",
+      "2026-08-17": "대체공휴일",
+      "2026-09-24": "추석 연휴",
+      "2026-09-25": "추석",
+      "2026-09-26": "추석 연휴",
+      "2026-10-03": "개천절",
+      "2026-10-05": "대체공휴일",
+      "2026-10-09": "한글날",
+      "2026-12-25": "성탄절",
+      "2027-01-01": "신정",
+      "2027-02-06": "설날 연휴",
+      "2027-02-07": "설날",
+      "2027-02-08": "설날 연휴",
+      "2027-02-09": "대체공휴일",
+      "2027-03-01": "삼일절",
+      "2027-05-05": "어린이날",
+      "2027-05-13": "부처님오신날",
+      "2027-06-06": "현충일",
+      "2027-08-15": "광복절",
+      "2027-08-16": "대체공휴일",
+      "2027-09-14": "추석 연휴",
+      "2027-09-15": "추석",
+      "2027-09-16": "추석 연휴",
+      "2027-10-03": "개천절",
+      "2027-10-04": "대체공휴일",
+      "2027-10-09": "한글날",
+      "2027-10-11": "대체공휴일",
+      "2027-12-25": "성탄절"
+    };
+
     const DAILY_COUPANG_PICKS = [
       { title: "겨울 방한·출퇴근 핫팩 대용량 묶음", tag: "시즌 고전환", memo: "지속시간·개당 단가 비교 강조", url: "" },
       { title: "주방·욕실 수납 정리템 베스트", tag: "생활 필수", memo: "전후 비교 배치 시 클릭률 상승", url: "" },
@@ -765,28 +991,53 @@
       { id: "n8", cat: "정치", title: "네이버 정치 브리핑", link: "https://news.naver.com/section/100", pubAt: formatKoreanShortDateTime() }
     ];
 
-    let selectedTotalEpisodes = 24, dramaHistory = { step1: "", step2: "", step3: "", step5: "" }, isContiUnlocked = false, episodeContiMap = {}, dramaKeyMode = "free";
+    let selectedTotalEpisodes = 24, dramaHistory = { step1: "", step2: "", step3: "", step5: "" }, isContiUnlocked = false, episodeContiMap = {};
+    let dramaKeyMode = "free";
     let allNewsItems = [], activeNewsCat = "전체", newsPage = 1; const NEWS_PER_PAGE = 7;
     let activeCommonsCat = "전체", commonsPage = 1; const COMMONS_PER_PAGE = 4;
 
     const DEFAULT_SCHEDULE_CATEGORIES = ["할일", "개인할일", "구매할것"];
-    let calCursorYear = new Date().getFullYear(), calCursorMonth = new Date().getMonth(), selectedCalDateStr = getTodayDateStr();
+    let calCursorYear = new Date().getFullYear();
+    let calCursorMonth = new Date().getMonth();
+    let selectedCalDateStr = getTodayDateStr();
 
-    function getTodayDateStr() { const now = new Date(); return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`; }
-    function loadScheduleCategories() { const saved = JSON.parse(localStorage.getItem("cp_schedule_cats") || "null"); if (!Array.isArray(saved) || saved.length === 0) return [...DEFAULT_SCHEDULE_CATEGORIES]; const cleaned = []; saved.forEach(c => { const name = String(c || "").trim(); if (name && !cleaned.includes(name)) cleaned.push(name); }); return cleaned.length > 0 ? cleaned : [...DEFAULT_SCHEDULE_CATEGORIES]; }
-    function saveScheduleCategories(cats, triggerAuto = true) { localStorage.setItem("cp_schedule_cats", JSON.stringify(cats)); if (triggerAuto) scheduleAutoSaveToSheet(); }
-    function loadAllScheduleTasks() { try { const p = JSON.parse(localStorage.getItem("cp_schedule_tasks_by_date") || "{}"); return p && typeof p === "object" ? p : {}; } catch (e) { return {}; } }
-    function saveAllScheduleTasks(map, triggerAuto = true) { localStorage.setItem("cp_schedule_tasks_by_date", JSON.stringify(map)); if (triggerAuto) scheduleAutoSaveToSheet(); }
+    function getTodayDateStr() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    }
+    function loadScheduleCategories() {
+      const saved = JSON.parse(localStorage.getItem("cp_schedule_cats") || "null");
+      if (!Array.isArray(saved) || saved.length === 0) return [...DEFAULT_SCHEDULE_CATEGORIES];
+      const cleaned = [];
+      saved.forEach(c => { const name = String(c || "").trim(); if (name && !cleaned.includes(name)) cleaned.push(name); });
+      return cleaned.length > 0 ? cleaned : [...DEFAULT_SCHEDULE_CATEGORIES];
+    }
+    function saveScheduleCategories(cats, triggerAuto = true) {
+      localStorage.setItem("cp_schedule_cats", JSON.stringify(cats));
+      if (triggerAuto) scheduleAutoSaveToSheet();
+    }
+    function loadAllScheduleTasks() {
+      try { const p = JSON.parse(localStorage.getItem("cp_schedule_tasks_by_date") || "{}"); return p && typeof p === "object" ? p : {}; } catch (e) { return {}; }
+    }
+    function saveAllScheduleTasks(map, triggerAuto = true) {
+      localStorage.setItem("cp_schedule_tasks_by_date", JSON.stringify(map));
+      if (triggerAuto) scheduleAutoSaveToSheet();
+    }
     function rolloverUnfinishedPastTasks() {
       const todayStr = getTodayDateStr(), map = loadAllScheduleTasks(), cats = loadScheduleCategories(), fallbackCat = cats[0] || "할일";
-      let changed = false; if (!Array.isArray(map[todayStr])) map[todayStr] = [];
+      let changed = false;
+      if (!Array.isArray(map[todayStr])) map[todayStr] = [];
       Object.keys(map).forEach(dateStr => {
         if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return;
         if (dateStr < todayStr) {
-          (Array.isArray(map[dateStr]) ? map[dateStr] : []).filter(t => !t.done).forEach(t => {
-            if (!map[todayStr].some(i => !i.done && i.title === t.title && (i.cat || fallbackCat) === (t.cat || fallbackCat))) map[todayStr].push({ id: "tsk_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7), cat: t.cat || fallbackCat, title: t.title, done: false });
+          const pastList = Array.isArray(map[dateStr]) ? map[dateStr] : [];
+          pastList.filter(t => !t.done).forEach(t => {
+            if (!map[todayStr].some(i => !i.done && i.title === t.title && (i.cat || fallbackCat) === (t.cat || fallbackCat))) {
+              map[todayStr].push({ id: "tsk_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7), cat: t.cat || fallbackCat, title: t.title, done: false });
+            }
           });
-          delete map[dateStr]; changed = true;
+          delete map[dateStr];
+          changed = true;
         }
       });
       if (changed) saveAllScheduleTasks(map, false);
@@ -803,126 +1054,291 @@
       if (!name) { alert("추가할 큰 카테고리 이름을 입력하세요."); inp?.focus(); return; }
       const cats = loadScheduleCategories();
       if (!cats.includes(name)) { cats.push(name); saveScheduleCategories(cats, true); } else alert(`'${name}' 카테고리가 이미 있습니다.`);
-      if (inp) inp.value = ""; syncCategorySelects(name); renderAllSchedules();
+      if (inp) inp.value = "";
+      syncCategorySelects(name); renderAllSchedules();
     }
     function renameScheduleCategory(oldName) {
-      const nextRaw = prompt(`'${oldName}' 카테고리 이름을 새 이름으로 바꾸세요:`, oldName); if (nextRaw === null) return;
-      const nextName = nextRaw.trim(); if (!nextName || nextName === oldName) return;
-      const cats = loadScheduleCategories(); if (cats.includes(nextName)) return alert("이미 같은 이름의 카테고리가 있습니다.");
-      const updatedCats = cats.map(c => (c === oldName ? nextName : c)); saveScheduleCategories(updatedCats, false);
-      const map = loadAllScheduleTasks(); Object.keys(map).forEach(d => { if (Array.isArray(map[d])) map[d].forEach(t => { if ((t.cat || updatedCats[0]) === oldName) t.cat = nextName; }); });
+      const nextRaw = prompt(`'${oldName}' 카테고리 이름을 새 이름으로 바꾸세요:`, oldName);
+      if (nextRaw === null) return;
+      const nextName = nextRaw.trim();
+      if (!nextName) return alert("비어 있는 이름은 사용할 수 없습니다.");
+      if (nextName === oldName) return;
+      const cats = loadScheduleCategories();
+      if (cats.includes(nextName)) return alert("이미 같은 이름의 카테고리가 있습니다.");
+      const updatedCats = cats.map(c => (c === oldName ? nextName : c));
+      saveScheduleCategories(updatedCats, false);
+      const map = loadAllScheduleTasks();
+      Object.keys(map).forEach(d => { if (Array.isArray(map[d])) map[d].forEach(t => { if ((t.cat || updatedCats[0]) === oldName) t.cat = nextName; }); });
       saveAllScheduleTasks(map, true); syncCategorySelects(nextName); renderAllSchedules();
     }
     function deleteScheduleCategory(catName) {
-      const cats = loadScheduleCategories(); if (cats.length <= 1) return alert("카테고리는 최소 1개 이상 남겨두어야 합니다.");
+      const cats = loadScheduleCategories();
+      if (cats.length <= 1) return alert("카테고리는 최소 1개 이상 남겨두어야 합니다.");
       if (!confirm(`'${catName}' 회색 칸을 삭제할까요?`)) return;
-      const nextCats = cats.filter(c => c !== catName); saveScheduleCategories(nextCats, true); syncCategorySelects(nextCats[0] || ""); renderAllSchedules();
+      const nextCats = cats.filter(c => c !== catName);
+      saveScheduleCategories(nextCats, true); syncCategorySelects(nextCats[0] || ""); renderAllSchedules();
     }
     function addScheduleTask(source) {
       rolloverUnfinishedPastTasks();
       const cats = loadScheduleCategories(), defaultCat = cats[0] || "할일", todayStr = getTodayDateStr();
       let targetDate = selectedCalDateStr, cat = defaultCat, title = "";
-      if (source === "today") { targetDate = todayStr; cat = document.getElementById("todayQuickCat")?.value || defaultCat; const inp = document.getElementById("todayQuickInput"); title = (inp?.value || "").trim(); if (!title) return alert("오늘 할 일을 입력하세요."); inp.value = ""; }
-      else { targetDate = selectedCalDateStr || todayStr; cat = document.getElementById("calTaskCategory")?.value || defaultCat; const inp = document.getElementById("calTaskTitle"); title = (inp?.value || "").trim(); if (!title) return alert("등록할 일정 내용을 입력하세요."); inp.value = ""; }
-      const map = loadAllScheduleTasks(); if (!Array.isArray(map[targetDate])) map[targetDate] = [];
+      if (source === "today") {
+        targetDate = todayStr; cat = document.getElementById("todayQuickCat")?.value || defaultCat;
+        const inp = document.getElementById("todayQuickInput"); title = (inp?.value || "").trim();
+        if (!title) return alert("오늘 할 일을 입력하세요."); inp.value = "";
+      } else {
+        targetDate = selectedCalDateStr || todayStr; cat = document.getElementById("calTaskCategory")?.value || defaultCat;
+        const inp = document.getElementById("calTaskTitle"); title = (inp?.value || "").trim();
+        if (!title) return alert("등록할 일정 내용을 입력하세요."); inp.value = "";
+      }
+      const map = loadAllScheduleTasks();
+      if (!Array.isArray(map[targetDate])) map[targetDate] = [];
       map[targetDate].push({ id: "tsk_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7), cat, title, done: false });
       saveAllScheduleTasks(map, true); renderAllSchedules();
     }
-    function toggleScheduleTaskDone(dateStr, taskId) { const map = loadAllScheduleTasks(), target = map[dateStr]?.find(t => t.id === taskId); if (!target) return; target.done = !target.done; saveAllScheduleTasks(map, true); renderAllSchedules(); }
-    function deleteScheduleTask(dateStr, taskId) { const map = loadAllScheduleTasks(); if (!Array.isArray(map[dateStr])) return; map[dateStr] = map[dateStr].filter(t => t.id !== taskId); if (!map[dateStr].length) delete map[dateStr]; saveAllScheduleTasks(map, true); renderAllSchedules(); }
-    function toggleTodaySchedulePanel(forceOpen = null) { rolloverUnfinishedPastTasks(); const panel = document.getElementById("todaySchedulePanel"); if (!panel) return; if (forceOpen === true) panel.classList.remove("hidden"); else if (forceOpen === false) panel.classList.add("hidden"); else panel.classList.toggle("hidden"); if (!panel.classList.contains("hidden")) renderTodayBoard(); }
+    function toggleScheduleTaskDone(dateStr, taskId) {
+      const map = loadAllScheduleTasks(), list = map[dateStr];
+      if (!Array.isArray(list)) return;
+      const target = list.find(t => t.id === taskId);
+      if (!target) return;
+      target.done = !target.done; saveAllScheduleTasks(map, true); renderAllSchedules();
+    }
+    function deleteScheduleTask(dateStr, taskId) {
+      const map = loadAllScheduleTasks();
+      if (!Array.isArray(map[dateStr])) return;
+      map[dateStr] = map[dateStr].filter(t => t.id !== taskId);
+      if (map[dateStr].length === 0) delete map[dateStr];
+      saveAllScheduleTasks(map, true); renderAllSchedules();
+    }
+    function toggleTodaySchedulePanel(forceOpen = null) {
+      rolloverUnfinishedPastTasks();
+      const panel = document.getElementById("todaySchedulePanel");
+      if (!panel) return;
+      if (forceOpen === true) panel.classList.remove("hidden");
+      else if (forceOpen === false) panel.classList.add("hidden");
+      else panel.classList.toggle("hidden");
+      if (!panel.classList.contains("hidden")) renderTodayBoard();
+    }
     function scrollToCalendarSection() { document.getElementById("calendarScheduleSection")?.scrollIntoView({ behavior: "smooth" }); document.getElementById("calendarRegisterForm")?.classList.remove("hidden"); }
     function toggleCalendarDrawer() { document.getElementById("calendarRegisterForm")?.classList.toggle("hidden"); }
-    function shiftCalendarMonth(delta) { calCursorMonth += delta; if (calCursorMonth < 0) { calCursorMonth = 11; calCursorYear -= 1; } else if (calCursorMonth > 11) { calCursorMonth = 0; calCursorYear += 1; } renderCalendarGrid(); }
-    function jumpToTodayInCalendar() { rolloverUnfinishedPastTasks(); const now = new Date(); calCursorYear = now.getFullYear(); calCursorMonth = now.getMonth(); selectedCalDateStr = getTodayDateStr(); document.getElementById("calendarRegisterForm")?.classList.remove("hidden"); renderAllSchedules(); }
+    function shiftCalendarMonth(delta) {
+      calCursorMonth += delta;
+      if (calCursorMonth < 0) { calCursorMonth = 11; calCursorYear -= 1; } else if (calCursorMonth > 11) { calCursorMonth = 0; calCursorYear += 1; }
+      renderCalendarGrid();
+    }
+    function jumpToTodayInCalendar() {
+      rolloverUnfinishedPastTasks();
+      const now = new Date();
+      calCursorYear = now.getFullYear(); calCursorMonth = now.getMonth(); selectedCalDateStr = getTodayDateStr();
+      document.getElementById("calendarRegisterForm")?.classList.remove("hidden"); renderAllSchedules();
+    }
     function selectCalendarDate(dateStr) { selectedCalDateStr = dateStr; document.getElementById("calendarRegisterForm")?.classList.remove("hidden"); renderCalendarGrid(); renderSelectedDateBoard(); }
     function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
     function renderCalendarGrid() {
-      const titleEl = document.getElementById("calendarMonthTitle"), gridEl = document.getElementById("calendarDaysGrid"); if (!titleEl || !gridEl) return;
+      const titleEl = document.getElementById("calendarMonthTitle"), gridEl = document.getElementById("calendarDaysGrid");
+      if (!titleEl || !gridEl) return;
       titleEl.textContent = `${calCursorYear}년 ${calCursorMonth + 1}월`;
-      const todayStr = getTodayDateStr(), allTasks = loadAllScheduleTasks(), firstDay = new Date(calCursorYear, calCursorMonth, 1).getDay(), lastDate = new Date(calCursorYear, calCursorMonth + 1, 0).getDate();
-      let html = ""; for (let i = 0; i < firstDay; i++) html += `<div class="h-12 rounded-lg bg-slate-100/50"></div>`;
+      const todayStr = getTodayDateStr(), allTasks = loadAllScheduleTasks();
+      const firstDay = new Date(calCursorYear, calCursorMonth, 1).getDay(), lastDate = new Date(calCursorYear, calCursorMonth + 1, 0).getDate();
+      let html = "";
+      for (let i = 0; i < firstDay; i++) html += `<div class="h-14 rounded-lg bg-slate-100/50"></div>`;
       for (let d = 1; d <= lastDate; d++) {
         const dateStr = `${calCursorYear}-${String(calCursorMonth + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        const holidayName = KR_HOLIDAYS[dateStr] || "";
+        const dayOfWeek = new Date(calCursorYear, calCursorMonth, d).getDay();
+        const isHoliday = Boolean(holidayName) || dayOfWeek === 0;
         const dayTasks = Array.isArray(allTasks[dateStr]) ? allTasks[dateStr] : [], remaining = dayTasks.filter(t => !t.done).length;
         const isSelected = dateStr === selectedCalDateStr, isToday = dateStr === todayStr;
-        const boxClass = isSelected ? "bg-blue-600 text-white border-blue-700 shadow-sm" : isToday ? "bg-amber-100 text-amber-950 border-amber-400 font-extrabold" : "bg-white hover:bg-blue-50 text-slate-800 border-slate-200";
-        const badgeHtml = remaining > 0 ? `<span class="text-[9px] font-extrabold px-1.5 py-0.2 rounded-full ${isSelected ? 'bg-white/25 text-white' : 'bg-blue-100 text-blue-800'}">${remaining}건</span>` : (dayTasks.length > 0 ? `<span class="text-[9px] font-extrabold px-1.5 py-0.2 rounded-full ${isSelected ? 'bg-white/25 text-white' : 'bg-slate-200 text-slate-700'}">완료</span>` : `<span class="text-[9px] opacity-40">+</span>`);
-        html += `<button type="button" onclick="selectCalendarDate('${dateStr}')" class="h-12 rounded-lg border ${boxClass} p-1 flex flex-col items-center justify-between transition"><span class="text-[11px] font-extrabold leading-none">${d}</span>${badgeHtml}</button>`;
+        const boxClass = isSelected
+          ? "bg-blue-600 text-white border-blue-700 shadow-sm"
+          : isToday
+            ? "bg-amber-100 text-amber-950 border-amber-400 font-extrabold"
+            : holidayName
+              ? "bg-rose-50/90 hover:bg-rose-100 border-rose-200"
+              : "bg-white hover:bg-blue-50 text-slate-800 border-slate-200";
+        const numColor = isSelected ? "text-white" : isHoliday ? "text-rose-600" : dayOfWeek === 6 ? "text-blue-600" : "text-slate-800";
+        const holidaySub = holidayName
+          ? `<span class="text-[8px] leading-tight truncate max-w-full ${isSelected ? 'text-rose-100 font-bold' : 'text-rose-600 font-extrabold'}">${escapeHtml(holidayName)}</span>`
+          : "";
+        const badgeHtml = remaining > 0
+          ? `<span class="text-[9px] font-extrabold px-1.5 py-0.2 rounded-full ${isSelected ? 'bg-white/25 text-white' : 'bg-blue-100 text-blue-800'}">${remaining}건</span>`
+          : (dayTasks.length > 0
+            ? `<span class="text-[9px] font-extrabold px-1.5 py-0.2 rounded-full ${isSelected ? 'bg-white/25 text-white' : 'bg-slate-200 text-slate-700'}">완료</span>`
+            : `<span class="text-[9px] opacity-40">+</span>`);
+        html += `<button type="button" onclick="selectCalendarDate('${dateStr}')" class="h-14 rounded-lg border ${boxClass} p-1 flex flex-col items-center justify-between transition"><span class="text-[11px] font-extrabold leading-none ${numColor}">${d}</span>${holidaySub}${badgeHtml}</button>`;
       }
       gridEl.innerHTML = html;
     }
     function buildCategoryCardsHtml(dateStr, tasks) {
-      const cats = loadScheduleCategories(); if (!cats.length) return `<div class="col-span-full text-xs text-slate-500 p-4 text-center">카테고리가 없습니다.</div>`;
+      const cats = loadScheduleCategories();
+      if (cats.length === 0) return `<div class="col-span-full text-xs text-slate-500 bg-slate-50 border border-dashed border-slate-300 rounded-xl p-4 text-center">카테고리가 없습니다.</div>`;
       return cats.map((cat, idx) => {
         const catTasks = tasks.filter(t => (t.cat || cats[0]) === cat || (idx === 0 && !cats.includes(t.cat)));
         const remainingCount = catTasks.filter(t => !t.done).length;
-        const itemsHtml = catTasks.length ? catTasks.map(t => `<div class="flex items-start justify-between gap-2 bg-white border border-slate-200 ${t.done ? 'bg-slate-50/70' : ''} rounded-lg px-2.5 py-2"><label class="flex items-start gap-2 cursor-pointer flex-1 min-w-0 select-none"><input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleScheduleTaskDone('${dateStr}', '${t.id}')" class="sr-only" /><span class="w-4 h-4 mt-0.5 rounded border flex items-center justify-center text-[11px] font-black shrink-0 transition ${t.done ? 'bg-blue-600 border-blue-600 text-white' : 'bg-white border-slate-400 hover:border-blue-600 text-transparent'}">✓</span><span class="text-xs break-words ${t.done ? 'task-done-text' : 'text-slate-800 font-semibold'}">${escapeHtml(t.title)}</span></label><button type="button" onclick="deleteScheduleTask('${dateStr}', '${t.id}')" class="text-[11px] text-slate-400 hover:text-rose-600 font-bold shrink-0">✕</button></div>`).join("") : `<div class="text-[11px] text-slate-400 py-2 text-center bg-white/60 rounded-lg border border-dashed border-slate-200">등록된 항목 없음</div>`;
-        return `<div class="bg-slate-50 border border-slate-200/90 rounded-xl p-2.5 space-y-2"><div class="flex items-center justify-between gap-1 border-b border-slate-200 pb-1"><span class="text-xs font-extrabold text-slate-800 truncate">${escapeHtml(cat)}</span><div class="flex items-center gap-1 shrink-0"><span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600">${remainingCount}/${catTasks.length}건</span><button type="button" onclick="renameScheduleCategory('${escapeHtml(cat)}')" class="text-[11px] text-slate-500 hover:text-blue-600 font-bold px-1">✎</button><button type="button" onclick="deleteScheduleCategory('${escapeHtml(cat)}')" class="text-[11px] text-slate-400 hover:text-rose-600 font-bold px-0.5">✕</button></div></div><div class="space-y-1.5">${itemsHtml}</div></div>`;
+        const itemsHtml = catTasks.length > 0 ? catTasks.map(t => {
+          const isDone = Boolean(t.done);
+          return `<div class="flex items-start justify-between gap-2 bg-white border border-slate-200 ${isDone ? 'bg-slate-50/70' : ''} rounded-lg px-2.5 py-2"><label class="flex items-start gap-2 cursor-pointer flex-1 min-w-0 select-none"><input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleScheduleTaskDone('${dateStr}', '${t.id}')" class="sr-only" /><span class="w-4 h-4 mt-0.5 rounded border flex items-center justify-center text-[11px] font-black shrink-0 transition ${isDone ? 'bg-blue-600 border-blue-600 text-white' : 'bg-white border-slate-400 hover:border-blue-600 text-transparent'}">✓</span><span class="text-xs break-words ${isDone ? 'task-done-text' : 'text-slate-800 font-semibold'}">${escapeHtml(t.title)}</span></label><button type="button" onclick="deleteScheduleTask('${dateStr}', '${t.id}')" title="삭제" class="text-[11px] text-slate-400 hover:text-rose-600 font-bold shrink-0">✕</button></div>`;
+        }).join("") : `<div class="text-[11px] text-slate-400 py-2 text-center bg-white/60 rounded-lg border border-dashed border-slate-200">등록된 항목 없음</div>`;
+        return `<div class="bg-slate-50 border border-slate-200/90 rounded-xl p-2.5 space-y-2"><div class="flex items-center justify-between gap-1 border-b border-slate-200 pb-1"><span class="text-xs font-extrabold text-slate-800 truncate">${escapeHtml(cat)}</span><div class="flex items-center gap-1 shrink-0"><span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600">${remainingCount}/${catTasks.length}건</span><button type="button" onclick="renameScheduleCategory('${escapeHtml(cat)}')" title="이름 수정" class="text-[11px] text-slate-500 hover:text-blue-600 font-bold px-1">✎</button><button type="button" onclick="deleteScheduleCategory('${escapeHtml(cat)}')" title="카테고리 삭제" class="text-[11px] text-slate-400 hover:text-rose-600 font-bold px-0.5">✕</button></div></div><div class="space-y-1.5">${itemsHtml}</div></div>`;
       }).join("");
     }
-    function renderTodayBoard() { const todayStr = getTodayDateStr(), todayTasks = Array.isArray(loadAllScheduleTasks()[todayStr]) ? loadAllScheduleTasks()[todayStr] : []; document.getElementById("todayDateLabel").textContent = todayStr; document.getElementById("headerTodayCountBadge").textContent = `${todayTasks.filter(t => !t.done).length}`; document.getElementById("todayCategoryBoard").innerHTML = buildCategoryCardsHtml(todayStr, todayTasks); }
-    function renderSelectedDateBoard() { const todayStr = getTodayDateStr(), tasks = Array.isArray(loadAllScheduleTasks()[selectedCalDateStr]) ? loadAllScheduleTasks()[selectedCalDateStr] : []; document.getElementById("selectedCalDateLabel").textContent = selectedCalDateStr; document.getElementById("selectedCalTodayBadge")?.classList.toggle("hidden", selectedCalDateStr !== todayStr); document.getElementById("selectedDateCategoryBoard").innerHTML = buildCategoryCardsHtml(selectedCalDateStr, tasks); }
+    function renderTodayBoard() {
+      const todayStr = getTodayDateStr(), todayTasks = Array.isArray(loadAllScheduleTasks()[todayStr]) ? loadAllScheduleTasks()[todayStr] : [];
+      document.getElementById("todayDateLabel").textContent = todayStr;
+      document.getElementById("headerTodayCountBadge").textContent = `${todayTasks.filter(t => !t.done).length}`;
+      document.getElementById("todayCategoryBoard").innerHTML = buildCategoryCardsHtml(todayStr, todayTasks);
+    }
+    function renderSelectedDateBoard() {
+      const todayStr = getTodayDateStr(), tasks = Array.isArray(loadAllScheduleTasks()[selectedCalDateStr]) ? loadAllScheduleTasks()[selectedCalDateStr] : [];
+      document.getElementById("selectedCalDateLabel").textContent = selectedCalDateStr;
+      const badge = document.getElementById("selectedCalTodayBadge");
+      if (badge) badge.classList.toggle("hidden", selectedCalDateStr !== todayStr);
+      const hBadge = document.getElementById("selectedCalHolidayBadge");
+      const holidayName = KR_HOLIDAYS[selectedCalDateStr];
+      if (hBadge) {
+        if (holidayName) { hBadge.textContent = `🇰🇷 ${holidayName}`; hBadge.classList.remove("hidden"); }
+        else hBadge.classList.add("hidden");
+      }
+      document.getElementById("selectedDateCategoryBoard").innerHTML = buildCategoryCardsHtml(selectedCalDateStr, tasks);
+    }
     function renderAllSchedules() { rolloverUnfinishedPastTasks(); renderCalendarGrid(); renderTodayBoard(); renderSelectedDateBoard(); }
 
     function prettifyOutputText(t) { return !t ? "" : "★ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ★\n" + t.replace(/^#{1,6}\s*/gm, "◆ ").replace(/\*\*(.*?)\*\*/g, "[$1]").replace(/^\s*[-*]\s+/gm, "★ ").trim() + "\n★ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ★"; }
-    function goHomeView() { selectTool("yt_link"); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    function goHomeView() { selectTool("coupang_check"); window.scrollTo({ top: 0, behavior: "smooth" }); }
     function scrollToZone(z) { if (z === "top") window.scrollTo({ top: 0, behavior: "smooth" }); else if (z === "middle") document.getElementById("workspaceContainer")?.scrollIntoView({ behavior: "smooth" }); else document.getElementById("bottomZone")?.scrollIntoView({ behavior: "smooth" }); }
     function selectTool(id) {
       document.querySelectorAll(".tool-panel").forEach(p => p.classList.add("hidden"));
       document.getElementById("panel-" + id)?.classList.remove("hidden");
       document.querySelectorAll(".tool-card").forEach(b => { b.classList.remove("active", "border-2", "border-blue-500", "bg-white"); b.classList.add("border", "border-slate-200", "bg-slate-50/70"); });
-      const ab = document.getElementById("btn-" + id); if (ab) { ab.classList.remove("border", "border-slate-200", "bg-slate-50/70"); ab.classList.add("active", "border-2", "border-blue-500", "bg-white"); }
+      const ab = document.getElementById("btn-" + id);
+      if (ab) { ab.classList.remove("border", "border-slate-200", "bg-slate-50/70"); ab.classList.add("active", "border-2", "border-blue-500", "bg-white"); }
       if (id === "sub_manager") renderSubscriptions();
     }
-    function setDramaKeyMode(mode) { dramaKeyMode = mode === "paid" ? "paid" : "free"; const f = document.getElementById("dramaModeFreeBtn"), p = document.getElementById("dramaModePaidBtn"); if (f && p) { f.className = dramaKeyMode === "free" ? "px-2.5 py-1 rounded-lg bg-emerald-600 text-white" : "px-2.5 py-1 rounded-lg text-slate-700"; p.className = dramaKeyMode === "paid" ? "px-2.5 py-1 rounded-lg bg-orange-600 text-white" : "px-2.5 py-1 rounded-lg text-slate-700"; } }
-    function renderQuickLinks() { document.getElementById("quickLinksContainer").innerHTML = QUICK_LINKS.map(r => `<div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">${r.map(i => `<a href="${i.url}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 text-[11px] sm:text-xs font-bold text-slate-700 truncate"><span>${i.icon}</span><span class="truncate">${i.name}</span></a>`).join("")}</div>`).join(""); }
-
-    function getDiffFromKoreaHours(tz) { const now = new Date(), r = Math.round(((new Date(now.toLocaleString("en-US", { timeZone: tz })) - new Date(now.toLocaleString("en-US", { timeZone: "Asia/Seoul" }))) / 3600000) * 10) / 10; return r === 0 ? "한국과 동일 (0시간)" : (r > 0 ? `한국보다 +${r}시간 빠름` : `한국보다 ${r}시간 느림`); }
+    function setDramaKeyMode(mode) {
+      dramaKeyMode = mode === "paid" ? "paid" : "free";
+      const f = document.getElementById("dramaModeFreeBtn"), p = document.getElementById("dramaModePaidBtn");
+      if (f && p) { f.className = dramaKeyMode === "free" ? "px-2.5 py-1 rounded-lg bg-emerald-600 text-white" : "px-2.5 py-1 rounded-lg text-slate-700"; p.className = dramaKeyMode === "paid" ? "px-2.5 py-1 rounded-lg bg-orange-600 text-white" : "px-2.5 py-1 rounded-lg text-slate-700"; }
+    }
+    function renderQuickLinks() {
+      document.getElementById("quickLinksContainer").innerHTML = QUICK_LINKS.map(r => `<div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">${r.map(i => `<a href="${i.url}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-end gap-1 px-2 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 text-[11px] sm:text-xs font-bold text-slate-700 truncate"><span>${i.icon}</span><span class="truncate">${i.name}</span></a>`).join("")}</div>`).join("");
+    }
+    function getDiffFromKoreaHours(tz) {
+      const now = new Date(), r = Math.round(((new Date(now.toLocaleString("en-US", { timeZone: tz })) - new Date(now.toLocaleString("en-US", { timeZone: "Asia/Seoul" }))) / 3600000) * 10) / 10;
+      return r === 0 ? "한국과 동일 (0시간)" : (r > 0 ? `한국보다 +${r}시간 빠름` : `한국보다 ${r}시간 느림`);
+    }
     function getFormattedLocalTime(tz) { return new Date().toLocaleTimeString("ko-KR", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }); }
+    function formatCommaNumber(num, code) {
+      if (!isFinite(num)) return "";
+      if (["KRW", "JPY", "VND", "IDR"].includes(code)) return Math.round(num).toLocaleString("ko-KR");
+      return Number(num.toFixed(2)).toLocaleString("ko-KR", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    }
     function renderFxGrid() {
       document.getElementById("fxGridContainer").innerHTML = CURRENCY_LIST.map(c => {
-        const rateTxt = c.code === "KRW" ? "기준 통화" : `1 ${c.code} ≈ ${krwPerUnit[c.code] < 10 ? krwPerUnit[c.code].toFixed(2) : Math.round(krwPerUnit[c.code]).toLocaleString()}원`;
-        return `<div class="${c.code === 'KRW' ? 'bg-amber-50/90 border-amber-300' : 'bg-slate-50 border-slate-200'} rounded-xl p-3 border space-y-1.5"><div class="flex items-center justify-between gap-1"><span class="text-xs font-extrabold">${c.flag} ${c.code} · ${c.name}</span><span class="text-[10px] font-bold text-slate-500">${rateTxt}</span></div><div class="relative flex items-center"><span class="absolute left-3 text-xs font-bold text-slate-400">${c.unit}</span><input id="fx-input-${c.code}" type="number" step="any" placeholder="0" oninput="handleMultiFxInput('${c.code}', this.value)" class="w-full rounded-lg border border-slate-300 bg-white pl-10 pr-3 py-1.5 text-sm font-extrabold" /></div><div class="flex items-center justify-between text-[11px] bg-white/80 rounded-md px-2 py-1 border border-slate-200/70"><span class="font-bold text-indigo-900">🕒 ${c.city} <b id="fx-time-${c.code}" class="font-mono">--:--:--</b> <span class="text-slate-400">(${c.utcLabel})</span></span><span id="fx-diff-${c.code}" class="font-extrabold text-blue-700">${getDiffFromKoreaHours(c.tz)}</span></div></div>`;
+        const rateTxt = c.code === "KRW" ? "기준 통화" : `1 ${c.code} ≈ ${krwPerUnit[c.code] < 10 ? krwPerUnit[c.code].toFixed(2) : Math.round(krwPerUnit[c.code]).toLocaleString("ko-KR")}원`;
+        return `<div class="${c.code === 'KRW' ? 'bg-amber-50/90 border-amber-300' : 'bg-slate-50 border-slate-200'} rounded-xl p-3 border space-y-1.5"><div class="flex items-center justify-between gap-1"><span class="text-xs font-extrabold">${c.flag} ${c.code} · ${c.name}</span><span class="text-[10px] font-bold text-slate-500">${rateTxt}</span></div><div class="relative flex items-center"><span class="absolute left-3 text-xs font-bold text-slate-400">${c.unit}</span><input id="fx-input-${c.code}" type="text" inputmode="decimal" placeholder="10,000" oninput="handleMultiFxInput('${c.code}', this.value)" class="w-full rounded-lg border border-slate-300 bg-white pl-10 pr-3 py-1.5 text-sm font-extrabold text-right font-mono" /></div><div class="flex items-center justify-between text-[11px] bg-white/80 rounded-md px-2 py-1 border border-slate-200/70"><span class="font-bold text-indigo-900">🕒 ${c.city} <b id="fx-time-${c.code}" class="font-mono">--:--:--</b> <span class="text-slate-400">(${c.utcLabel})</span></span><span id="fx-diff-${c.code}" class="font-extrabold text-blue-700">${getDiffFromKoreaHours(c.tz)}</span></div></div>`;
       }).join("");
       updateAllWorldClocks();
     }
     function updateAllWorldClocks() {
-      const now = new Date(); document.getElementById("liveClock").textContent = "한국 " + now.toLocaleTimeString("ko-KR", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit" });
-      const utcEl = document.getElementById("utcLiveClockText"); if (utcEl) utcEl.textContent = "세계 표준시(UTC): " + getFormattedLocalTime("UTC");
-      CURRENCY_LIST.forEach(c => { const t = document.getElementById("fx-time-" + c.code), d = document.getElementById("fx-diff-" + c.code); if (t) t.textContent = getFormattedLocalTime(c.tz); if (d) d.textContent = getDiffFromKoreaHours(c.tz); });
+      const now = new Date();
+      document.getElementById("liveClock").textContent = "한국 " + now.toLocaleTimeString("ko-KR", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit" });
+      const utcEl = document.getElementById("utcLiveClockText");
+      if (utcEl) utcEl.textContent = "세계 표준시(UTC): " + getFormattedLocalTime("UTC");
+      CURRENCY_LIST.forEach(c => {
+        const t = document.getElementById("fx-time-" + c.code), d = document.getElementById("fx-diff-" + c.code);
+        if (t) t.textContent = getFormattedLocalTime(c.tz);
+        if (d) d.textContent = getDiffFromKoreaHours(c.tz);
+      });
       const sum = document.getElementById("worldTimeSummaryGrid");
-      if (sum) sum.innerHTML = [{ label: "🌐 표준시(UTC)", tz: "UTC" }, { label: "🇰🇷 서울(KST)", tz: "Asia/Seoul" }, { label: "🇺🇸 뉴욕(EST)", tz: "America/New_York" }, { label: "🇺🇸 LA(PST)", tz: "America/Los_Angeles" }, { label: "🇬🇧 런던(GMT)", tz: "Europe/London" }, { label: "🇫🇷 파리(CET)", tz: "Europe/Paris" }].map(z => `<div class="bg-slate-800 rounded-lg p-2 border border-slate-700"><div class="text-[11px] font-bold text-slate-300">${z.label}</div><div class="text-xs font-mono font-extrabold text-white mt-0.5">${getFormattedLocalTime(z.tz)}</div><div class="text-[10px] text-amber-300 mt-0.5">${getDiffFromKoreaHours(z.tz)}</div></div>`).join("");
+      if (sum) sum.innerHTML = [{ label: "🌐 표준시(UTC)", tz: "UTC" }, { label: "🇰🇷 서울(KST)", tz: "Asia/Seoul" }, { label: "🇺🇸 뉴욕(EST)", tz: "America/New_York" }, { label: "🇺🇸 LA(PST)", tz: "America/Los_Angeles" }, { label: "🇬🇧 런던(GMT)", tz: "Europe/London" }, { label: "🇫🇷 파리(CET)", tz: "Europe/Paris" }].map(z => `<div class="bg-slate-800 rounded-lg p-2 border border-slate-700 text-right"><div class="text-[11px] font-bold text-slate-300">${z.label}</div><div class="text-xs font-mono font-extrabold text-white mt-0.5">${getFormattedLocalTime(z.tz)}</div><div class="text-[10px] text-amber-300 mt-0.5">${getDiffFromKoreaHours(z.tz)}</div></div>`).join("");
     }
     function handleMultiFxInput(src, val) {
-      if (val === "" || isNaN(Number(val))) { CURRENCY_LIST.forEach(c => { if (c.code !== src) document.getElementById("fx-input-" + c.code).value = ""; }); return; }
-      const totalKrw = Number(val) * (krwPerUnit[src] || 1);
-      CURRENCY_LIST.forEach(c => { if (c.code === src) return; const conv = totalKrw / (krwPerUnit[c.code] || 1); document.getElementById("fx-input-" + c.code).value = ["KRW", "JPY", "VND", "IDR"].includes(c.code) ? Math.round(conv) : Number(conv.toFixed(2)); });
+      const cleaned = String(val || "").replace(/[^0-9.]/g, "");
+      const srcEl = document.getElementById("fx-input-" + src);
+      if (!cleaned) {
+        if (srcEl) srcEl.value = "";
+        CURRENCY_LIST.forEach(c => { if (c.code !== src) { const el = document.getElementById("fx-input-" + c.code); if (el) el.value = ""; } });
+        return;
+      }
+      const parts = cleaned.split(".");
+      const intFormatted = Number(parts[0] || 0).toLocaleString("ko-KR");
+      const formattedSrc = parts.length > 1 ? `${intFormatted}.${parts[1].slice(0, 2)}` : intFormatted;
+      if (srcEl && srcEl.value !== formattedSrc) srcEl.value = formattedSrc;
+
+      const numVal = Number(cleaned);
+      if (isNaN(numVal)) return;
+      const totalKrw = numVal * (krwPerUnit[src] || 1);
+      CURRENCY_LIST.forEach(c => {
+        if (c.code === src) return;
+        const el = document.getElementById("fx-input-" + c.code);
+        if (!el) return;
+        const conv = totalKrw / (krwPerUnit[c.code] || 1);
+        el.value = formatCommaNumber(conv, c.code);
+      });
     }
     function resetFxInputs() { CURRENCY_LIST.forEach(c => { const el = document.getElementById("fx-input-" + c.code); if (el) el.value = ""; }); }
     async function fetchLiveRatesAndWeather() {
       try {
         const d = await (await fetch("https://open.er-api.com/v6/latest/USD")).json();
-        if (d?.rates?.KRW) { krwPerUnit.USD = d.rates.KRW; CURRENCY_LIST.forEach(c => { if (!["KRW", "USD"].includes(c.code) && d.rates[c.code]) krwPerUnit[c.code] = d.rates.KRW / d.rates[c.code]; }); document.getElementById("quickRateBadge").textContent = `USD ${Math.round(d.rates.KRW).toLocaleString()}원`; renderFxGrid(); document.getElementById("fx-input-USD").value = 20; handleMultiFxInput("USD", 20); }
-      } catch (e) { renderFxGrid(); }
-      try { const w = await (await fetch("https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&current_weather=true")).json(); if (w?.current_weather) document.getElementById("weatherBrief").textContent = `서울 ${w.current_weather.temperature}°C`; } catch (e) {}
+        if (d?.rates?.KRW) {
+          krwPerUnit.USD = d.rates.KRW;
+          CURRENCY_LIST.forEach(c => { if (!["KRW", "USD"].includes(c.code) && d.rates[c.code]) krwPerUnit[c.code] = d.rates.KRW / d.rates[c.code]; });
+          document.getElementById("quickRateBadge").textContent = `USD ${Math.round(d.rates.KRW).toLocaleString("ko-KR")}원`;
+          renderFxGrid();
+          const usdEl = document.getElementById("fx-input-USD");
+          if (usdEl) { usdEl.value = "10,000"; handleMultiFxInput("USD", "10,000"); }
+        }
+      } catch (e) {
+        renderFxGrid();
+        const usdEl = document.getElementById("fx-input-USD");
+        if (usdEl) { usdEl.value = "10,000"; handleMultiFxInput("USD", "10,000"); }
+      }
+      try {
+        const w = await (await fetch("https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&current_weather=true")).json();
+        if (w?.current_weather) document.getElementById("weatherBrief").textContent = `서울 ${w.current_weather.temperature}°C`;
+      } catch (e) {}
     }
 
-    function getSelectedDurationText() { const sel = document.getElementById("dramaDurationSelect"), c = document.getElementById("dramaDurationCustom"); return sel?.value === "custom" ? ((c?.value || "").trim() || "1분 15초") : (sel?.value || "1분 15초"); }
-    function handleDurationSelectChange() { const sel = document.getElementById("dramaDurationSelect"), c = document.getElementById("dramaDurationCustom"); if (sel && c) { if (sel.value === "custom") { c.classList.remove("hidden"); c.focus(); } else c.classList.add("hidden"); } updateDramaSpecBadge(); }
+    function getSelectedDurationText() {
+      const sel = document.getElementById("dramaDurationSelect"), c = document.getElementById("dramaDurationCustom");
+      if (!sel) return "1분 15초";
+      return sel.value === "custom" ? ((c?.value || "").trim() || "1분 15초") : sel.value;
+    }
+    function handleDurationSelectChange() {
+      const sel = document.getElementById("dramaDurationSelect"), c = document.getElementById("dramaDurationCustom");
+      if (sel && c) { if (sel.value === "custom") { c.classList.remove("hidden"); c.focus(); } else c.classList.add("hidden"); }
+      updateDramaSpecBadge();
+    }
     function initDramaSelectors() {
       const s1 = document.getElementById("dramaEpisodes1to50"), s2 = document.getElementById("dramaEpisodes51to100");
       for (let i = 1; i <= 50; i++) { const o = document.createElement("option"); o.value = String(i); o.textContent = `${i}부작`; if (i === 24) o.selected = true; s1.appendChild(o); }
       for (let i = 51; i <= 100; i++) { const o = document.createElement("option"); o.value = String(i); o.textContent = `${i}부작`; s2.appendChild(o); }
       updateDramaSpecBadge(); rebuildSingleEpOptions();
     }
-    function handleEpisodeRangeSelect(w) { const s1 = document.getElementById("dramaEpisodes1to50"), s2 = document.getElementById("dramaEpisodes51to100"); if (w === "1to50" && s1.value) { selectedTotalEpisodes = Number(s1.value); s2.value = ""; } else if (w === "51to100" && s2.value) { selectedTotalEpisodes = Number(s2.value); s1.value = ""; } updateDramaSpecBadge(); rebuildSingleEpOptions(); }
-    function syncGenreInput() { const sel = document.getElementById("dramaGenreSelect"), c = document.getElementById("dramaGenreCustom"); if (!sel || !c) return; if (sel.value === "custom") { c.value = ""; c.focus(); } else c.value = sel.value; updateDramaSpecBadge(); }
+    function handleEpisodeRangeSelect(w) {
+      const s1 = document.getElementById("dramaEpisodes1to50"), s2 = document.getElementById("dramaEpisodes51to100");
+      if (w === "1to50" && s1.value) { selectedTotalEpisodes = Number(s1.value); s2.value = ""; } else if (w === "51to100" && s2.value) { selectedTotalEpisodes = Number(s2.value); s1.value = ""; }
+      updateDramaSpecBadge(); rebuildSingleEpOptions();
+    }
+    function syncGenreInput() {
+      const sel = document.getElementById("dramaGenreSelect"), c = document.getElementById("dramaGenreCustom");
+      if (!sel || !c) return;
+      if (sel.value === "custom") { c.value = ""; c.focus(); } else c.value = sel.value;
+      updateDramaSpecBadge();
+    }
     function updateDramaSpecBadge() { document.getElementById("selectedDramaSpecBadge").textContent = `총 ${selectedTotalEpisodes}부작 · ${getSelectedDurationText()} · ${document.getElementById("dramaGenreCustom")?.value || ""}`; }
     function rebuildSingleEpOptions() { const epSel = document.getElementById("contiSingleEpSelect"); epSel.innerHTML = ""; for (let ep = 1; ep <= selectedTotalEpisodes; ep++) { const o = document.createElement("option"); o.value = String(ep); o.textContent = `${ep}회차 선택`; epSel.appendChild(o); } }
     function unlockContiSection() { isContiUnlocked = true; const b = document.getElementById("contiLockBadge"); b.textContent = "✓ 활성화됨 (1회차씩 디테일 콘티)"; b.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800"; }
-    function unlockAndScrollConti() { if (!isContiUnlocked && !dramaHistory.step3 && !dramaHistory.step5 && !document.getElementById("dramaOutput").value.trim()) return alert("먼저 3단계 [더 깊이 들어가기]까지 완료해 주세요!"); document.querySelectorAll(".step-btn").forEach(b => b.classList.remove("active-step")); document.getElementById("dramaStepBtn4").classList.add("active-step"); unlockContiSection(); document.getElementById("episodeContiSection").scrollIntoView({ behavior: "smooth", block: "center" }); }
-    function resetDramaPipeline() { dramaHistory = { step1: "", step2: "", step3: "", step5: "" }; episodeContiMap = {}; isContiUnlocked = false; document.getElementById("dramaOutput").value = ""; document.getElementById("episodeContiViewer").value = ""; document.getElementById("episodeSelector").innerHTML = `<option value="">생성된 회차 없음</option>`; }
+    function unlockAndScrollConti() {
+      if (!isContiUnlocked && !dramaHistory.step3 && !dramaHistory.step5 && !document.getElementById("dramaOutput").value.trim()) return alert("먼저 3단계 [더 깊이 들어가기]까지 완료해 주세요!");
+      document.querySelectorAll(".step-btn").forEach(b => b.classList.remove("active-step")); document.getElementById("dramaStepBtn4").classList.add("active-step");
+      unlockContiSection(); document.getElementById("episodeContiSection").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    function resetDramaPipeline() {
+      dramaHistory = { step1: "", step2: "", step3: "", step5: "" }; episodeContiMap = {}; isContiUnlocked = false;
+      document.getElementById("dramaOutput").value = ""; document.getElementById("episodeContiViewer").value = "";
+      document.getElementById("episodeSelector").innerHTML = `<option value="">생성된 회차 없음</option>`;
+    }
     async function runDramaStep(step) {
       const concept = document.getElementById("dramaConcept").value.trim(), cur = document.getElementById("dramaOutput").value.trim();
       if (!concept && step === 1) return alert("스토리 아이디어를 입력하세요.");
@@ -937,12 +1353,19 @@
       if (step >= 3) { unlockContiSection(); document.getElementById("dramaStageStatus").textContent = `★ ${step}단계 완료! [4단계. 회차별 콘티]에서 1회차씩 디테일 콘티를 생성하세요.`; }
     }
     async function generateSingleEpisodeConti(tier = "free") {
-      const base = document.getElementById("dramaOutput").value.trim(); if (!isContiUnlocked && !base) return alert("먼저 3단계 [더 깊이 들어가기]까지 완료해 주세요!");
-      unlockContiSection(); const targetEp = Number(document.getElementById("contiSingleEpSelect").value) || 1, dur = getSelectedDurationText();
-      episodeContiMap[targetEp] = prettifyOutputText(await callGemini(`숏폼 드라마 촬영 감독으로서 오직 [${targetEp}회차] 한 편만 ${dur} 끝까지 5초 단위 디테일 컷 콘티로 작성하세요.\n[기획안]\n${base.slice(0, 5000)}`, null, tier));
-      refreshEpisodeSelector(targetEp);
+      const base = document.getElementById("dramaOutput").value.trim();
+      if (!isContiUnlocked && !base) return alert("먼저 3단계 [더 깊이 들어가기]까지 완료해 주세요!");
+      unlockContiSection();
+      const targetEp = Number(document.getElementById("contiSingleEpSelect").value) || 1, dur = getSelectedDurationText();
+      const p = `숏폼 드라마 촬영 감독으로서 오직 [${targetEp}회차] 한 편만 ${dur} 끝까지 5초 단위 디테일 컷 콘티로 작성하세요. 마크다운 기호(#, **, ---) 없이 큰 섹션은 '◆', 컷·항목은 '★'로 구분하고 각 컷마다 [시간대 / 샷 사이즈 / 카메라 무빙·렌즈 / 인물 미세 움직임·표정 / 대사·숨소리 / 조명·효과음]을 세밀하게 적으세요. 마지막에 영문 영상 프롬프트 6컷도 포함하세요.\n[기획안]\n${base.slice(0, 5000)}`;
+      episodeContiMap[targetEp] = prettifyOutputText(await callGemini(p, null, tier)); refreshEpisodeSelector(targetEp);
     }
-    function refreshEpisodeSelector(selEp = null) { const sel = document.getElementById("episodeSelector"), eps = Object.keys(episodeContiMap).map(Number).sort((a, b) => a - b); if (!eps.length) return; sel.innerHTML = eps.map(ep => `<option value="${ep}">${ep}화 디테일 콘티</option>`).join(""); sel.value = String(selEp && episodeContiMap[selEp] ? selEp : eps[0]); renderSelectedEpisodeConti(); }
+    function refreshEpisodeSelector(selEp = null) {
+      const sel = document.getElementById("episodeSelector"), eps = Object.keys(episodeContiMap).map(Number).sort((a, b) => a - b);
+      if (!eps.length) return;
+      sel.innerHTML = eps.map(ep => `<option value="${ep}">${ep}화 디테일 콘티</option>`).join("");
+      sel.value = String(selEp && episodeContiMap[selEp] ? selEp : eps[0]); renderSelectedEpisodeConti();
+    }
     function renderSelectedEpisodeConti() { const ep = document.getElementById("episodeSelector").value; document.getElementById("episodeContiViewer").value = (ep && episodeContiMap[ep]) || ""; }
     function stepEpisodeSelector(d) { const s = document.getElementById("episodeSelector"), o = Array.from(s.options).map(x => x.value).filter(Boolean); if (!o.length) return; s.value = o[Math.min(o.length - 1, Math.max(0, o.indexOf(s.value) + d))]; renderSelectedEpisodeConti(); }
 
@@ -953,8 +1376,18 @@
     function markSingleNewsRead(id) { const s = getReadNewsSet(); s.add(String(id)); localStorage.setItem("cp_read_news_ids", JSON.stringify([...s].slice(-250))); renderNewsList(); scheduleAutoSaveToSheet(); }
     function changeNewsPage(d) { newsPage = Math.min(Math.max(1, Math.ceil(getFilteredNews().length / NEWS_PER_PAGE)), Math.max(1, newsPage + d)); renderNewsList(); }
     function getBookmarkedNews() { return JSON.parse(localStorage.getItem("cp_news_bookmarks") || "[]"); }
-    function renderBookmarkedNews() { const l = getBookmarkedNews(), b = document.getElementById("bookmarkedNewsList"); if (!b) return; b.innerHTML = l.length ? l.map((x, i) => `<div class="flex items-center justify-between gap-2 bg-white px-2 py-1 rounded border border-rose-200/70"><a href="${x.link}" target="_blank" rel="noopener noreferrer" class="truncate hover:underline text-slate-800">★ [${x.cat}] ${escapeHtml(x.title)} <span class="text-[10px] text-slate-400">(${x.pubAt || ""})</span></a><button type="button" onclick="removeNewsBookmark(${i})" class="text-[10px] text-slate-400 hover:text-rose-600 shrink-0">삭제</button></div>`).join("") : `<div class="text-slate-400">즐겨찾기 없음</div>`; renderNewsList(); }
-    function toggleNewsBookmarkById(id) { const item = allNewsItems.find(x => x.id === id); if (!item) return; const l = getBookmarkedNews(), idx = l.findIndex(x => x.title === item.title); if (idx >= 0) l.splice(idx, 1); else l.unshift({ cat: item.cat, title: item.title, link: item.link, pubAt: item.pubAt || formatKoreanShortDateTime() }); localStorage.setItem("cp_news_bookmarks", JSON.stringify(l.slice(0, 80))); renderBookmarkedNews(); scheduleAutoSaveToSheet(); }
+    function renderBookmarkedNews() {
+      const l = getBookmarkedNews(), b = document.getElementById("bookmarkedNewsList");
+      if (!b) return;
+      b.innerHTML = l.length ? l.map((x, i) => `<div class="flex items-center justify-between gap-2 bg-white px-2 py-1 rounded border border-rose-200/70"><a href="${x.link}" target="_blank" rel="noopener noreferrer" class="truncate hover:underline text-slate-800">★ [${x.cat}] ${escapeHtml(x.title)} <span class="text-[10px] text-slate-400">(${x.pubAt || ""})</span></a><button type="button" onclick="removeNewsBookmark(${i})" class="text-[10px] text-slate-400 hover:text-rose-600 shrink-0">삭제</button></div>`).join("") : `<div class="text-slate-400">즐겨찾기 없음</div>`;
+      renderNewsList();
+    }
+    function toggleNewsBookmarkById(id) {
+      const item = allNewsItems.find(x => x.id === id); if (!item) return;
+      const l = getBookmarkedNews(), idx = l.findIndex(x => x.title === item.title);
+      if (idx >= 0) l.splice(idx, 1); else l.unshift({ cat: item.cat, title: item.title, link: item.link, pubAt: item.pubAt || formatKoreanShortDateTime() });
+      localStorage.setItem("cp_news_bookmarks", JSON.stringify(l.slice(0, 80))); renderBookmarkedNews(); scheduleAutoSaveToSheet();
+    }
     function removeNewsBookmark(i) { const l = getBookmarkedNews(); l.splice(i, 1); localStorage.setItem("cp_news_bookmarks", JSON.stringify(l)); renderBookmarkedNews(); scheduleAutoSaveToSheet(); }
     function renderNewsList() {
       const box = document.getElementById("newsListContainer"), read = getReadNewsSet(), bm = getBookmarkedNews(), f = getFilteredNews(), tp = Math.max(1, Math.ceil(f.length / NEWS_PER_PAGE));
@@ -968,12 +1401,7 @@
       }).join("");
     }
     async function fetchLiveNews() {
-      const feeds = [
-        { cat: "IT·AI", url: "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=ko&gl=KR&ceid=KR:ko" },
-        { cat: "경제", url: "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=ko&gl=KR&ceid=KR:ko" },
-        { cat: "스포츠", url: "https://news.google.com/rss/headlines/section/topic/SPORTS?hl=ko&gl=KR&ceid=KR:ko" },
-        { cat: "연예", url: "https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=ko&gl=KR&ceid=KR:ko" }
-      ];
+      const feeds = [{ cat: "IT·AI", url: "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=ko&gl=KR&ceid=KR:ko" }, { cat: "경제", url: "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=ko&gl=KR&ceid=KR:ko" }, { cat: "스포츠", url: "https://news.google.com/rss/headlines/section/topic/SPORTS?hl=ko&gl=KR&ceid=KR:ko" }, { cat: "연예", url: "https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=ko&gl=KR&ceid=KR:ko" }];
       let fetched = [];
       try {
         const res = await Promise.allSettled(feeds.map(async f => {
@@ -981,7 +1409,7 @@
           return Array.isArray(d?.items) ? d.items.slice(0, 8).map((it, i) => ({ id: `rss_${f.cat}_${i}_${it.title.slice(0, 12)}`, cat: f.cat, title: it.title, link: it.link, pubAt: it.pubDate ? formatKoreanShortDateTime(it.pubDate) : formatKoreanShortDateTime() })) : [];
         }));
         res.forEach(r => { if (r.status === "fulfilled") fetched.push(...r.value); });
-      } catch (_) {}
+      } catch (e) {}
       allNewsItems = [...fetched, ...BASE_CURATED_NEWS].slice(0, 250); newsPage = 1; renderNewsList();
     }
 
@@ -989,8 +1417,17 @@
     function selectCommonsCategory(c) { activeCommonsCat = c; commonsPage = 1; renderCommonsCategories(); renderCommonsList(); }
     function getFilteredCommons() { return activeCommonsCat === "전체" ? COMMONS_ITEMS : COMMONS_ITEMS.filter(i => i.cat === activeCommonsCat); }
     function getBookmarkedCommons() { return JSON.parse(localStorage.getItem("cp_commons_bookmarks") || "[]"); }
-    function renderBookmarkedCommons() { const l = getBookmarkedCommons(), b = document.getElementById("bookmarkedCommonsList"); b.innerHTML = l.length ? l.map((x, i) => `<div class="flex items-center justify-between gap-2 bg-white px-2 py-1 rounded border border-amber-200/70"><span class="truncate">★ [${x.cat}] ${escapeHtml(x.title)} <span class="text-[10px] text-slate-400">(${x.createdAt || ""})</span></span><button type="button" onclick="removeCommonsBookmark(${i})" class="text-[10px] text-slate-400 hover:text-rose-600">삭제</button></div>`).join("") : `<div class="text-slate-400">즐겨찾기 없음</div>`; renderCommonsList(); }
-    function toggleCommonsBookmarkById(id) { const item = COMMONS_ITEMS.find(x => x.id === id); if (!item) return; const l = getBookmarkedCommons(), idx = l.findIndex(x => x.title === item.title); if (idx >= 0) l.splice(idx, 1); else l.unshift({ cat: item.cat, title: item.title, body: item.body, createdAt: item.createdAt || formatKoreanShortDateTime() }); localStorage.setItem("cp_commons_bookmarks", JSON.stringify(l.slice(0, 80))); renderBookmarkedCommons(); scheduleAutoSaveToSheet(); }
+    function renderBookmarkedCommons() {
+      const l = getBookmarkedCommons(), b = document.getElementById("bookmarkedCommonsList");
+      b.innerHTML = l.length ? l.map((x, i) => `<div class="flex items-center justify-between gap-2 bg-white px-2 py-1 rounded border border-amber-200/70"><span class="truncate">★ [${x.cat}] ${escapeHtml(x.title)} <span class="text-[10px] text-slate-400">(${x.createdAt || ""})</span></span><button type="button" onclick="removeCommonsBookmark(${i})" class="text-[10px] text-slate-400 hover:text-rose-600">삭제</button></div>`).join("") : `<div class="text-slate-400">즐겨찾기 없음</div>`;
+      renderCommonsList();
+    }
+    function toggleCommonsBookmarkById(id) {
+      const item = COMMONS_ITEMS.find(x => x.id === id); if (!item) return;
+      const l = getBookmarkedCommons(), idx = l.findIndex(x => x.title === item.title);
+      if (idx >= 0) l.splice(idx, 1); else l.unshift({ cat: item.cat, title: item.title, body: item.body, createdAt: item.createdAt || formatKoreanShortDateTime() });
+      localStorage.setItem("cp_commons_bookmarks", JSON.stringify(l.slice(0, 80))); renderBookmarkedCommons(); scheduleAutoSaveToSheet();
+    }
     function removeCommonsBookmark(i) { const l = getBookmarkedCommons(); l.splice(i, 1); localStorage.setItem("cp_commons_bookmarks", JSON.stringify(l)); renderBookmarkedCommons(); scheduleAutoSaveToSheet(); }
     function changeCommonsPage(d) { commonsPage = Math.min(Math.max(1, Math.ceil(getFilteredCommons().length / COMMONS_PER_PAGE)), Math.max(1, commonsPage + d)); renderCommonsList(); }
     function renderCommonsList() {
@@ -1017,97 +1454,39 @@
       }
     }
 
-    function extractYoutubeVideoId(url) { const m = (url || "").match(/(?:v=|youtu\.be\/|shorts\/)([a-zA-Z0-9_-]{11})/); return m ? m[1] : ""; }
-    async function analyzeSingleYoutube(tier = "free") {
-      const url = document.getElementById("ytLinkUrl").value.trim();
-      const ytKey = document.getElementById("ytLinkApiKey").value.trim() || document.getElementById("ytSearchApiKey").value.trim();
-      const note = document.getElementById("ytLinkNote").value.trim();
-      if (!url && !note) return alert("유튜브 영상 링크나 메모를 입력하세요.");
-      let meta = "";
-      const vid = extractYoutubeVideoId(url);
-      if (vid && ytKey) {
-        try {
-          const d = await (await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id=${vid}&key=${encodeURIComponent(ytKey)}`)).json();
-          const item = d.items?.[0];
-          if (item) meta = `제목: ${item.snippet.title}\n채널: ${item.snippet.channelTitle}\n조회수: ${item.statistics.viewCount} / 좋아요: ${item.statistics.likeCount}\n설명: ${item.snippet.description}`;
-        } catch (_) {}
-      }
-      await callGemini(`마크다운 기호(#, **, ---) 없이 '◆'와 '★'로 유튜브 단일 영상을 분석하세요. 1) 요약 2) 판매·언급 제품 3) 왜 잘 됐는지 4) 쿠팡·숏폼 벤치마킹\nURL: ${url}\n${meta}\n메모: ${note}`, "ytLinkResult", tier);
+    function refreshDailyCoupangPicks(sh = false) {
+      const p = sh ? [...DAILY_COUPANG_PICKS].sort(() => Math.random() - 0.5) : DAILY_COUPANG_PICKS;
+      document.getElementById("dailyCoupangPicksList").innerHTML = p.map((x, i) => `<div class="bg-white rounded-lg px-2.5 py-2 border border-orange-200 flex items-center justify-between gap-2"><div class="min-w-0"><div class="font-bold truncate">★ [${x.tag}] ${x.title}</div><div class="text-[11px] text-slate-500 truncate">${x.memo}</div></div><button type="button" onclick="applyDailyPick(${i})" class="px-2 py-1 rounded bg-orange-600 text-white text-[11px] font-bold shrink-0">넣기</button></div>`).join("");
     }
-    function sendSingleToCoupang5Ch() {
-      const text = document.getElementById("ytLinkResult").value.trim();
-      if (!text) return alert("먼저 유튜브링크분석을 실행하세요.");
-      document.getElementById("ch5Details").value = text;
+    function applyDailyPick(i) {
+      const x = DAILY_COUPANG_PICKS[i]; if (!x) return;
+      document.getElementById("cpProductName").value = x.title; document.getElementById("cpProductMemo").value = x.memo;
+      document.getElementById("cpLinkCheckMsg").textContent = "✅ 추천 아이템이 입력되었습니다.";
+    }
+    function validateCoupangLink() {
+      const u = document.getElementById("cpProductUrl").value.trim(), n = document.getElementById("cpProductName").value.trim(), m = document.getElementById("cpProductMemo").value.trim(), msgEl = document.getElementById("cpLinkCheckMsg");
+      if (!u && !n && !m) { msgEl.textContent = "⚠️ 파트너스 링크 또는 상품명·키워드 중 하나를 입력하세요."; return; }
+      msgEl.textContent = u ? ((u.includes("link.coupang.com") || u.includes("coupa.ng")) ? "✅ 쿠팡 파트너스 정식 단축 링크 확인 완료!" : "✅ 입력 확인 완료! (실제 수익 추적을 위해 link.coupang.com 링크 사용 권장)") : `✅ 키워드/상품명("${n || m}") 검수 완료!`;
+    }
+    async function runCoupangAudit(tier = "free") {
+      const u = document.getElementById("cpProductUrl").value.trim(), m = document.getElementById("cpProductMemo").value.trim();
+      let n = document.getElementById("cpProductName").value.trim();
+      if (!n && !u && !m) return alert("상품명·키워드 또는 쿠팡 링크 중 하나를 입력하세요.");
+      if (!n && u) n = "입력 링크 상품 (" + u.slice(0, 45) + ")";
+      if (!n && m) n = m;
+      await callGemini(`마크다운 기호(#, **, ---) 없이 큰 섹션은 '◆', 항목은 '★'로 구분해 쿠팡 파트너스 구매 전환용 후킹 카피 5종, 핵심 타겟, 비교 포인트, 파트너스 표시 주의사항을 작성하세요.\n상품/키워드: ${n}\n링크: ${u || "미입력"}\n메모: ${m || "없음"}`, "cpAuditOutput", tier);
+    }
+    function sendTo5Channels() {
+      document.getElementById("ch5Product").value = document.getElementById("cpProductName").value.trim() || document.getElementById("cpProductUrl").value.trim();
+      document.getElementById("ch5Details").value = [document.getElementById("cpProductUrl").value.trim(), document.getElementById("cpProductMemo").value.trim()].filter(Boolean).join("\n");
       selectTool("coupang_5ch");
     }
-
-    function openExternalSearch(type) {
-      const kw = encodeURIComponent(document.getElementById("ytTargetInput").value.trim() || "쿠팡 파트너스");
-      const url = type === "ig" ? `https://www.google.com/search?q=site:instagram.com+${kw}` : `https://www.google.com/search?q=site:tiktok.com/@+${kw}`;
-      window.open(url, "_blank", "noopener,noreferrer");
+    async function generateChannelContent(t, tier = "free") {
+      const p = document.getElementById("ch5Product").value.trim() || document.getElementById("ch5Details").value.trim().split("\n")[0]?.trim();
+      if (!p) return alert("상품명·키워드 또는 링크를 입력하세요.");
+      const m = { blog: "블로그·티스토리 원고", insta: "인스타 카드뉴스", shorts: "틱톡·쇼츠 대본" };
+      await callGemini(`마크다운 기호(#, **, ---) 없이 큰 섹션은 '◆', 항목은 '★'로 구분해 [${m[t]}] 원고를 작성하세요.\n상품/링크: ${p}\n추가정보: ${document.getElementById("ch5Details").value}`, "ch5Output", tier);
     }
-    async function searchYouTubeChannels() {
-      const key = (document.getElementById("ytSearchApiKey").value || localStorage.getItem("ws_yt_key") || "").trim();
-      const kw = document.getElementById("ytTargetInput").value.trim();
-      const minSubs = Number(document.getElementById("minSubs").value || 0), minVids = Number(document.getElementById("minVideos").value || 0);
-      if (!key) return alert("YouTube Data API v3 키를 입력하세요.");
-      if (!kw) return alert("검색 키워드를 입력하세요.");
-      localStorage.setItem("ws_yt_key", key);
-      const box = document.getElementById("channelList"); box.innerHTML = `<div class="text-xs text-slate-500 p-2">유튜브 채널 검색 중...</div>`;
-      const sd = await (await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=channel&maxResults=18&q=${encodeURIComponent(kw)}&key=${encodeURIComponent(key)}`)).json();
-      const ids = (sd.items || []).map(i => i.id.channelId).filter(Boolean);
-      if (!ids.length) { box.innerHTML = `<div class="text-xs text-slate-500 p-2">검색 결과가 없습니다.</div>`; return; }
-      const cd = await (await fetch(`https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&id=${ids.join(",")}&key=${encodeURIComponent(key)}`)).json();
-      foundChannels = (cd.items || []).filter(c => Number(c.statistics.subscriberCount || 0) >= minSubs && Number(c.statistics.videoCount || 0) >= minVids);
-      box.innerHTML = foundChannels.map((c, idx) => `<label class="flex items-start gap-2 p-2.5 rounded-xl border border-slate-200 bg-white text-xs cursor-pointer hover:bg-slate-50"><input type="checkbox" class="ch-chk mt-0.5" value="${c.id}" ${idx === 0 ? "checked" : ""} /><div><div class="font-extrabold">${escapeHtml(c.snippet.title)}</div><div class="text-[11px] text-slate-500">구독 ${Number(c.statistics.subscriberCount || 0).toLocaleString()} · 영상 ${Number(c.statistics.videoCount || 0).toLocaleString()}</div></div></label>`).join("") || `<div class="text-xs text-slate-500 p-2">조건 통과 채널 없음</div>`;
-    }
-    async function fetchSelectedChannelVideos() {
-      const key = (document.getElementById("ytSearchApiKey").value || localStorage.getItem("ws_yt_key") || "").trim();
-      const chIds = [...document.querySelectorAll(".ch-chk:checked")].map(el => el.value);
-      const minViews = Number(document.getElementById("minViews").value || 0), minLikes = Number(document.getElementById("minLikes").value || 0);
-      if (!chIds.length) return alert("먼저 채널을 체크하세요.");
-      for (const cid of chIds) {
-        const sd = await (await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&order=viewCount&maxResults=10&channelId=${cid}&key=${encodeURIComponent(key)}`)).json();
-        const vids = (sd.items || []).map(i => i.id.videoId).filter(Boolean); if (!vids.length) continue;
-        const vd = await (await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id=${vids.join(",")}&key=${encodeURIComponent(key)}`)).json();
-        (vd.items || []).forEach(v => {
-          const views = Number(v.statistics.viewCount || 0), likes = Number(v.statistics.likeCount || 0);
-          if (views >= minViews || likes >= minLikes) collectedVideos.push({ platform: "YouTube", account: v.snippet.channelTitle, title: v.snippet.title, views, likes, url: `https://www.youtube.com/watch?v=${v.id}` });
-        });
-      }
-      renderVideos();
-    }
-    function addManualVideo() {
-      const platform = document.getElementById("manualPlatform").value, account = document.getElementById("manualAccount").value.trim() || "-", title = document.getElementById("manualTitle").value.trim(), url = document.getElementById("manualUrl").value.trim();
-      if (!title && !url) return alert("제목/캡션이나 URL을 입력하세요.");
-      collectedVideos.unshift({ platform, account, title: title || url, views: 0, likes: 0, url: url || "#" });
-      renderVideos();
-    }
-    function renderVideos() {
-      document.getElementById("collectedCount").textContent = `수집 영상: ${collectedVideos.length}개`;
-      document.getElementById("videoTableBody").innerHTML = collectedVideos.map((v, i) => `<tr class="hover:bg-slate-50"><td class="p-2 text-center"><input type="checkbox" class="vid-chk" value="${i}" /></td><td class="p-2 font-bold">${escapeHtml(v.platform)}</td><td class="p-2">${escapeHtml(v.account)}</td><td class="p-2 font-semibold">${escapeHtml(v.title)}</td><td class="p-2 text-right">${v.views.toLocaleString()}</td><td class="p-2 text-right">${v.likes.toLocaleString()}</td><td class="p-2 text-center"><a href="${v.url}" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline">링크 ↗</a></td></tr>`).join("");
-    }
-    async function extractProductsFromSelected(tier = "free") {
-      const picked = [...document.querySelectorAll(".vid-chk:checked")].slice(0, 5).map(el => collectedVideos[Number(el.value)]);
-      const memo = document.getElementById("ytExtraContext").value.trim();
-      if (!picked.length && !memo) return alert("영상을 선택하거나 메모를 입력하세요.");
-      const list = picked.map(v => `- [${v.platform}] ${v.account} | ${v.title} (조회 ${v.views})`).join("\n");
-      await callGemini(`마크다운 기호 없이 '◆'와 '★'로 판매할 만한 제품명, 소구점, 떡상 이유를 정리하세요.\n${list}\n메모: ${memo}`, "ytAnalysisOutput", tier);
-    }
-    function sendExtractedToCoupang5Ch() {
-      const text = document.getElementById("ytAnalysisOutput").value.trim();
-      if (!text) return alert("먼저 분석 또는 제품 추출을 실행하세요.");
-      document.getElementById("ch5Product").value = document.getElementById("ytTargetInput").value.trim() || "추출 제품";
-      document.getElementById("ch5Details").value = text;
-      selectTool("coupang_5ch");
-    }
-
-    function refreshDailyCoupangPicks(sh = false) { const p = sh ? [...DAILY_COUPANG_PICKS].sort(() => Math.random() - 0.5) : DAILY_COUPANG_PICKS; document.getElementById("dailyCoupangPicksList").innerHTML = p.map((x, i) => `<div class="bg-white rounded-lg px-2.5 py-2 border border-orange-200 flex items-center justify-between gap-2"><div class="min-w-0"><div class="font-bold truncate">★ [${x.tag}] ${x.title}</div><div class="text-[11px] text-slate-500 truncate">${x.memo}</div></div><button type="button" onclick="applyDailyPick(${i})" class="px-2 py-1 rounded bg-orange-600 text-white text-[11px] font-bold shrink-0">넣기</button></div>`).join(""); }
-    function applyDailyPick(i) { const x = DAILY_COUPANG_PICKS[i]; if (!x) return; document.getElementById("cpProductName").value = x.title; document.getElementById("cpProductMemo").value = x.memo; document.getElementById("cpLinkCheckMsg").textContent = "✅ 추천 아이템이 입력되었습니다."; }
-    function validateCoupangLink() { const u = document.getElementById("cpProductUrl").value.trim(), n = document.getElementById("cpProductName").value.trim(), m = document.getElementById("cpProductMemo").value.trim(), msgEl = document.getElementById("cpLinkCheckMsg"); if (!u && !n && !m) { msgEl.textContent = "⚠️ 파트너스 링크 또는 상품명·키워드 중 하나를 입력하세요."; return; } msgEl.textContent = u ? ((u.includes("link.coupang.com") || u.includes("coupa.ng")) ? "✅ 쿠팡 파트너스 정식 단축 링크 확인 완료!" : "✅ 입력 확인 완료!") : `✅ 키워드/상품명("${n || m}") 검수 완료!`; }
-    async function runCoupangAudit(tier = "free") { const u = document.getElementById("cpProductUrl").value.trim(), m = document.getElementById("cpProductMemo").value.trim(); let n = document.getElementById("cpProductName").value.trim(); if (!n && !u && !m) return alert("상품명·키워드 또는 쿠팡 링크 중 하나를 입력하세요."); if (!n && u) n = "입력 링크 상품 (" + u.slice(0, 45) + ")"; if (!n && m) n = m; await callGemini(`마크다운 기호(#, **, ---) 없이 큰 섹션은 '◆', 항목은 '★'로 구분해 쿠팡 파트너스 구매 전환용 후킹 카피 5종, 핵심 타겟, 비교 포인트, 파트너스 표시 주의사항을 작성하세요.\n상품/키워드: ${n}\n링크: ${u || "미입력"}\n메모: ${m || "없음"}`, "cpAuditOutput", tier); }
-    function sendTo5Channels() { document.getElementById("ch5Product").value = document.getElementById("cpProductName").value.trim() || document.getElementById("cpProductUrl").value.trim(); document.getElementById("ch5Details").value = [document.getElementById("cpProductUrl").value.trim(), document.getElementById("cpProductMemo").value.trim(), document.getElementById("cpAuditOutput").value.trim()].filter(Boolean).join("\n\n"); selectTool("coupang_5ch"); }
-    async function generateChannelContent(t, tier = "free") { const p = document.getElementById("ch5Product").value.trim() || document.getElementById("ch5Details").value.trim().split("\n")[0]?.trim(); if (!p) return alert("상품명·키워드 또는 링크를 입력하세요."); const m = { blog: "블로그·티스토리 원고", insta: "인스타 카드뉴스", shorts: "틱톡·쇼츠 대본" }; await callGemini(`마크다운 기호(#, **, ---) 없이 큰 섹션은 '◆', 항목은 '★'로 구분해 [${m[t]}] 원고를 작성하세요.\n상품/링크: ${p}\n추가정보: ${document.getElementById("ch5Details").value}`, "ch5Output", tier); }
     function openYoutubeChannelDirect() { const t = document.getElementById("ytTargetInput").value.trim(); if (t) window.open(t.startsWith("http") ? t : `https://www.youtube.com/results?search_query=${encodeURIComponent(t)}`, "_blank", "noopener,noreferrer"); }
     async function runYoutubeAnalysis(tier = "free") { const t = document.getElementById("ytTargetInput").value.trim(); if (!t) return alert("채널명 또는 유튜브 URL을 입력하세요."); await callGemini(`마크다운 기호(#, **, ---) 없이 '◆'와 '★'로 유튜브(${t}) 분석 리포트 작성:\n${document.getElementById("ytExtraContext").value}`, "ytAnalysisOutput", tier); }
     async function runSunoGenerator(tier = "free") { const t = document.getElementById("sunoTopic").value.trim(); if (!t) return alert("주제를 입력하세요."); await callGemini(`마크다운 기호(#, **, ---) 없이 '◆'와 '★'로 Suno 태그·가사 작성:\n주제: ${t}\n장르: ${document.getElementById("sunoGenre").value}`, "sunoOutput", tier); }
@@ -1118,9 +1497,15 @@
     function calculateCredits() { const tot = Number(document.getElementById("totalCredits").value) || 0, cost = Math.max(1, Number(document.getElementById("customCostInput").value) || 1), tgt = Math.max(0, Number(document.getElementById("targetCuts").value) || 0), dn = Math.max(0, Number(document.getElementById("doneCuts").value) || 0), spc = Math.max(1, Number(document.getElementById("secPerCutInput").value) || 5), mc = Math.floor(tot / cost), nd = tgt * cost, df = tot - nd; document.getElementById("maxPossibleCuts").textContent = `${mc}컷 (${formatSecondsToHms(mc * spc)})`; document.getElementById("neededCredits").textContent = `${nd.toLocaleString()} (${df >= 0 ? "여유 " + df.toLocaleString() : "부족 " + Math.abs(df).toLocaleString()})`; document.getElementById("completionRateText").textContent = `${tgt > 0 ? Math.min(100, (dn / tgt) * 100).toFixed(1) : "0.0"}%`; }
 
     const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
-    function getApiKeyByTier(tier = "free") { const legacy = (localStorage.getItem("cp_gemini_key") || "").trim(), freeKey = (localStorage.getItem("cp_gemini_free_key") || legacy).trim(), paidKey = (localStorage.getItem("cp_gemini_paid_key") || "").trim(); return tier === "paid" ? (paidKey || freeKey) : (freeKey || paidKey); }
+    function getApiKeyByTier(tier = "free") {
+      const legacy = (localStorage.getItem("cp_gemini_key") || "").trim();
+      const freeKey = (localStorage.getItem("cp_gemini_free_key") || legacy).trim();
+      const paidKey = (localStorage.getItem("cp_gemini_paid_key") || "").trim();
+      return tier === "paid" ? (paidKey || freeKey) : (freeKey || paidKey);
+    }
     async function callGemini(promptText, targetId, tier = "free") {
-      const k = getApiKeyByTier(tier); if (!k) { openApiModal(); throw new Error(tier === "paid" ? "유료 API 키 미등록" : "무료 API 키 미등록"); }
+      const k = getApiKeyByTier(tier);
+      if (!k) { openApiModal(); throw new Error(tier === "paid" ? "유료 API 키 미등록" : "무료 API 키 미등록"); }
       const preferred = document.getElementById("geminiModelSelect")?.value || "gemini-2.5-flash";
       const candidates = [...new Set([preferred, "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.5-flash-lite", "gemini-3.8-flash"])];
       const out = targetId ? document.getElementById(targetId) : null, tierLabel = tier === "paid" ? "유료 키" : "무료 키";
@@ -1130,12 +1515,16 @@
         for (let attempt = 1; attempt <= 2; attempt++) {
           if (out) out.value = attempt === 1 && mIdx === 0 ? `★ [${tierLabel}] AI가 생성 중입니다...` : `★ [${tierLabel}] 재시도 중입니다 (${modelName} · ${attempt}차)...`;
           try {
-            const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(k)}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] }) });
+            const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(k)}`, {
+              method: "POST", headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
+            });
             const d = await r.json();
             if (r.ok) {
               const f = prettifyOutputText(d?.candidates?.[0]?.content?.parts?.[0]?.text || "");
               if (out) out.value = f;
-              const uk = "cp_usage_" + new Date().toISOString().slice(0, 10), st = JSON.parse(localStorage.getItem(uk) || '{"count":0,"chars":0}');
+              const uk = "cp_usage_" + new Date().toISOString().slice(0, 10);
+              const st = JSON.parse(localStorage.getItem(uk) || '{"count":0,"chars":0}');
               st.count += 1; st.chars += f.length; localStorage.setItem(uk, JSON.stringify(st)); updateUsageDisplay();
               return f;
             }
@@ -1155,11 +1544,32 @@
     async function copyAndOpen(id, url) { const el = document.getElementById(id); if (el?.value?.trim()) await navigator.clipboard.writeText(el.value); window.open(url, "_blank", "noopener,noreferrer"); }
     function downloadTextFile(id, fn) { const t = document.getElementById(id).value; if (!t.trim()) return; const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([t], { type: "text/plain;charset=utf-8" })); a.download = fn; a.click(); }
 
-    function openApiModal() { const legacy = localStorage.getItem("cp_gemini_key") || ""; document.getElementById("modalFreeGeminiKey").value = localStorage.getItem("cp_gemini_free_key") || legacy; document.getElementById("modalPaidGeminiKey").value = localStorage.getItem("cp_gemini_paid_key") || ""; document.getElementById("apiModal").classList.replace("hidden", "flex"); }
+    function openApiModal() {
+      const legacy = localStorage.getItem("cp_gemini_key") || "";
+      document.getElementById("modalFreeGeminiKey").value = localStorage.getItem("cp_gemini_free_key") || legacy;
+      document.getElementById("modalPaidGeminiKey").value = localStorage.getItem("cp_gemini_paid_key") || "";
+      document.getElementById("apiModal").classList.replace("hidden", "flex");
+    }
     function closeApiModal() { document.getElementById("apiModal").classList.replace("flex", "hidden"); }
-    function saveApiKeys() { const fk = document.getElementById("modalFreeGeminiKey").value.trim(), pk = document.getElementById("modalPaidGeminiKey").value.trim(); if (fk) { localStorage.setItem("cp_gemini_free_key", fk); localStorage.setItem("cp_gemini_key", fk); } else localStorage.removeItem("cp_gemini_free_key"); if (pk) localStorage.setItem("cp_gemini_paid_key", pk); else localStorage.removeItem("cp_gemini_paid_key"); refreshApiStatus(); closeApiModal(); }
-    function clearAllKeys() { localStorage.removeItem("cp_gemini_key"); localStorage.removeItem("cp_gemini_free_key"); localStorage.removeItem("cp_gemini_paid_key"); document.getElementById("modalFreeGeminiKey").value = ""; document.getElementById("modalPaidGeminiKey").value = ""; refreshApiStatus(); }
-    function refreshApiStatus() { const fk = (localStorage.getItem("cp_gemini_free_key") || localStorage.getItem("cp_gemini_key") || "").trim(), pk = (localStorage.getItem("cp_gemini_paid_key") || "").trim(), b = document.getElementById("apiStatusBadge"); if (!b) return; if (fk || pk) { b.textContent = fk && pk ? "무료+유료 키 연결됨 ✓" : (fk ? "무료 키 연결됨 ✓" : "유료 키 연결됨 ✓"); b.className = "hidden xl:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700"; } else { b.textContent = "API 미등록"; b.className = "hidden xl:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-700"; } }
+    function saveApiKeys() {
+      const fk = document.getElementById("modalFreeGeminiKey").value.trim(), pk = document.getElementById("modalPaidGeminiKey").value.trim();
+      if (fk) { localStorage.setItem("cp_gemini_free_key", fk); localStorage.setItem("cp_gemini_key", fk); } else localStorage.removeItem("cp_gemini_free_key");
+      if (pk) localStorage.setItem("cp_gemini_paid_key", pk); else localStorage.removeItem("cp_gemini_paid_key");
+      refreshApiStatus(); closeApiModal();
+    }
+    function clearAllKeys() {
+      localStorage.removeItem("cp_gemini_key"); localStorage.removeItem("cp_gemini_free_key"); localStorage.removeItem("cp_gemini_paid_key");
+      document.getElementById("modalFreeGeminiKey").value = ""; document.getElementById("modalPaidGeminiKey").value = ""; refreshApiStatus();
+    }
+    function refreshApiStatus() {
+      const fk = (localStorage.getItem("cp_gemini_free_key") || localStorage.getItem("cp_gemini_key") || "").trim(), pk = (localStorage.getItem("cp_gemini_paid_key") || "").trim();
+      const b = document.getElementById("apiStatusBadge");
+      if (!b) return;
+      if (fk && pk) { b.textContent = "무료+유료 키 연결됨 ✓"; b.className = "hidden xl:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700"; }
+      else if (fk) { b.textContent = "무료 키 연결됨 ✓"; b.className = "hidden xl:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700"; }
+      else if (pk) { b.textContent = "유료 키 연결됨 ✓"; b.className = "hidden xl:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800"; }
+      else { b.textContent = "API 미등록"; b.className = "hidden xl:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-700"; }
+    }
     function saveModelPreference() { localStorage.setItem("cp_gemini_model", document.getElementById("geminiModelSelect").value); }
     function updateArchiveCountBadge() { document.getElementById("archiveCountBadge").textContent = `${Math.min(250, document.getElementById("archiveNotesBox").value.split("\n").filter(Boolean).length)} / 250개`; }
     function saveArchiveFromTextarea() { updateArchiveCountBadge(); localStorage.setItem("cp_materials_archive", document.getElementById("archiveNotesBox").value); scheduleAutoSaveToSheet(); }
@@ -1171,8 +1581,6 @@
         const optExists = Array.from(document.getElementById("geminiModelSelect").options).some(o => o.value === savedModel);
         if (optExists) document.getElementById("geminiModelSelect").value = savedModel;
       }
-      const savedYt = localStorage.getItem("ws_yt_key") || "";
-      if (savedYt) { document.getElementById("ytSearchApiKey").value = savedYt; document.getElementById("ytLinkApiKey").value = savedYt; }
       renderQuickLinks(); refreshDailyCoupangPicks(false); fetchLiveRatesAndWeather(); refreshApiStatus(); updateUsageDisplay();
       initDramaSelectors(); calculateFromTimeInputs(); renderNewsCategories(); renderBookmarkedNews(); fetchLiveNews(); renderCommonsCategories(); renderBookmarkedCommons(); renderCommonsList();
       syncCategorySelects(); renderAllSchedules(); renderSubscriptions();
