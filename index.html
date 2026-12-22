@@ -42,6 +42,9 @@
       </div>
       <div class="flex flex-wrap items-center justify-end gap-1.5">
         <span id="syncStatusBarText" class="text-[11px] font-bold text-emerald-700 truncate max-w-[180px] sm:max-w-none">☁️ 자동 저장 대기</span>
+        <a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" class="text-xs font-bold px-2 py-1 rounded-lg bg-slate-900 text-white hover:bg-slate-800">ChatGPT 사용량</a>
+        <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" class="text-xs font-bold px-2 py-1 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700">Gemini 사용량</a>
+        <a href="https://claude.ai" target="_blank" rel="noopener noreferrer" class="text-xs font-bold px-2 py-1 rounded-lg bg-amber-700 text-white hover:bg-amber-800">Claude 사용량</a>
         <button type="button" onclick="toggleTodaySchedulePanel()" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white">
           📅 오늘일정 <span id="headerTodayCountBadge" class="ml-0.5 px-1.5 py-0.2 rounded-full bg-white/25">0</span>
         </button>
@@ -75,7 +78,7 @@
       <div id="todayCategoryBoard" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
     </section>
 
-    <!-- 1. 바로가기 링크 (기본앱 / AI·커머스 / 블로그 6개 / 인스타 3 + 스레드 3) -->
+    <!-- 1. 바로가기 링크 -->
     <section class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm space-y-2">
       <div class="flex items-center justify-between">
         <h2 class="text-xs sm:text-sm font-extrabold text-slate-800">🔗 바로가기 · 블로그 6개 · 인스타/스레드</h2>
@@ -111,7 +114,7 @@
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
         <button id="btn-coupang_check" type="button" onclick="selectTool('coupang_check')" class="tool-card active border-2 border-blue-500 bg-white rounded-xl p-2.5 text-right transition">
           <div class="text-xs font-extrabold">🛒 쿠팡 검수</div>
-          <div class="text-[10px] text-slate-500">링크·카피 분석</div>
+          <div class="text-[10px] text-slate-500">TOP10·동동팡·카피</div>
         </button>
         <button id="btn-coupang_5ch" type="button" onclick="selectTool('coupang_5ch')" class="tool-card border border-slate-200 bg-slate-50/70 rounded-xl p-2.5 text-right transition">
           <div class="text-xs font-extrabold">📣 멀티채널</div>
@@ -146,12 +149,23 @@
 
     <!-- 4. 작업 패널 컨테이너 -->
     <section id="workspaceContainer" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-      <!-- 쿠팡 검수 -->
+      <!-- 쿠팡 검수 + 12개월/연간 TOP 10 + 동동팡 스타일 원스톱 검수/소싱/상세 -->
       <div id="panel-coupang_check" class="tool-panel space-y-4">
-        <div class="border-b border-slate-100 pb-2.5">
-          <h3 class="text-base sm:text-lg font-extrabold">🛒 쿠팡 파트너스 검수 & 카피</h3>
-          <p class="text-xs text-slate-500">링크 또는 상품명을 입력해 전환 카피를 만들고 멀티채널 패널로 넘길 수 있습니다.</p>
+        <div class="border-b border-slate-100 pb-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold">🛒 쿠팡 파트너스 검수 &amp; 카피</h3>
+            <p class="text-xs text-slate-500">링크·카피 분석과 12개월 TOP 10 · 소싱/인증 검수 · 정밀 마진 · 사진/상세 기획을 한 번에 처리합니다.</p>
+          </div>
+          <div class="flex flex-wrap justify-end gap-1.5">
+            <button type="button" onclick="openDongSearch('coupang')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">쿠팡</button>
+            <button type="button" onclick="openDongSearch('naver')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">네이버</button>
+            <button type="button" onclick="openDongSearch('domeggook')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">도매꾹</button>
+            <button type="button" onclick="openDongSearch('1688')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">1688</button>
+            <button type="button" onclick="openDongSearch('kipris')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">키프리스</button>
+            <button type="button" onclick="openDongSearch('kc')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">KC인증</button>
+          </div>
         </div>
+
         <div class="bg-orange-50/70 border border-orange-200 rounded-xl p-3 space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-xs font-extrabold text-orange-950">🔥 오늘의 추천 아이템</span>
@@ -159,6 +173,7 @@
           </div>
           <div id="dailyCoupangPicksList" class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs"></div>
         </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <input id="cpProductName" type="text" placeholder="상품명 또는 키워드" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
           <input id="cpProductUrl" type="text" placeholder="쿠팡 파트너스 링크 (link.coupang.com/...)" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
@@ -176,7 +191,81 @@
             <button type="button" onclick="copyText('cpAuditOutput')" class="text-xs font-bold text-blue-600">📋 복사</button>
             <button type="button" onclick="downloadTextFile('cpAuditOutput', 'coupang_audit.txt')" class="text-xs font-bold text-slate-600">💾 저장</button>
           </div>
-          <textarea id="cpAuditOutput" rows="8" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs sm:text-sm"></textarea>
+          <textarea id="cpAuditOutput" rows="7" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs sm:text-sm"></textarea>
+        </div>
+
+        <!-- ① 12개월 & 연간 전체 TOP 10 검수표 -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-extrabold text-slate-900">📊 12개월 · 연간 전체 쿠팡 TOP 10 검수</span>
+            <span class="text-[11px] text-slate-500">클릭 시 상품명·메모 자동 입력</span>
+          </div>
+          <div id="cpMonthTabs" class="flex flex-wrap gap-1.5"></div>
+          <div class="overflow-x-auto bg-white border border-slate-200 rounded-xl">
+            <table class="w-full text-xs text-left min-w-[460px]">
+              <thead class="bg-slate-100 text-slate-700 font-bold">
+                <tr>
+                  <th class="px-3 py-2 w-16">순위</th>
+                  <th class="px-3 py-2">품목 / 키워드</th>
+                  <th class="px-3 py-2">수요 포인트</th>
+                  <th class="px-3 py-2 w-20 text-right">선택</th>
+                </tr>
+              </thead>
+              <tbody id="cpTop10Body" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ② 자료 검수 체크 + ③ 정밀 마진 계산기 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+          <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-slate-900">✅ 자료검수·구매 체크</span>
+              <span id="dongVerifyScore" class="text-[11px] font-bold text-blue-700">0 / 6</span>
+            </div>
+            <div class="space-y-1.5 text-xs" id="dongChecklist">
+              <label class="flex items-center gap-2 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200"><input type="checkbox" data-dong-chk onchange="updateDongVerify()" /> 상표권(키프리스) 충돌 없음</label>
+              <label class="flex items-center gap-2 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200"><input type="checkbox" data-dong-chk onchange="updateDongVerify()" /> KC 인증·안전기준 확인 완료</label>
+              <label class="flex items-center gap-2 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200"><input type="checkbox" data-dong-chk onchange="updateDongVerify()" /> 도매꾹/1688 재고·출고 확인</label>
+              <label class="flex items-center gap-2 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200"><input type="checkbox" data-dong-chk onchange="updateDongVerify()" /> 반품·교환·파손 조건 확인</label>
+              <label class="flex items-center gap-2 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200"><input type="checkbox" data-dong-chk onchange="updateDongVerify()" /> 상위 리뷰 단점·개선점 파악</label>
+              <label class="flex items-center gap-2 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200"><input type="checkbox" data-dong-chk onchange="updateDongVerify()" /> 수수료·광고비 반영 순수익 양호</label>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+            <span class="text-xs font-extrabold text-slate-900">🧮 정밀 마진 계산기 (실질 순수익 판정)</span>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+              <div><label class="text-[11px] font-bold text-slate-600">원가(원)</label><input id="dongCost" type="number" value="1210" oninput="calcDongMargin()" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-bold text-right" /></div>
+              <div><label class="text-[11px] font-bold text-slate-600">판매가(원)</label><input id="dongPrice" type="number" value="8900" oninput="calcDongMargin()" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-bold text-right" /></div>
+              <div><label class="text-[11px] font-bold text-slate-600">배송/입출고(원)</label><input id="dongShip" type="number" value="3000" oninput="calcDongMargin()" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-bold text-right" /></div>
+              <div><label class="text-[11px] font-bold text-slate-600">쿠팡 수수료(%)</label><input id="dongFee" type="number" step="0.1" value="10.8" oninput="calcDongMargin()" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-bold text-right" /></div>
+              <div><label class="text-[11px] font-bold text-slate-600">광고비(%)</label><input id="dongAd" type="number" step="0.5" value="10" oninput="calcDongMargin()" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-bold text-right" /></div>
+              <div><label class="text-[11px] font-bold text-slate-600">기타/반품(원)</label><input id="dongEtc" type="number" value="300" oninput="calcDongMargin()" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-bold text-right" /></div>
+            </div>
+            <div id="dongMarginResult" class="bg-white border border-slate-200 rounded-xl p-3 text-xs leading-relaxed text-right"></div>
+          </div>
+        </div>
+
+        <!-- ④ 사진 수집·정리 & 상세페이지/쇼츠 기획서 -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-extrabold text-slate-900">🖼️ 사진 수집·정리 &amp; 상세페이지/쇼츠 기획</span>
+            <div class="flex flex-wrap justify-end gap-1.5">
+              <label for="dongPhotoFiles" class="px-2.5 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold cursor-pointer">사진 일괄 선택</label>
+              <input id="dongPhotoFiles" type="file" accept="image/*" multiple hidden onchange="handleDongPhotos(event)" />
+              <button type="button" onclick="clearDongPhotos()" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold">사진 비우기</button>
+              <button type="button" onclick="buildDongDetailPlan()" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">기획서 생성</button>
+              <button type="button" onclick="copyText('dongDetailOutput')" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold text-blue-600">복사</button>
+              <button type="button" onclick="downloadTextFile('dongDetailOutput', 'dong_detail_plan.md')" class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold">MD 저장</button>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <input id="dongPhotoUrl" type="url" placeholder="이미지 URL 직접 추가 (선택)" class="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs" />
+            <button type="button" onclick="addDongPhotoUrl()" class="px-3 py-1.5 rounded-xl bg-slate-800 text-white text-xs font-bold shrink-0">URL 추가</button>
+          </div>
+          <div id="dongPhotoGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2"></div>
+          <textarea id="dongDetailOutput" rows="6" placeholder="상세페이지 구성안·썸네일 카피·쇼츠 대본이 생성됩니다." class="w-full rounded-xl border border-slate-200 bg-white p-3 text-xs sm:text-sm"></textarea>
         </div>
       </div>
 
@@ -328,7 +417,7 @@
       <!-- 환율 계산기 -->
       <div id="panel-exchange_calc" class="tool-panel hidden space-y-4">
         <div class="border-b border-slate-100 pb-3 flex flex-wrap items-center justify-between gap-2">
-          <div><h3 class="text-base sm:text-lg font-extrabold">💱 실시간 다국가 환율 계산기 & 세계 표준시간·시차</h3><p class="text-xs text-slate-500">10,000 단위 천단위 콤마 지원 · 국가 칸 입력 시 동시 환산 및 현지 시각·표준시(UTC)·한국 시차 표시</p></div>
+          <div><h3 class="text-base sm:text-lg font-extrabold">💱 실시간 다국가 환율 계산기 &amp; 세계 표준시간·시차</h3><p class="text-xs text-slate-500">10,000 단위 천단위 콤마 지원 · 국가 칸 입력 시 동시 환산 및 현지 시각·표준시(UTC)·한국 시차 표시</p></div>
           <div class="flex items-center gap-2">
             <span id="rateUpdatedLabel" class="text-xs text-emerald-700 font-bold bg-emerald-50 px-2.5 py-1 rounded-lg">실시간 환율 반영됨</span>
             <button type="button" onclick="resetFxInputs()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">초기화</button>
@@ -344,7 +433,7 @@
         </div>
       </div>
 
-      <!-- 사용 어플 계산기 (월간/연간 결제 관리 & 환산) -->
+      <!-- 사용 어플 계산기 -->
       <div id="panel-sub_manager" class="tool-panel hidden space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
@@ -454,11 +543,11 @@
       </div>
     </section>
 
-    <!-- 5. 달력 펼침 일정 등록 (대한민국 휴일 표시) -->
+    <!-- 5. 달력 펼침 일정 등록 -->
     <section id="calendarScheduleSection" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div>
-          <h2 class="text-sm sm:text-base font-extrabold text-slate-900">🗓️ 달력 & 날짜별 카테고리 일정 등록 (대한민국 휴일 표시)</h2>
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-900">🗓️ 달력 &amp; 날짜별 카테고리 일정 등록 (대한민국 휴일 표시)</h2>
           <p class="text-xs text-slate-500">대한민국 법정공휴일·대체공휴일이 빨간색으로 표시됩니다. 체크하면 취소선이 그어지며 미완료 항목만 다음날로 이월됩니다.</p>
         </div>
         <div class="flex items-center gap-2">
@@ -574,6 +663,9 @@
             <button type="button" onclick="changeCommonsPage(1)" class="px-3 py-1.5 rounded-lg bg-amber-50 font-bold text-amber-900">다음 상식 ▶</button>
           </div>
         </div>
+      </div>
+      <div class="flex justify-end">
+        <span id="mobileLayoutAuditBadge" class="text-[11px] font-mono text-slate-500 bg-white border border-slate-200 px-2.5 py-1 rounded-lg">화면 체크 대기</span>
       </div>
     </section>
   </main>
@@ -904,45 +996,35 @@
     ];
 
     const KR_HOLIDAYS = {
-      "2026-01-01": "신정",
-      "2026-02-16": "설날 연휴",
-      "2026-02-17": "설날",
-      "2026-02-18": "설날 연휴",
-      "2026-03-01": "삼일절",
-      "2026-03-02": "대체공휴일",
-      "2026-05-05": "어린이날",
-      "2026-05-24": "부처님오신날",
-      "2026-05-25": "대체공휴일",
-      "2026-06-06": "현충일",
-      "2026-08-15": "광복절",
-      "2026-08-17": "대체공휴일",
-      "2026-09-24": "추석 연휴",
-      "2026-09-25": "추석",
-      "2026-09-26": "추석 연휴",
-      "2026-10-03": "개천절",
-      "2026-10-05": "대체공휴일",
-      "2026-10-09": "한글날",
-      "2026-12-25": "성탄절",
-      "2027-01-01": "신정",
-      "2027-02-06": "설날 연휴",
-      "2027-02-07": "설날",
-      "2027-02-08": "설날 연휴",
-      "2027-02-09": "대체공휴일",
-      "2027-03-01": "삼일절",
-      "2027-05-05": "어린이날",
-      "2027-05-13": "부처님오신날",
-      "2027-06-06": "현충일",
-      "2027-08-15": "광복절",
-      "2027-08-16": "대체공휴일",
-      "2027-09-14": "추석 연휴",
-      "2027-09-15": "추석",
-      "2027-09-16": "추석 연휴",
-      "2027-10-03": "개천절",
-      "2027-10-04": "대체공휴일",
-      "2027-10-09": "한글날",
-      "2027-10-11": "대체공휴일",
-      "2027-12-25": "성탄절"
+      "2026-01-01": "신정", "2026-02-16": "설날 연휴", "2026-02-17": "설날", "2026-02-18": "설날 연휴",
+      "2026-03-01": "삼일절", "2026-03-02": "대체공휴일", "2026-05-05": "어린이날", "2026-05-24": "부처님오신날",
+      "2026-05-25": "대체공휴일", "2026-06-06": "현충일", "2026-08-15": "광복절", "2026-08-17": "대체공휴일",
+      "2026-09-24": "추석 연휴", "2026-09-25": "추석", "2026-09-26": "추석 연휴", "2026-10-03": "개천절",
+      "2026-10-05": "대체공휴일", "2026-10-09": "한글날", "2026-12-25": "성탄절",
+      "2027-01-01": "신정", "2027-02-06": "설날 연휴", "2027-02-07": "설날", "2027-02-08": "설날 연휴",
+      "2027-02-09": "대체공휴일", "2027-03-01": "삼일절", "2027-05-05": "어린이날", "2027-05-13": "부처님오신날",
+      "2027-06-06": "현충일", "2027-08-15": "광복절", "2027-08-16": "대체공휴일", "2027-09-14": "추석 연휴",
+      "2027-09-15": "추석", "2027-09-16": "추석 연휴", "2027-10-03": "개천절", "2027-10-04": "대체공휴일",
+      "2027-10-09": "한글날", "2027-10-11": "대체공휴일", "2027-12-25": "성탄절"
     };
+
+    const DONG_TOP10_DATA = {
+      "전체": [["물티슈 대용량","상시 재구매"],["행주/키친타월","저원가 묶음"],["고무장갑","주방 필수"],["생수/탄산수","로켓배송"],["롤화장지","정기 재구매"],["세탁세제","대용량 수요"],["멀티탭/케이블","소형 소모품"],["수납정리함","원룸·주방"],["배변패드","고정 재구매"],["우산","분실·계절 교체"]],
+      "1월": [["핫팩","한파 묶음"],["전기장판","난방"],["가습기","건조"],["목도리/장갑","방한"],["다이어리","새해"],["홍삼/영양제","설 선물"],["수면잠옷","방한"],["보온병","외출"],["립밤","보습"],["운동매트","홈트"]],
+      "2월": [["졸업/입학선물","신학기"],["백팩","학생"],["필통/학용품","개학"],["실내화","신학기"],["명절세트","설"],["공기청정기필터","봄 대비"],["마스크","환절기"],["가디건","간절기"],["워셔액","차량"],["보온도시락","출근"]],
+      "3월": [["황사마스크","봄 필수"],["공기청정기","공기질"],["청소포","대청소"],["압축팩","옷 교체"],["텀블러","새 학기"],["유산균","건강"],["바람막이","아우터"],["자전거용품","야외"],["선크림","자외선"],["캠핑의자","캠핑"]],
+      "4월": [["선크림","나들이"],["피크닉매트","공원"],["암막커튼","일조량"],["제습제","장마 대비"],["이불압축팩","정리"],["에어컨필터","청소"],["모기퇴치제","야외"],["화분용품","원예"],["등산스틱","산행"],["세척솔","위생"]],
+      "5월": [["홍삼","어버이날"],["카네이션","가정의달"],["어린이날완구","키즈"],["미니선풍기","초여름"],["제습기","습도"],["보냉백","나들이"],["쿨토시","자외선"],["물놀이튜브","휴가"],["선글라스","자외선"],["모기기피제","초여름"]],
+      "6월": [["레인부츠","장마"],["옷장제습제","습기"],["3단우산","우기"],["휴대용선풍기","여름"],["쿨매트","열대야"],["에어컨세정제","관리"],["곰팡이제거제","욕실"],["신발건조기","비"],["방수팩","물놀이"],["아이스팩","보냉"]],
+      "7월": [["휴대용선풍기","한여름"],["냉감패드","열대야"],["물놀이튜브","휴가"],["래쉬가드","해변"],["아쿠아슈즈","물놀이"],["쿨링패치","폭염"],["제습제","장마"],["모기채","방충"],["아이스텀블러","보냉"],["데오드란트","위생"]],
+      "8월": [["서큘레이터","늦더위"],["쿨링미스트","폭염"],["여행파우치","휴가"],["학용품","2학기"],["햇빛가리개","주차"],["방충망테이프","방충"],["운동화세척제","개학"],["보냉백","나들이"],["에어매트","캠핑"],["단백질쉐이크","관리"]],
+      "9월": [["추석선물","명절"],["스팸/오일세트","실속"],["과일세트","신선"],["가을이불","침구"],["긴팔잠옷","일교차"],["캠핑랜턴","캠핑"],["보습로션","건조"],["탈모샴푸","케어"],["등산양말","산행"],["텀블러","음료"]],
+      "10월": [["온열방석","난방"],["가습기","건조"],["경량패딩","아우터"],["캠핑난로","동계"],["할로윈소품","이벤트"],["핸드크림","보습"],["김장고무장갑","김장"],["찜질팩","피로"],["극세사담요","거실"],["단열뽁뽁이","방한"]],
+      "11월": [["김장봉투","김장"],["앞치마","김장"],["핫팩","추위"],["온수매트","난방"],["롱패딩","방한"],["수능간식","수능"],["문풍지","단열"],["김서림방지","운전"],["가습기필터","교체"],["유자차","음료"]],
+      "12월": [["크리스마스트리","연말"],["파티용품","홈파티"],["발난로","한파"],["전기히터","난방"],["털모자","선물"],["털슬리퍼","실내"],["영양제세트","연말"],["캘린더","새해"],["어린이선물","크리스마스"],["보온텀블러","상시"]]
+    };
+    let cpMonthKey = "전체";
+    let dongPhotos = [];
 
     const DAILY_COUPANG_PICKS = [
       { title: "겨울 방한·출퇴근 핫팩 대용량 묶음", tag: "시즌 고전환", memo: "지속시간·개당 단가 비교 강조", url: "" },
@@ -997,9 +1079,7 @@
     let activeCommonsCat = "전체", commonsPage = 1; const COMMONS_PER_PAGE = 4;
 
     const DEFAULT_SCHEDULE_CATEGORIES = ["할일", "개인할일", "구매할것"];
-    let calCursorYear = new Date().getFullYear();
-    let calCursorMonth = new Date().getMonth();
-    let selectedCalDateStr = getTodayDateStr();
+    let calCursorYear = new Date().getFullYear(), calCursorMonth = new Date().getMonth(), selectedCalDateStr = getTodayDateStr();
 
     function getTodayDateStr() {
       const now = new Date();
@@ -1012,17 +1092,9 @@
       saved.forEach(c => { const name = String(c || "").trim(); if (name && !cleaned.includes(name)) cleaned.push(name); });
       return cleaned.length > 0 ? cleaned : [...DEFAULT_SCHEDULE_CATEGORIES];
     }
-    function saveScheduleCategories(cats, triggerAuto = true) {
-      localStorage.setItem("cp_schedule_cats", JSON.stringify(cats));
-      if (triggerAuto) scheduleAutoSaveToSheet();
-    }
-    function loadAllScheduleTasks() {
-      try { const p = JSON.parse(localStorage.getItem("cp_schedule_tasks_by_date") || "{}"); return p && typeof p === "object" ? p : {}; } catch (e) { return {}; }
-    }
-    function saveAllScheduleTasks(map, triggerAuto = true) {
-      localStorage.setItem("cp_schedule_tasks_by_date", JSON.stringify(map));
-      if (triggerAuto) scheduleAutoSaveToSheet();
-    }
+    function saveScheduleCategories(cats, triggerAuto = true) { localStorage.setItem("cp_schedule_cats", JSON.stringify(cats)); if (triggerAuto) scheduleAutoSaveToSheet(); }
+    function loadAllScheduleTasks() { try { const p = JSON.parse(localStorage.getItem("cp_schedule_tasks_by_date") || "{}"); return p && typeof p === "object" ? p : {}; } catch (e) { return {}; } }
+    function saveAllScheduleTasks(map, triggerAuto = true) { localStorage.setItem("cp_schedule_tasks_by_date", JSON.stringify(map)); if (triggerAuto) scheduleAutoSaveToSheet(); }
     function rolloverUnfinishedPastTasks() {
       const todayStr = getTodayDateStr(), map = loadAllScheduleTasks(), cats = loadScheduleCategories(), fallbackCat = cats[0] || "할일";
       let changed = false;
@@ -1149,22 +1221,10 @@
         const isHoliday = Boolean(holidayName) || dayOfWeek === 0;
         const dayTasks = Array.isArray(allTasks[dateStr]) ? allTasks[dateStr] : [], remaining = dayTasks.filter(t => !t.done).length;
         const isSelected = dateStr === selectedCalDateStr, isToday = dateStr === todayStr;
-        const boxClass = isSelected
-          ? "bg-blue-600 text-white border-blue-700 shadow-sm"
-          : isToday
-            ? "bg-amber-100 text-amber-950 border-amber-400 font-extrabold"
-            : holidayName
-              ? "bg-rose-50/90 hover:bg-rose-100 border-rose-200"
-              : "bg-white hover:bg-blue-50 text-slate-800 border-slate-200";
+        const boxClass = isSelected ? "bg-blue-600 text-white border-blue-700 shadow-sm" : isToday ? "bg-amber-100 text-amber-950 border-amber-400 font-extrabold" : holidayName ? "bg-rose-50/90 hover:bg-rose-100 border-rose-200" : "bg-white hover:bg-blue-50 text-slate-800 border-slate-200";
         const numColor = isSelected ? "text-white" : isHoliday ? "text-rose-600" : dayOfWeek === 6 ? "text-blue-600" : "text-slate-800";
-        const holidaySub = holidayName
-          ? `<span class="text-[8px] leading-tight truncate max-w-full ${isSelected ? 'text-rose-100 font-bold' : 'text-rose-600 font-extrabold'}">${escapeHtml(holidayName)}</span>`
-          : "";
-        const badgeHtml = remaining > 0
-          ? `<span class="text-[9px] font-extrabold px-1.5 py-0.2 rounded-full ${isSelected ? 'bg-white/25 text-white' : 'bg-blue-100 text-blue-800'}">${remaining}건</span>`
-          : (dayTasks.length > 0
-            ? `<span class="text-[9px] font-extrabold px-1.5 py-0.2 rounded-full ${isSelected ? 'bg-white/25 text-white' : 'bg-slate-200 text-slate-700'}">완료</span>`
-            : `<span class="text-[9px] opacity-40">+</span>`);
+        const holidaySub = holidayName ? `<span class="text-[8px] leading-tight truncate max-w-full ${isSelected ? 'text-rose-100 font-bold' : 'text-rose-600 font-extrabold'}">${escapeHtml(holidayName)}</span>` : "";
+        const badgeHtml = remaining > 0 ? `<span class="text-[9px] font-extrabold px-1.5 py-0.2 rounded-full ${isSelected ? 'bg-white/25 text-white' : 'bg-blue-100 text-blue-800'}">${remaining}건</span>` : (dayTasks.length > 0 ? `<span class="text-[9px] font-extrabold px-1.5 py-0.2 rounded-full ${isSelected ? 'bg-white/25 text-white' : 'bg-slate-200 text-slate-700'}">완료</span>` : `<span class="text-[9px] opacity-40">+</span>`);
         html += `<button type="button" onclick="selectCalendarDate('${dateStr}')" class="h-14 rounded-lg border ${boxClass} p-1 flex flex-col items-center justify-between transition"><span class="text-[11px] font-extrabold leading-none ${numColor}">${d}</span>${holidaySub}${badgeHtml}</button>`;
       }
       gridEl.innerHTML = html;
@@ -1195,13 +1255,111 @@
       if (badge) badge.classList.toggle("hidden", selectedCalDateStr !== todayStr);
       const hBadge = document.getElementById("selectedCalHolidayBadge");
       const holidayName = KR_HOLIDAYS[selectedCalDateStr];
-      if (hBadge) {
-        if (holidayName) { hBadge.textContent = `🇰🇷 ${holidayName}`; hBadge.classList.remove("hidden"); }
-        else hBadge.classList.add("hidden");
-      }
+      if (hBadge) { if (holidayName) { hBadge.textContent = `🇰🇷 ${holidayName}`; hBadge.classList.remove("hidden"); } else hBadge.classList.add("hidden"); }
       document.getElementById("selectedDateCategoryBoard").innerHTML = buildCategoryCardsHtml(selectedCalDateStr, tasks);
     }
     function renderAllSchedules() { rolloverUnfinishedPastTasks(); renderCalendarGrid(); renderTodayBoard(); renderSelectedDateBoard(); }
+
+    /* 동동팡 + 12개월 TOP 10 핸들러 */
+    function renderDongMonthTabs() {
+      const wrap = document.getElementById("cpMonthTabs");
+      if (!wrap) return;
+      wrap.innerHTML = Object.keys(DONG_TOP10_DATA).map(k =>
+        `<button type="button" onclick="selectDongMonth('${k}')" class="px-2.5 py-1 rounded-lg text-xs font-bold border ${k === cpMonthKey ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300'}">${k}</button>`
+      ).join("");
+    }
+    function selectDongMonth(k) {
+      cpMonthKey = k;
+      renderDongMonthTabs();
+      const rows = DONG_TOP10_DATA[k] || [];
+      document.getElementById("cpTop10Body").innerHTML = rows.map((r, i) => `
+        <tr>
+          <td class="px-3 py-1.5 font-extrabold">${i + 1}위</td>
+          <td class="px-3 py-1.5 font-semibold">${escapeHtml(r[0])}</td>
+          <td class="px-3 py-1.5 text-slate-500">${escapeHtml(r[1])}</td>
+          <td class="px-3 py-1.5 text-right"><button type="button" onclick="pickDongItem('${escapeHtml(r[0])}','${escapeHtml(r[1])}')" class="px-2 py-1 rounded bg-blue-600 text-white text-[11px] font-bold">선택</button></td>
+        </tr>`).join("");
+    }
+    function pickDongItem(name, memo) {
+      document.getElementById("cpProductName").value = name;
+      document.getElementById("cpProductMemo").value = `${cpMonthKey} TOP10 · ${memo}`;
+      document.getElementById("cpLinkCheckMsg").textContent = `✅ '${name}' 선택됨`;
+    }
+    function openDongSearch(site) {
+      const q = encodeURIComponent((document.getElementById("cpProductName").value || document.getElementById("cpProductMemo").value || "").trim());
+      const map = {
+        coupang: `https://www.coupang.com/np/search?q=${q}`,
+        naver: `https://search.shopping.naver.com/search/all?query=${q}`,
+        domeggook: `https://domeggook.com/main/item/itemList.php?sw=${q}`,
+        "1688": `https://s.1688.com/selloffer/offer_search.htm?keywords=${q}`,
+        kipris: "https://www.kipris.or.kr/khome/main.jsp",
+        kc: "https://www.safetykorea.kr/search/searchPop"
+      };
+      if (map[site]) window.open(map[site], "_blank", "noopener,noreferrer");
+    }
+    function updateDongVerify() {
+      const boxes = [...document.querySelectorAll("[data-dong-chk]")];
+      const ok = boxes.filter(b => b.checked).length;
+      const el = document.getElementById("dongVerifyScore");
+      if (el) el.textContent = `${ok} / ${boxes.length} 통과`;
+    }
+    function calcDongMargin() {
+      const cost = +document.getElementById("dongCost")?.value || 0;
+      const price = +document.getElementById("dongPrice")?.value || 0;
+      const ship = +document.getElementById("dongShip")?.value || 0;
+      const fee = Math.round(price * ((+document.getElementById("dongFee")?.value || 0) / 100));
+      const ad = Math.round(price * ((+document.getElementById("dongAd")?.value || 0) / 100));
+      const etc = +document.getElementById("dongEtc")?.value || 0;
+      const total = cost + ship + fee + ad + etc;
+      const profit = price - total;
+      const rate = price > 0 ? ((profit / price) * 100).toFixed(1) : "0.0";
+      const cls = profit >= 1500 ? "text-emerald-700" : (profit >= 0 ? "text-amber-700" : "text-rose-700");
+      const verdict = profit >= 1500 ? "구매·테스트 추천" : (profit >= 0 ? "박리다매 주의" : "보류/적자 위험");
+      const el = document.getElementById("dongMarginResult");
+      if (el) el.innerHTML = `총 비용 <b>${total.toLocaleString()}원</b> (수수료 ${fee.toLocaleString()}원 + 광고 ${ad.toLocaleString()}원)<br>순수익 <b class="${cls}">${profit.toLocaleString()}원 (${rate}%)</b> · 판정: <b class="${cls}">${verdict}</b>`;
+    }
+    function handleDongPhotos(e) {
+      [...(e.target.files || [])].forEach(file => {
+        const reader = new FileReader();
+        reader.onload = () => { dongPhotos.push({ name: file.name, src: reader.result }); renderDongPhotos(); };
+        reader.readAsDataURL(file);
+      });
+    }
+    function addDongPhotoUrl() {
+      const inp = document.getElementById("dongPhotoUrl");
+      const u = (inp?.value || "").trim();
+      if (!u) return;
+      dongPhotos.push({ name: "URL 사진", src: u });
+      inp.value = "";
+      renderDongPhotos();
+    }
+    function clearDongPhotos() { dongPhotos = []; renderDongPhotos(); }
+    function renderDongPhotos() {
+      const grid = document.getElementById("dongPhotoGrid");
+      if (!grid) return;
+      grid.innerHTML = dongPhotos.map((p, i) => `<div class="bg-white border border-slate-200 rounded-lg p-1.5 text-center text-[10px]"><img src="${p.src}" alt="${escapeHtml(p.name)}" class="w-full h-20 object-cover rounded mb-1" /><div class="truncate">${i + 1}. ${escapeHtml(p.name)}</div></div>`).join("");
+    }
+    function buildDongDetailPlan() {
+      const kw = (document.getElementById("cpProductName").value || "상품명 미입력").trim();
+      const memo = (document.getElementById("cpProductMemo").value || "생활 실속형").trim();
+      const price = (+document.getElementById("dongPrice").value || 0).toLocaleString();
+      const ok = [...document.querySelectorAll("[data-dong-chk]")].filter(b => b.checked).length;
+      document.getElementById("dongDetailOutput").value = [
+        `# ${kw} 상세페이지 · 사진 · 쇼츠 기획서`,
+        `- 기준가: ${price}원 | 검수: ${ok}/6 | 사진: ${dongPhotos.length}장 | 메모: ${memo}`,
+        `1. 상품명 3안: ${kw} 대용량 묶음 / ${kw} 재구매 실속세트 / ${kw} 빠른출고 추천`,
+        `2. 상세 구성: 썸네일(핵심 혜택+수량) → 불편 공감 → 사진(${dongPhotos.length}장) 비교컷 → 교환/반품 안내`,
+        `3. 20초 쇼츠: 0~3초 후킹 → 3~12초 실사용·단가 비교 → 12~20초 장바구니 유도`
+      ].join("\n");
+    }
+
+    function checkViewportAudit() {
+      const w = window.innerWidth;
+      const overflow = document.documentElement.scrollWidth > w;
+      const headerRight = document.querySelector("header .flex-wrap:last-child")?.getBoundingClientRect().right || w;
+      const el = document.getElementById("mobileLayoutAuditBadge");
+      if (el) el.textContent = `${w <= 768 ? "모바일" : "PC"} ${w}px · 우측정렬 ${headerRight <= w + 4 ? "OK" : "체크"} · 가로넘침 ${overflow ? "있음" : "없음"}`;
+    }
 
     function prettifyOutputText(t) { return !t ? "" : "★ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ★\n" + t.replace(/^#{1,6}\s*/gm, "◆ ").replace(/\*\*(.*?)\*\*/g, "[$1]").replace(/^\s*[-*]\s+/gm, "★ ").trim() + "\n★ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ★"; }
     function goHomeView() { selectTool("coupang_check"); window.scrollTo({ top: 0, behavior: "smooth" }); }
@@ -1255,26 +1413,14 @@
     function handleMultiFxInput(src, val) {
       const cleaned = String(val || "").replace(/[^0-9.]/g, "");
       const srcEl = document.getElementById("fx-input-" + src);
-      if (!cleaned) {
-        if (srcEl) srcEl.value = "";
-        CURRENCY_LIST.forEach(c => { if (c.code !== src) { const el = document.getElementById("fx-input-" + c.code); if (el) el.value = ""; } });
-        return;
-      }
+      if (!cleaned) { if (srcEl) srcEl.value = ""; CURRENCY_LIST.forEach(c => { if (c.code !== src) { const el = document.getElementById("fx-input-" + c.code); if (el) el.value = ""; } }); return; }
       const parts = cleaned.split(".");
-      const intFormatted = Number(parts[0] || 0).toLocaleString("ko-KR");
-      const formattedSrc = parts.length > 1 ? `${intFormatted}.${parts[1].slice(0, 2)}` : intFormatted;
+      const formattedSrc = parts.length > 1 ? `${Number(parts[0] || 0).toLocaleString("ko-KR")}.${parts[1].slice(0, 2)}` : Number(parts[0] || 0).toLocaleString("ko-KR");
       if (srcEl && srcEl.value !== formattedSrc) srcEl.value = formattedSrc;
-
       const numVal = Number(cleaned);
       if (isNaN(numVal)) return;
       const totalKrw = numVal * (krwPerUnit[src] || 1);
-      CURRENCY_LIST.forEach(c => {
-        if (c.code === src) return;
-        const el = document.getElementById("fx-input-" + c.code);
-        if (!el) return;
-        const conv = totalKrw / (krwPerUnit[c.code] || 1);
-        el.value = formatCommaNumber(conv, c.code);
-      });
+      CURRENCY_LIST.forEach(c => { if (c.code === src) return; const el = document.getElementById("fx-input-" + c.code); if (!el) return; el.value = formatCommaNumber(totalKrw / (krwPerUnit[c.code] || 1), c.code); });
     }
     function resetFxInputs() { CURRENCY_LIST.forEach(c => { const el = document.getElementById("fx-input-" + c.code); if (el) el.value = ""; }); }
     async function fetchLiveRatesAndWeather() {
@@ -1288,44 +1434,23 @@
           const usdEl = document.getElementById("fx-input-USD");
           if (usdEl) { usdEl.value = "10,000"; handleMultiFxInput("USD", "10,000"); }
         }
-      } catch (e) {
-        renderFxGrid();
-        const usdEl = document.getElementById("fx-input-USD");
-        if (usdEl) { usdEl.value = "10,000"; handleMultiFxInput("USD", "10,000"); }
-      }
+      } catch (e) { renderFxGrid(); }
       try {
         const w = await (await fetch("https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&current_weather=true")).json();
         if (w?.current_weather) document.getElementById("weatherBrief").textContent = `서울 ${w.current_weather.temperature}°C`;
       } catch (e) {}
     }
 
-    function getSelectedDurationText() {
-      const sel = document.getElementById("dramaDurationSelect"), c = document.getElementById("dramaDurationCustom");
-      if (!sel) return "1분 15초";
-      return sel.value === "custom" ? ((c?.value || "").trim() || "1분 15초") : sel.value;
-    }
-    function handleDurationSelectChange() {
-      const sel = document.getElementById("dramaDurationSelect"), c = document.getElementById("dramaDurationCustom");
-      if (sel && c) { if (sel.value === "custom") { c.classList.remove("hidden"); c.focus(); } else c.classList.add("hidden"); }
-      updateDramaSpecBadge();
-    }
+    function getSelectedDurationText() { const sel = document.getElementById("dramaDurationSelect"), c = document.getElementById("dramaDurationCustom"); return sel?.value === "custom" ? ((c?.value || "").trim() || "1분 15초") : (sel?.value || "1분 15초"); }
+    function handleDurationSelectChange() { const sel = document.getElementById("dramaDurationSelect"), c = document.getElementById("dramaDurationCustom"); if (sel && c) { if (sel.value === "custom") { c.classList.remove("hidden"); c.focus(); } else c.classList.add("hidden"); } updateDramaSpecBadge(); }
     function initDramaSelectors() {
       const s1 = document.getElementById("dramaEpisodes1to50"), s2 = document.getElementById("dramaEpisodes51to100");
       for (let i = 1; i <= 50; i++) { const o = document.createElement("option"); o.value = String(i); o.textContent = `${i}부작`; if (i === 24) o.selected = true; s1.appendChild(o); }
       for (let i = 51; i <= 100; i++) { const o = document.createElement("option"); o.value = String(i); o.textContent = `${i}부작`; s2.appendChild(o); }
       updateDramaSpecBadge(); rebuildSingleEpOptions();
     }
-    function handleEpisodeRangeSelect(w) {
-      const s1 = document.getElementById("dramaEpisodes1to50"), s2 = document.getElementById("dramaEpisodes51to100");
-      if (w === "1to50" && s1.value) { selectedTotalEpisodes = Number(s1.value); s2.value = ""; } else if (w === "51to100" && s2.value) { selectedTotalEpisodes = Number(s2.value); s1.value = ""; }
-      updateDramaSpecBadge(); rebuildSingleEpOptions();
-    }
-    function syncGenreInput() {
-      const sel = document.getElementById("dramaGenreSelect"), c = document.getElementById("dramaGenreCustom");
-      if (!sel || !c) return;
-      if (sel.value === "custom") { c.value = ""; c.focus(); } else c.value = sel.value;
-      updateDramaSpecBadge();
-    }
+    function handleEpisodeRangeSelect(w) { const s1 = document.getElementById("dramaEpisodes1to50"), s2 = document.getElementById("dramaEpisodes51to100"); if (w === "1to50" && s1.value) { selectedTotalEpisodes = Number(s1.value); s2.value = ""; } else if (w === "51to100" && s2.value) { selectedTotalEpisodes = Number(s2.value); s1.value = ""; } updateDramaSpecBadge(); rebuildSingleEpOptions(); }
+    function syncGenreInput() { const sel = document.getElementById("dramaGenreSelect"), c = document.getElementById("dramaGenreCustom"); if (!sel || !c) return; if (sel.value === "custom") { c.value = ""; c.focus(); } else c.value = sel.value; updateDramaSpecBadge(); }
     function updateDramaSpecBadge() { document.getElementById("selectedDramaSpecBadge").textContent = `총 ${selectedTotalEpisodes}부작 · ${getSelectedDurationText()} · ${document.getElementById("dramaGenreCustom")?.value || ""}`; }
     function rebuildSingleEpOptions() { const epSel = document.getElementById("contiSingleEpSelect"); epSel.innerHTML = ""; for (let ep = 1; ep <= selectedTotalEpisodes; ep++) { const o = document.createElement("option"); o.value = String(ep); o.textContent = `${ep}회차 선택`; epSel.appendChild(o); } }
     function unlockContiSection() { isContiUnlocked = true; const b = document.getElementById("contiLockBadge"); b.textContent = "✓ 활성화됨 (1회차씩 디테일 콘티)"; b.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800"; }
@@ -1334,11 +1459,7 @@
       document.querySelectorAll(".step-btn").forEach(b => b.classList.remove("active-step")); document.getElementById("dramaStepBtn4").classList.add("active-step");
       unlockContiSection(); document.getElementById("episodeContiSection").scrollIntoView({ behavior: "smooth", block: "center" });
     }
-    function resetDramaPipeline() {
-      dramaHistory = { step1: "", step2: "", step3: "", step5: "" }; episodeContiMap = {}; isContiUnlocked = false;
-      document.getElementById("dramaOutput").value = ""; document.getElementById("episodeContiViewer").value = "";
-      document.getElementById("episodeSelector").innerHTML = `<option value="">생성된 회차 없음</option>`;
-    }
+    function resetDramaPipeline() { dramaHistory = { step1: "", step2: "", step3: "", step5: "" }; episodeContiMap = {}; isContiUnlocked = false; document.getElementById("dramaOutput").value = ""; document.getElementById("episodeContiViewer").value = ""; document.getElementById("episodeSelector").innerHTML = `<option value="">생성된 회차 없음</option>`; }
     async function runDramaStep(step) {
       const concept = document.getElementById("dramaConcept").value.trim(), cur = document.getElementById("dramaOutput").value.trim();
       if (!concept && step === 1) return alert("스토리 아이디어를 입력하세요.");
@@ -1360,12 +1481,7 @@
       const p = `숏폼 드라마 촬영 감독으로서 오직 [${targetEp}회차] 한 편만 ${dur} 끝까지 5초 단위 디테일 컷 콘티로 작성하세요. 마크다운 기호(#, **, ---) 없이 큰 섹션은 '◆', 컷·항목은 '★'로 구분하고 각 컷마다 [시간대 / 샷 사이즈 / 카메라 무빙·렌즈 / 인물 미세 움직임·표정 / 대사·숨소리 / 조명·효과음]을 세밀하게 적으세요. 마지막에 영문 영상 프롬프트 6컷도 포함하세요.\n[기획안]\n${base.slice(0, 5000)}`;
       episodeContiMap[targetEp] = prettifyOutputText(await callGemini(p, null, tier)); refreshEpisodeSelector(targetEp);
     }
-    function refreshEpisodeSelector(selEp = null) {
-      const sel = document.getElementById("episodeSelector"), eps = Object.keys(episodeContiMap).map(Number).sort((a, b) => a - b);
-      if (!eps.length) return;
-      sel.innerHTML = eps.map(ep => `<option value="${ep}">${ep}화 디테일 콘티</option>`).join("");
-      sel.value = String(selEp && episodeContiMap[selEp] ? selEp : eps[0]); renderSelectedEpisodeConti();
-    }
+    function refreshEpisodeSelector(selEp = null) { const sel = document.getElementById("episodeSelector"), eps = Object.keys(episodeContiMap).map(Number).sort((a, b) => a - b); if (!eps.length) return; sel.innerHTML = eps.map(ep => `<option value="${ep}">${ep}화 디테일 콘티</option>`).join(""); sel.value = String(selEp && episodeContiMap[selEp] ? selEp : eps[0]); renderSelectedEpisodeConti(); }
     function renderSelectedEpisodeConti() { const ep = document.getElementById("episodeSelector").value; document.getElementById("episodeContiViewer").value = (ep && episodeContiMap[ep]) || ""; }
     function stepEpisodeSelector(d) { const s = document.getElementById("episodeSelector"), o = Array.from(s.options).map(x => x.value).filter(Boolean); if (!o.length) return; s.value = o[Math.min(o.length - 1, Math.max(0, o.indexOf(s.value) + d))]; renderSelectedEpisodeConti(); }
 
@@ -1382,12 +1498,7 @@
       b.innerHTML = l.length ? l.map((x, i) => `<div class="flex items-center justify-between gap-2 bg-white px-2 py-1 rounded border border-rose-200/70"><a href="${x.link}" target="_blank" rel="noopener noreferrer" class="truncate hover:underline text-slate-800">★ [${x.cat}] ${escapeHtml(x.title)} <span class="text-[10px] text-slate-400">(${x.pubAt || ""})</span></a><button type="button" onclick="removeNewsBookmark(${i})" class="text-[10px] text-slate-400 hover:text-rose-600 shrink-0">삭제</button></div>`).join("") : `<div class="text-slate-400">즐겨찾기 없음</div>`;
       renderNewsList();
     }
-    function toggleNewsBookmarkById(id) {
-      const item = allNewsItems.find(x => x.id === id); if (!item) return;
-      const l = getBookmarkedNews(), idx = l.findIndex(x => x.title === item.title);
-      if (idx >= 0) l.splice(idx, 1); else l.unshift({ cat: item.cat, title: item.title, link: item.link, pubAt: item.pubAt || formatKoreanShortDateTime() });
-      localStorage.setItem("cp_news_bookmarks", JSON.stringify(l.slice(0, 80))); renderBookmarkedNews(); scheduleAutoSaveToSheet();
-    }
+    function toggleNewsBookmarkById(id) { const item = allNewsItems.find(x => x.id === id); if (!item) return; const l = getBookmarkedNews(), idx = l.findIndex(x => x.title === item.title); if (idx >= 0) l.splice(idx, 1); else l.unshift({ cat: item.cat, title: item.title, link: item.link, pubAt: item.pubAt || formatKoreanShortDateTime() }); localStorage.setItem("cp_news_bookmarks", JSON.stringify(l.slice(0, 80))); renderBookmarkedNews(); scheduleAutoSaveToSheet(); }
     function removeNewsBookmark(i) { const l = getBookmarkedNews(); l.splice(i, 1); localStorage.setItem("cp_news_bookmarks", JSON.stringify(l)); renderBookmarkedNews(); scheduleAutoSaveToSheet(); }
     function renderNewsList() {
       const box = document.getElementById("newsListContainer"), read = getReadNewsSet(), bm = getBookmarkedNews(), f = getFilteredNews(), tp = Math.max(1, Math.ceil(f.length / NEWS_PER_PAGE));
@@ -1422,12 +1533,7 @@
       b.innerHTML = l.length ? l.map((x, i) => `<div class="flex items-center justify-between gap-2 bg-white px-2 py-1 rounded border border-amber-200/70"><span class="truncate">★ [${x.cat}] ${escapeHtml(x.title)} <span class="text-[10px] text-slate-400">(${x.createdAt || ""})</span></span><button type="button" onclick="removeCommonsBookmark(${i})" class="text-[10px] text-slate-400 hover:text-rose-600">삭제</button></div>`).join("") : `<div class="text-slate-400">즐겨찾기 없음</div>`;
       renderCommonsList();
     }
-    function toggleCommonsBookmarkById(id) {
-      const item = COMMONS_ITEMS.find(x => x.id === id); if (!item) return;
-      const l = getBookmarkedCommons(), idx = l.findIndex(x => x.title === item.title);
-      if (idx >= 0) l.splice(idx, 1); else l.unshift({ cat: item.cat, title: item.title, body: item.body, createdAt: item.createdAt || formatKoreanShortDateTime() });
-      localStorage.setItem("cp_commons_bookmarks", JSON.stringify(l.slice(0, 80))); renderBookmarkedCommons(); scheduleAutoSaveToSheet();
-    }
+    function toggleCommonsBookmarkById(id) { const item = COMMONS_ITEMS.find(x => x.id === id); if (!item) return; const l = getBookmarkedCommons(), idx = l.findIndex(x => x.title === item.title); if (idx >= 0) l.splice(idx, 1); else l.unshift({ cat: item.cat, title: item.title, body: item.body, createdAt: item.createdAt || formatKoreanShortDateTime() }); localStorage.setItem("cp_commons_bookmarks", JSON.stringify(l.slice(0, 80))); renderBookmarkedCommons(); scheduleAutoSaveToSheet(); }
     function removeCommonsBookmark(i) { const l = getBookmarkedCommons(); l.splice(i, 1); localStorage.setItem("cp_commons_bookmarks", JSON.stringify(l)); renderBookmarkedCommons(); scheduleAutoSaveToSheet(); }
     function changeCommonsPage(d) { commonsPage = Math.min(Math.max(1, Math.ceil(getFilteredCommons().length / COMMONS_PER_PAGE)), Math.max(1, commonsPage + d)); renderCommonsList(); }
     function renderCommonsList() {
@@ -1458,35 +1564,11 @@
       const p = sh ? [...DAILY_COUPANG_PICKS].sort(() => Math.random() - 0.5) : DAILY_COUPANG_PICKS;
       document.getElementById("dailyCoupangPicksList").innerHTML = p.map((x, i) => `<div class="bg-white rounded-lg px-2.5 py-2 border border-orange-200 flex items-center justify-between gap-2"><div class="min-w-0"><div class="font-bold truncate">★ [${x.tag}] ${x.title}</div><div class="text-[11px] text-slate-500 truncate">${x.memo}</div></div><button type="button" onclick="applyDailyPick(${i})" class="px-2 py-1 rounded bg-orange-600 text-white text-[11px] font-bold shrink-0">넣기</button></div>`).join("");
     }
-    function applyDailyPick(i) {
-      const x = DAILY_COUPANG_PICKS[i]; if (!x) return;
-      document.getElementById("cpProductName").value = x.title; document.getElementById("cpProductMemo").value = x.memo;
-      document.getElementById("cpLinkCheckMsg").textContent = "✅ 추천 아이템이 입력되었습니다.";
-    }
-    function validateCoupangLink() {
-      const u = document.getElementById("cpProductUrl").value.trim(), n = document.getElementById("cpProductName").value.trim(), m = document.getElementById("cpProductMemo").value.trim(), msgEl = document.getElementById("cpLinkCheckMsg");
-      if (!u && !n && !m) { msgEl.textContent = "⚠️ 파트너스 링크 또는 상품명·키워드 중 하나를 입력하세요."; return; }
-      msgEl.textContent = u ? ((u.includes("link.coupang.com") || u.includes("coupa.ng")) ? "✅ 쿠팡 파트너스 정식 단축 링크 확인 완료!" : "✅ 입력 확인 완료! (실제 수익 추적을 위해 link.coupang.com 링크 사용 권장)") : `✅ 키워드/상품명("${n || m}") 검수 완료!`;
-    }
-    async function runCoupangAudit(tier = "free") {
-      const u = document.getElementById("cpProductUrl").value.trim(), m = document.getElementById("cpProductMemo").value.trim();
-      let n = document.getElementById("cpProductName").value.trim();
-      if (!n && !u && !m) return alert("상품명·키워드 또는 쿠팡 링크 중 하나를 입력하세요.");
-      if (!n && u) n = "입력 링크 상품 (" + u.slice(0, 45) + ")";
-      if (!n && m) n = m;
-      await callGemini(`마크다운 기호(#, **, ---) 없이 큰 섹션은 '◆', 항목은 '★'로 구분해 쿠팡 파트너스 구매 전환용 후킹 카피 5종, 핵심 타겟, 비교 포인트, 파트너스 표시 주의사항을 작성하세요.\n상품/키워드: ${n}\n링크: ${u || "미입력"}\n메모: ${m || "없음"}`, "cpAuditOutput", tier);
-    }
-    function sendTo5Channels() {
-      document.getElementById("ch5Product").value = document.getElementById("cpProductName").value.trim() || document.getElementById("cpProductUrl").value.trim();
-      document.getElementById("ch5Details").value = [document.getElementById("cpProductUrl").value.trim(), document.getElementById("cpProductMemo").value.trim()].filter(Boolean).join("\n");
-      selectTool("coupang_5ch");
-    }
-    async function generateChannelContent(t, tier = "free") {
-      const p = document.getElementById("ch5Product").value.trim() || document.getElementById("ch5Details").value.trim().split("\n")[0]?.trim();
-      if (!p) return alert("상품명·키워드 또는 링크를 입력하세요.");
-      const m = { blog: "블로그·티스토리 원고", insta: "인스타 카드뉴스", shorts: "틱톡·쇼츠 대본" };
-      await callGemini(`마크다운 기호(#, **, ---) 없이 큰 섹션은 '◆', 항목은 '★'로 구분해 [${m[t]}] 원고를 작성하세요.\n상품/링크: ${p}\n추가정보: ${document.getElementById("ch5Details").value}`, "ch5Output", tier);
-    }
+    function applyDailyPick(i) { const x = DAILY_COUPANG_PICKS[i]; if (!x) return; document.getElementById("cpProductName").value = x.title; document.getElementById("cpProductMemo").value = x.memo; document.getElementById("cpLinkCheckMsg").textContent = "✅ 추천 아이템이 입력되었습니다."; }
+    function validateCoupangLink() { const u = document.getElementById("cpProductUrl").value.trim(), n = document.getElementById("cpProductName").value.trim(), m = document.getElementById("cpProductMemo").value.trim(), msgEl = document.getElementById("cpLinkCheckMsg"); if (!u && !n && !m) { msgEl.textContent = "⚠️ 파트너스 링크 또는 상품명·키워드 중 하나를 입력하세요."; return; } msgEl.textContent = u ? ((u.includes("link.coupang.com") || u.includes("coupa.ng")) ? "✅ 쿠팡 파트너스 정식 단축 링크 확인 완료!" : "✅ 입력 확인 완료! (실제 수익 추적을 위해 link.coupang.com 링크 사용 권장)") : `✅ 키워드/상품명("${n || m}") 검수 완료!`; }
+    async function runCoupangAudit(tier = "free") { const u = document.getElementById("cpProductUrl").value.trim(), m = document.getElementById("cpProductMemo").value.trim(); let n = document.getElementById("cpProductName").value.trim(); if (!n && !u && !m) return alert("상품명·키워드 또는 쿠팡 링크 중 하나를 입력하세요."); if (!n && u) n = "입력 링크 상품 (" + u.slice(0, 45) + ")"; if (!n && m) n = m; await callGemini(`마크다운 기호(#, **, ---) 없이 큰 섹션은 '◆', 항목은 '★'로 구분해 쿠팡 파트너스 구매 전환용 후킹 카피 5종, 핵심 타겟, 비교 포인트, 파트너스 표시 주의사항을 작성하세요.\n상품/키워드: ${n}\n링크: ${u || "미입력"}\n메모: ${m || "없음"}`, "cpAuditOutput", tier); }
+    function sendTo5Channels() { document.getElementById("ch5Product").value = document.getElementById("cpProductName").value.trim() || document.getElementById("cpProductUrl").value.trim(); document.getElementById("ch5Details").value = [document.getElementById("cpProductUrl").value.trim(), document.getElementById("cpProductMemo").value.trim()].filter(Boolean).join("\n"); selectTool("coupang_5ch"); }
+    async function generateChannelContent(t, tier = "free") { const p = document.getElementById("ch5Product").value.trim() || document.getElementById("ch5Details").value.trim().split("\n")[0]?.trim(); if (!p) return alert("상품명·키워드 또는 링크를 입력하세요."); const m = { blog: "블로그·티스토리 원고", insta: "인스타 카드뉴스", shorts: "틱톡·쇼츠 대본" }; await callGemini(`마크다운 기호(#, **, ---) 없이 큰 섹션은 '◆', 항목은 '★'로 구분해 [${m[t]}] 원고를 작성하세요.\n상품/링크: ${p}\n추가정보: ${document.getElementById("ch5Details").value}`, "ch5Output", tier); }
     function openYoutubeChannelDirect() { const t = document.getElementById("ytTargetInput").value.trim(); if (t) window.open(t.startsWith("http") ? t : `https://www.youtube.com/results?search_query=${encodeURIComponent(t)}`, "_blank", "noopener,noreferrer"); }
     async function runYoutubeAnalysis(tier = "free") { const t = document.getElementById("ytTargetInput").value.trim(); if (!t) return alert("채널명 또는 유튜브 URL을 입력하세요."); await callGemini(`마크다운 기호(#, **, ---) 없이 '◆'와 '★'로 유튜브(${t}) 분석 리포트 작성:\n${document.getElementById("ytExtraContext").value}`, "ytAnalysisOutput", tier); }
     async function runSunoGenerator(tier = "free") { const t = document.getElementById("sunoTopic").value.trim(); if (!t) return alert("주제를 입력하세요."); await callGemini(`마크다운 기호(#, **, ---) 없이 '◆'와 '★'로 Suno 태그·가사 작성:\n주제: ${t}\n장르: ${document.getElementById("sunoGenre").value}`, "sunoOutput", tier); }
@@ -1497,12 +1579,7 @@
     function calculateCredits() { const tot = Number(document.getElementById("totalCredits").value) || 0, cost = Math.max(1, Number(document.getElementById("customCostInput").value) || 1), tgt = Math.max(0, Number(document.getElementById("targetCuts").value) || 0), dn = Math.max(0, Number(document.getElementById("doneCuts").value) || 0), spc = Math.max(1, Number(document.getElementById("secPerCutInput").value) || 5), mc = Math.floor(tot / cost), nd = tgt * cost, df = tot - nd; document.getElementById("maxPossibleCuts").textContent = `${mc}컷 (${formatSecondsToHms(mc * spc)})`; document.getElementById("neededCredits").textContent = `${nd.toLocaleString()} (${df >= 0 ? "여유 " + df.toLocaleString() : "부족 " + Math.abs(df).toLocaleString()})`; document.getElementById("completionRateText").textContent = `${tgt > 0 ? Math.min(100, (dn / tgt) * 100).toFixed(1) : "0.0"}%`; }
 
     const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
-    function getApiKeyByTier(tier = "free") {
-      const legacy = (localStorage.getItem("cp_gemini_key") || "").trim();
-      const freeKey = (localStorage.getItem("cp_gemini_free_key") || legacy).trim();
-      const paidKey = (localStorage.getItem("cp_gemini_paid_key") || "").trim();
-      return tier === "paid" ? (paidKey || freeKey) : (freeKey || paidKey);
-    }
+    function getApiKeyByTier(tier = "free") { const legacy = (localStorage.getItem("cp_gemini_key") || "").trim(), freeKey = (localStorage.getItem("cp_gemini_free_key") || legacy).trim(), paidKey = (localStorage.getItem("cp_gemini_paid_key") || "").trim(); return tier === "paid" ? (paidKey || freeKey) : (freeKey || paidKey); }
     async function callGemini(promptText, targetId, tier = "free") {
       const k = getApiKeyByTier(tier);
       if (!k) { openApiModal(); throw new Error(tier === "paid" ? "유료 API 키 미등록" : "무료 API 키 미등록"); }
@@ -1515,10 +1592,7 @@
         for (let attempt = 1; attempt <= 2; attempt++) {
           if (out) out.value = attempt === 1 && mIdx === 0 ? `★ [${tierLabel}] AI가 생성 중입니다...` : `★ [${tierLabel}] 재시도 중입니다 (${modelName} · ${attempt}차)...`;
           try {
-            const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(k)}`, {
-              method: "POST", headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
-            });
+            const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(k)}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] }) });
             const d = await r.json();
             if (r.ok) {
               const f = prettifyOutputText(d?.candidates?.[0]?.content?.parts?.[0]?.text || "");
@@ -1544,27 +1618,13 @@
     async function copyAndOpen(id, url) { const el = document.getElementById(id); if (el?.value?.trim()) await navigator.clipboard.writeText(el.value); window.open(url, "_blank", "noopener,noreferrer"); }
     function downloadTextFile(id, fn) { const t = document.getElementById(id).value; if (!t.trim()) return; const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([t], { type: "text/plain;charset=utf-8" })); a.download = fn; a.click(); }
 
-    function openApiModal() {
-      const legacy = localStorage.getItem("cp_gemini_key") || "";
-      document.getElementById("modalFreeGeminiKey").value = localStorage.getItem("cp_gemini_free_key") || legacy;
-      document.getElementById("modalPaidGeminiKey").value = localStorage.getItem("cp_gemini_paid_key") || "";
-      document.getElementById("apiModal").classList.replace("hidden", "flex");
-    }
+    function openApiModal() { const legacy = localStorage.getItem("cp_gemini_key") || ""; document.getElementById("modalFreeGeminiKey").value = localStorage.getItem("cp_gemini_free_key") || legacy; document.getElementById("modalPaidGeminiKey").value = localStorage.getItem("cp_gemini_paid_key") || ""; document.getElementById("apiModal").classList.replace("hidden", "flex"); }
     function closeApiModal() { document.getElementById("apiModal").classList.replace("flex", "hidden"); }
-    function saveApiKeys() {
-      const fk = document.getElementById("modalFreeGeminiKey").value.trim(), pk = document.getElementById("modalPaidGeminiKey").value.trim();
-      if (fk) { localStorage.setItem("cp_gemini_free_key", fk); localStorage.setItem("cp_gemini_key", fk); } else localStorage.removeItem("cp_gemini_free_key");
-      if (pk) localStorage.setItem("cp_gemini_paid_key", pk); else localStorage.removeItem("cp_gemini_paid_key");
-      refreshApiStatus(); closeApiModal();
-    }
-    function clearAllKeys() {
-      localStorage.removeItem("cp_gemini_key"); localStorage.removeItem("cp_gemini_free_key"); localStorage.removeItem("cp_gemini_paid_key");
-      document.getElementById("modalFreeGeminiKey").value = ""; document.getElementById("modalPaidGeminiKey").value = ""; refreshApiStatus();
-    }
+    function saveApiKeys() { const fk = document.getElementById("modalFreeGeminiKey").value.trim(), pk = document.getElementById("modalPaidGeminiKey").value.trim(); if (fk) { localStorage.setItem("cp_gemini_free_key", fk); localStorage.setItem("cp_gemini_key", fk); } else localStorage.removeItem("cp_gemini_free_key"); if (pk) localStorage.setItem("cp_gemini_paid_key", pk); else localStorage.removeItem("cp_gemini_paid_key"); refreshApiStatus(); closeApiModal(); }
+    function clearAllKeys() { localStorage.removeItem("cp_gemini_key"); localStorage.removeItem("cp_gemini_free_key"); localStorage.removeItem("cp_gemini_paid_key"); document.getElementById("modalFreeGeminiKey").value = ""; document.getElementById("modalPaidGeminiKey").value = ""; refreshApiStatus(); }
     function refreshApiStatus() {
       const fk = (localStorage.getItem("cp_gemini_free_key") || localStorage.getItem("cp_gemini_key") || "").trim(), pk = (localStorage.getItem("cp_gemini_paid_key") || "").trim();
-      const b = document.getElementById("apiStatusBadge");
-      if (!b) return;
+      const b = document.getElementById("apiStatusBadge"); if (!b) return;
       if (fk && pk) { b.textContent = "무료+유료 키 연결됨 ✓"; b.className = "hidden xl:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700"; }
       else if (fk) { b.textContent = "무료 키 연결됨 ✓"; b.className = "hidden xl:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700"; }
       else if (pk) { b.textContent = "유료 키 연결됨 ✓"; b.className = "hidden xl:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800"; }
@@ -1584,8 +1644,10 @@
       renderQuickLinks(); refreshDailyCoupangPicks(false); fetchLiveRatesAndWeather(); refreshApiStatus(); updateUsageDisplay();
       initDramaSelectors(); calculateFromTimeInputs(); renderNewsCategories(); renderBookmarkedNews(); fetchLiveNews(); renderCommonsCategories(); renderBookmarkedCommons(); renderCommonsList();
       syncCategorySelects(); renderAllSchedules(); renderSubscriptions();
+      selectDongMonth("전체"); updateDongVerify(); calcDongMargin(); checkViewportAudit();
       setInterval(updateAllWorldClocks, 1000);
       setInterval(renderAllSchedules, 60000);
+      window.addEventListener("resize", checkViewportAudit);
       const prev = localStorage.getItem("cp_last_visit_at"), now = new Date().toLocaleString("ko-KR");
       localStorage.setItem("cp_last_visit_at", now);
       document.getElementById("visitStampText").textContent = prev ? `🕒 현재 접속: ${now} | 직전 방문: ${prev}` : `🕒 첫 접속: ${now}`;
